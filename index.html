@@ -83,6 +83,43 @@
     transform: translateY(0) scale(0.96);
   }
 
+  /* Кнопка выхода в главное меню на игровом экране */
+  .home-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 30;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
+  }
+
+  .home-btn.visible {
+    display: inline-flex;
+    animation: fadeStep 220ms var(--ease);
+  }
+
+  .home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: #f8fafc;
+  }
+
+  .home-btn:active {
+    transform: translateY(0) scale(0.96);
+  }
+
   /* Всплывающее меню */
   .drawer-backdrop {
     position: fixed;
@@ -673,6 +710,7 @@
 </div>
 
 <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<button class="home-btn" id="homeBtn" aria-label="Home">← <span id="homeLabel">Меню</span></button>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer">
@@ -769,6 +807,7 @@
       placeholder: "Тема, класс...",
       langTitle: "Язык",
       saved: "Сохранённые",
+      home: "Меню",
       team: "Команда",
       next: "Далее",
       correct: "Верно",
@@ -785,6 +824,7 @@
       placeholder: "Mavzu, sinf...",
       langTitle: "Til",
       saved: "Saqlanganlar",
+      home: "Menyu",
       team: "Jamoa",
       next: "Keyingi",
       correct: "To'g'ri",
@@ -801,6 +841,7 @@
       placeholder: "Topic, grade...",
       langTitle: "Language",
       saved: "Saved",
+      home: "Menu",
       team: "Team",
       next: "Next",
       correct: "Correct",
@@ -839,6 +880,7 @@
     el("topicInput").placeholder = tr.placeholder;
     el("langTitle").textContent = tr.langTitle;
     el("savedLabel").textContent = tr.saved;
+    el("homeLabel").textContent = tr.home;
     el("savedModalTitle").textContent = tr.saved;
     el("nextBtn").textContent = tr.next;
     el("correctBtn").textContent = tr.correct;
@@ -887,6 +929,7 @@
   function showScreen(id) {
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     el(id).classList.add("active");
+    el("homeBtn").classList.toggle("visible", id === "gameScreen");
   }
 
   function renderTeams(bumpIndex = null) {
@@ -936,6 +979,11 @@
     renderTeams();
     renderGrid();
   }
+
+  el("homeBtn").addEventListener("click", () => {
+    saveSnapshot();
+    showScreen("homeScreen");
+  });
 
   function openModal(backdropId) {
     const b = el(backdropId);
