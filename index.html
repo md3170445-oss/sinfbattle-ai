@@ -343,6 +343,12 @@
     transform: scale(0.95);
   }
 
+  .send-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+  }
+
   /* Выбор команд (1-3) и карточек (16 / 24) */
   .controls-row {
     margin-top: 22px;
@@ -805,6 +811,23 @@
 
 <script>
 (() => {
+  const AI_CONFIG = {
+    geminiApiKey: "", // Вставь сюда ключ Gemini API
+    groqApiKey: "",   // Вставь сюда ключ Groq API
+    geminiModel: "gemini-2.5-flash",
+    groqModel: "llama-3.3-70b-versatile"
+  };
+
+  const SYSTEM_PROMPT = [
+    "Ты генератор школьных карточек для квиза SinfBattle AI.",
+    "На вход получаешь: тему (могут быть опечатки, сленг или не указан класс), число карточек N (16 или 24) и язык (ru, uz или en).",
+    "Правила:",
+    "1. Если в теме есть опечатка или неполная формулировка — пойми по школьному контексту. Если класс не указан — бери средний школьный уровень. Если запрос бессмысленный или пустой — сделай общие школьные вопросы по близкой теме.",
+    "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
+    '{"cards":[{"q":"вопрос","a":"ответ"}]}',
+    '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.'
+  ].join("\n");
+
   const I18N = {
     ru: {
       placeholder: "Тема, класс...",
@@ -866,7 +889,8 @@
     scores: [0, 0],
     turn: 0,
     used: [],
-    activeCard: null
+    activeCard: null,
+    cards: []
   };
 
   const el = (id) => document.getElementById(id);
@@ -889,6 +913,84 @@
     });
     renderTeams();
     updateSavedBadge();
+  }
+
+  function parseAiCards(rawText, expectedCount) {
+    const cleaned = String(rawText || "")
+      .replace(/```json|```/gi, "")
+      .trim();
+    const parsed = JSON.parse(cleaned);
+    if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length !== expectedCount) {
+      throw new Error("Неверный формат или количество карточек");
+    }
+    return parsed.cards.map((item) => ({
+      q: String(item.q || "").trim(),
+      a: String(item.a || "").trim()
+    }));
+  }
+
+  function buildUserMessage(topic, cardsCount, lang) {
+    return `Тема: "${topic || "общие школьные знания"}"\nЧисло карточек N: ${cardsCount}\nЯзык: ${lang}`;
+  }
+
+  async function requestGeminiCards(topic, cardsCount, lang) {
+    if (!AI_CONFIG.geminiApiKey) {
+      throw new Error("Нет ключа Gemini");
+    }
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang) }] }],
+        generationConfig: {
+          responseMimeType: "application/json"
+        }
+      })
+    });
+    if (!res.ok) {
+      throw new Error(`Gemini HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    return parseAiCards(text, cardsCount);
+  }
+
+  async function requestGroqCards(topic, cardsCount, lang) {
+    if (!AI_CONFIG.groqApiKey) {
+      throw new Error("Нет ключа Groq");
+    }
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${AI_CONFIG.groqApiKey}`
+      },
+      body: JSON.stringify({
+        model: AI_CONFIG.groqModel,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: buildUserMessage(topic, cardsCount, lang) }
+        ]
+      })
+    });
+    if (!res.ok) {
+      throw new Error(`Groq HTTP ${res.status}`);
+    }
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content || "";
+    return parseAiCards(text, cardsCount);
+  }
+
+  async function fetchCardsWithFallback(topic, cardsCount, lang) {
+    try {
+      return await requestGeminiCards(topic, cardsCount, lang);
+    } catch (geminiErr) {
+      console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
+      return await requestGroqCards(topic, cardsCount, lang);
+    }
   }
 
   function getSaved() {
@@ -918,7 +1020,8 @@
       cardsCount: state.cardsCount,
       scores: [...state.scores],
       turn: state.turn,
-      used: [...state.used]
+      used: [...state.used],
+      cards: [...state.cards]
     };
     const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
     filtered.unshift(entry);
@@ -968,12 +1071,25 @@
     }
   }
 
-  function startGame() {
+  async function startGame() {
+    const startBtn = el("startBtn");
     state.topic = el("topicInput").value.trim();
     state.scores = Array(state.teamsCount).fill(0);
     state.turn = 0;
     state.used = [];
     state.activeCard = null;
+    state.cards = [];
+
+    startBtn.disabled = true;
+    try {
+      state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang);
+    } catch (err) {
+      console.warn("AI генерация не выполнена, оставляем заглушки:", err);
+      state.cards = [];
+    } finally {
+      startBtn.disabled = false;
+    }
+
     showScreen("gameScreen");
     renderTeams();
     renderGrid();
@@ -997,10 +1113,11 @@
   function openCard(num) {
     if (state.used.includes(num)) return;
     const tr = t();
+    const cardData = state.cards[num - 1];
     state.activeCard = num;
     el("qNum").textContent = `#${num}`;
-    el("qText").textContent = tr.qPlaceholder(num);
-    el("aText").textContent = tr.aPlaceholder(num);
+    el("qText").textContent = cardData?.q || tr.qPlaceholder(num);
+    el("aText").textContent = cardData?.a || tr.aPlaceholder(num);
     el("aText").classList.remove("visible");
     el("nextBtn").style.display = "inline-block";
     el("judgeRow").classList.remove("visible");
@@ -1105,6 +1222,7 @@
           state.scores = [...item.scores];
           state.turn = item.turn || 0;
           state.used = [...item.used];
+          state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
           state.activeCard = null;
           closeModal("savedModalBackdrop");
           showScreen("gameScreen");
