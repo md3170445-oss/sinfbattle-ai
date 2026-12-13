@@ -915,19 +915,35 @@ geminiApiKey: "AQ.Ab8RN6KF7_mnkuPQr-NUWUJlg_VcwfbShE-0OyvLpwg9pyVVqA",
     updateSavedBadge();
   }
 
-  function parseAiCards(rawText, expectedCount) {
-    const cleaned = String(rawText || "")
-      .replace(/```json|```/gi, "")
-      .trim();
-    const parsed = JSON.parse(cleaned);
-    if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length !== expectedCount) {
-      throw new Error("Неверный формат или количество карточек");
-    }
-    return parsed.cards.map((item) => ({
-      q: String(item.q || "").trim(),
-      a: String(item.a || "").trim()
-    }));
+function parseAiCards(rawText, expectedCount) {
+  let cleaned = String(rawText || "")
+    .replace(/```json|```/gi, "")
+    .trim();
+
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
+  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   }
+
+  const parsed = JSON.parse(cleaned);
+  if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+    throw new Error("Неверный формат или количество карточек");
+  }
+
+  const cards = parsed.cards
+    .map((item) => ({
+      q: String(item && item.q ? item.q : "").trim(),
+      a: String(item && item.a ? item.a : "").trim()
+    }))
+    .filter((item) => item.q && item.a);
+
+  if (cards.length === 0) {
+    throw new Error("Неверный формат или количество карточек");
+  }
+
+  return expectedCount ? cards.slice(0, expectedCount) : cards;
+}
 
   function buildUserMessage(topic, cardsCount, lang) {
     return `Тема: "${topic || "общие школьные знания"}"\nЧисло карточек N: ${cardsCount}\nЯзык: ${lang}`;
