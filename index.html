@@ -1,1670 +1,1099 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SinfBattle AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <style>
-    :root {
-      --bg-page: #ffffff;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-chip: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-soft: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --accent-primary: #1a73e8;
-      --accent-primary-hover: #1557b0;
-      --accent-soft: #e8f0fe;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SinfBattle AI</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --ok: #16a34a;
+    --bad: #dc2626;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 22px 45px -12px rgba(15, 23, 42, 0.16);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-      --shadow-card:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 6px 16px -4px rgba(15, 23, 42, 0.08),
-        0 16px 28px -12px rgba(15, 23, 42, 0.08);
-      --shadow-card-hover:
-        0 4px 10px rgba(15, 23, 42, 0.06),
-        0 14px 26px -6px rgba(26, 115, 232, 0.16),
-        0 24px 38px -14px rgba(15, 23, 42, 0.14);
-      --shadow-modal:
-        0 24px 60px -15px rgba(15, 23, 42, 0.22),
-        0 8px 24px -8px rgba(15, 23, 42, 0.1);
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
-      --t-slow: 480ms;
-      --t-med: 340ms;
-      --t-fast: 220ms;
-    }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  /* Редкие фоновые элементы: колба, книжка, ручка */
+  .bg-props {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
 
-    html,
-    body {
-      min-height: 100%;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
+  .prop {
+    position: absolute;
+    color: #94a3b8;
+    opacity: 0.14;
+    filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.06));
+    transition: transform 0.6s var(--ease);
+  }
 
-    /* Редкий и деликатный фоновый паттерн: перо, книга, яблоко, пробирка */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+  .prop-flask { top: 14%; left: 10%; width: 58px; transform: rotate(-10deg); }
+  .prop-book  { top: 22%; right: 11%; width: 62px; transform: rotate(9deg); }
+  .prop-pen   { bottom: 15%; left: 14%; width: 56px; transform: rotate(-18deg); }
 
-    .ambient-icon {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      color: #0f172a;
-      opacity: 0.042;
-      transition: transform var(--t-slow) var(--ease-smooth);
-    }
+  /* Верхняя левая кнопка меню */
+  .menu-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 30;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
+  }
 
-    .page-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 22px 64px;
-    }
+  .menu-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
 
-    /* Верхняя служебная полоса (язык, звук, сброс) */
-    .top-utility {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      animation: fadeSlideDown var(--t-slow) var(--ease-smooth) both;
-    }
+  .menu-btn:active {
+    transform: translateY(0) scale(0.96);
+  }
 
-    .utility-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+  /* Всплывающее меню */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.22);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease);
+  }
 
-    .lang-switch {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 3px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
 
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition:
-        background-color var(--t-fast) var(--ease-smooth),
-        color var(--t-fast) var(--ease-smooth),
-        transform var(--t-fast) var(--ease-smooth);
-    }
+  .drawer {
+    position: fixed;
+    top: 70px;
+    left: 18px;
+    width: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+    padding: 12px;
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  }
 
-    .lang-btn.active {
-      background: var(--bg-surface);
-      color: var(--accent-primary);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
-    }
+  .drawer.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
 
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-surface);
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition:
-        transform var(--t-fast) var(--ease-smooth),
-        box-shadow var(--t-fast) var(--ease-smooth),
-        border-color var(--t-fast) var(--ease-smooth),
-        background-color var(--t-fast) var(--ease-smooth);
-    }
+  .drawer-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 6px 10px 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
 
-    .icon-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-    }
+  .lang-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 4px 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
 
-    .icon-btn:active {
-      transform: translateY(0);
-    }
+  .lang-opt {
+    padding: 7px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 180ms var(--ease);
+  }
 
-    .icon-btn.muted {
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-    }
+  .lang-opt.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
 
-    /* Логотип высоко и с хорошим отступом от панели управления */
-    .brand-hero {
-      text-align: center;
-      margin-top: 4px;
-      margin-bottom: 34px;
-      animation: fadeSlideUp var(--t-slow) var(--ease-smooth) 60ms both;
-    }
+  .drawer-item {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 180ms var(--ease), transform 180ms var(--ease);
+  }
 
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-      text-shadow: 0 6px 20px rgba(26, 115, 232, 0.12);
-      transition: transform var(--t-med) var(--ease-spring);
-    }
+  .drawer-item:hover {
+    background: #f3f4f6;
+    transform: translateX(2px);
+  }
 
-    .brand-logo:hover {
-      transform: translateY(-2px) scale(1.015);
-    }
+  /* Контейнер экранов */
+  .app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 76px 20px 48px;
+  }
 
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1a73e8 0%, #3b82f6 100%);
-      color: #ffffff;
-      box-shadow:
-        0 8px 18px -4px rgba(26, 115, 232, 0.42),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-    }
+  .screen {
+    width: 100%;
+    max-width: 780px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
 
-    .brand-ai-pill {
-      font-size: 0.44em;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      border: 1px solid rgba(26, 115, 232, 0.2);
-      vertical-align: middle;
-    }
+  .screen.active {
+    display: flex;
+    animation: screenIn 280ms var(--ease) both;
+  }
 
-    .brand-subtitle {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.99); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-    /* Панель настройки и управления */
-    .control-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 24px;
-      animation: fadeSlideUp var(--t-slow) var(--ease-smooth) 140ms both;
-    }
+  /* Логотип SinfBattle AI */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    user-select: none;
+  }
 
-    .controls-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      align-items: end;
-    }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+  .brand-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
 
-    .field-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
+  .brand-ai {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid #dbeafe;
+  }
 
-    .search-input,
-    .select-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      outline: none;
-      transition:
-        border-color var(--t-fast) var(--ease-smooth),
-        background-color var(--t-fast) var(--ease-smooth),
-        box-shadow var(--t-fast) var(--ease-smooth);
-    }
+  /* Поисковик со стрелкой вверх */
+  .search-box {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 20px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease);
+  }
 
-    .search-input:focus,
-    .select-input:focus {
-      background: var(--bg-surface);
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.12);
-    }
+  .search-box:focus-within {
+    border-color: #93c5fd;
+    box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
+    transform: translateY(-1px);
+  }
 
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      height: 42px;
-    }
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--text);
+    min-width: 0;
+  }
 
-    .seg-btn {
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition:
-        background-color var(--t-fast) var(--ease-smooth),
-        color var(--t-fast) var(--ease-smooth),
-        box-shadow var(--t-fast) var(--ease-smooth);
-    }
+  .send-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: transform 180ms var(--ease), background 180ms var(--ease), box-shadow 180ms var(--ease);
+  }
 
-    .seg-btn.active {
-      background: var(--bg-surface);
-      color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
+  .send-btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 9px 18px rgba(37, 99, 235, 0.38);
+  }
 
-    .primary-btn {
-      height: 42px;
-      padding: 0 18px;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent-primary);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 18px -6px rgba(26, 115, 232, 0.5);
-      transition:
-        transform var(--t-fast) var(--ease-spring),
-        background-color var(--t-fast) var(--ease-smooth),
-        box-shadow var(--t-fast) var(--ease-smooth);
-    }
+  .send-btn:active {
+    transform: scale(0.95);
+  }
 
-    .primary-btn:hover {
-      background: var(--accent-primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 22px -6px rgba(26, 115, 232, 0.55);
-    }
+  /* Выбор команд (1-3) и карточек (16 / 24) */
+  .controls-row {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
 
-    .primary-btn:active {
-      transform: translateY(0);
-    }
+  .seg-group {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    gap: 4px;
+  }
 
-    .secondary-btn {
-      height: 40px;
-      padding: 0 15px;
-      border-radius: 11px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition:
-        transform var(--t-fast) var(--ease-smooth),
-        border-color var(--t-fast) var(--ease-smooth),
-        background-color var(--t-fast) var(--ease-smooth);
-    }
+  .seg-btn {
+    min-width: 42px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 180ms var(--ease);
+  }
 
-    .secondary-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-subtle);
-      transform: translateY(-1px);
-    }
+  .seg-btn.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
 
-    /* Команды и счёт */
-    .teams-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-      animation: fadeSlideUp var(--t-slow) var(--ease-smooth) 200ms both;
-    }
+  /* Игровой экран */
+  .game-screen {
+    max-width: 860px;
+  }
 
-    .team-card {
-      position: relative;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-      transition:
-        transform var(--t-med) var(--ease-spring),
-        border-color var(--t-med) var(--ease-smooth),
-        box-shadow var(--t-med) var(--ease-smooth);
-    }
+  .teams-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
 
-    .team-card.active-turn {
-      border-color: var(--accent-primary);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-card-hover);
-    }
+  .team-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease), background 240ms var(--ease);
+  }
 
-    .team-card.active-turn::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 18px;
-      box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.14);
-      pointer-events: none;
-      animation: pulseRing 2.2s infinite var(--ease-smooth);
-    }
+  .team-card.active {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
 
-    .team-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
+  .team-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
 
-    .team-name-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-      padding: 2px 4px;
-      border-radius: 6px;
-    }
+  .team-card.active .team-label {
+    color: var(--blue);
+  }
 
-    .team-name-input:focus {
-      outline: 2px solid rgba(26, 115, 232, 0.25);
-      background: var(--bg-subtle);
-    }
+  .team-score {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    transition: transform 220ms var(--ease);
+  }
 
-    .turn-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      white-space: nowrap;
-      opacity: 0;
-      transform: scale(0.92);
-      transition: opacity var(--t-fast) var(--ease-smooth), transform var(--t-fast) var(--ease-smooth);
-    }
+  .team-score.bump {
+    transform: scale(1.18);
+  }
 
-    .team-card.active-turn .turn-pill {
+  /* Сетка синих квадратов */
+  .grid {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+  }
+
+  .grid.g16 { grid-template-columns: repeat(4, 1fr); max-width: 540px; }
+  .grid.g24 { grid-template-columns: repeat(6, 1fr); max-width: 720px; }
+
+  .sq-card {
+    aspect-ratio: 1 / 1;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(29, 78, 216, 0.22);
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    animation: cardAppear 260ms var(--ease) forwards;
+    animation-delay: var(--d, 0ms);
+    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
+  }
+
+  @keyframes cardAppear {
+    to {
       opacity: 1;
-      transform: scale(1);
-    }
-
-    .team-score-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-
-    .team-score {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text-main);
-      transition: transform var(--t-med) var(--ease-spring), color var(--t-fast);
-    }
-
-    .team-score.bump {
-      transform: scale(1.18);
-      color: var(--accent-primary);
-    }
-
-    .team-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Сетка карточек */
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      perspective: 1100px;
-      animation: fadeSlideUp var(--t-slow) var(--ease-smooth) 260ms both;
-    }
-
-    @media (max-width: 860px) {
-      .board-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 580px) {
-      .board-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-    }
-
-    .tile-card {
-      position: relative;
-      min-height: 124px;
-      border-radius: 18px;
-      border: 1.5px solid var(--border-soft);
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-card);
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transform-style: preserve-3d;
-      transition:
-        transform var(--t-med) var(--ease-spring),
-        box-shadow var(--t-med) var(--ease-smooth),
-        border-color var(--t-med) var(--ease-smooth),
-        opacity var(--t-med) var(--ease-smooth);
-    }
-
-    .tile-card:hover:not(.used):not(.filtered-out) {
-      transform: translateY(-5px) rotateX(3deg);
-      box-shadow: var(--shadow-card-hover);
-      border-color: rgba(26, 115, 232, 0.45);
-    }
-
-    .tile-card:active:not(.used) {
-      transform: translateY(-1px) scale(0.98);
-    }
-
-    .tile-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tile-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bg-chip);
-      color: var(--text-main);
-    }
-
-    .tile-points {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent-primary);
-    }
-
-    .tile-topic {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    .tile-card.used {
-      background: var(--bg-subtle);
-      border-color: var(--border-soft);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-      opacity: 0.56;
-      cursor: default;
-    }
-
-    .tile-card.filtered-out {
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .footer-actions {
-      margin-top: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Модальные окна */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 40;
-      opacity: 0;
-      transition: opacity var(--t-med) var(--ease-smooth);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 580px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: var(--shadow-modal);
-      transform: translateY(16px) scale(0.96);
-      transition: transform var(--t-med) var(--ease-spring);
-    }
-
-    .modal-backdrop.open .modal-card {
       transform: translateY(0) scale(1);
     }
+  }
 
-    .modal-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-primary);
-    }
+  .sq-card:hover:not(.used) {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 0 #1e40af, 0 16px 26px rgba(29, 78, 216, 0.28);
+  }
 
-    .modal-question {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text-main);
-      margin-bottom: 18px;
-    }
+  .sq-card:active:not(.used) {
+    transform: translateY(4px) scale(0.97);
+    box-shadow: 0 3px 0 #1e40af, 0 6px 10px rgba(29, 78, 216, 0.2);
+  }
 
-    .answer-box {
-      background: var(--bg-subtle);
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      color: var(--text-main);
-    }
+  .sq-card.used {
+    background: #dbeafe;
+    color: #93c5fd;
+    box-shadow: inset 0 2px 6px rgba(30, 64, 175, 0.12);
+    cursor: default;
+    opacity: 0.72;
+  }
 
-    .verdict-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+  /* Модальное окно вопроса и победителя */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(3px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 220ms var(--ease);
+  }
 
-    .verdict-btn {
-      height: 46px;
-      border: none;
-      border-radius: 13px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition:
-        transform var(--t-fast) var(--ease-spring),
-        box-shadow var(--t-fast) var(--ease-smooth);
-    }
+  .modal-backdrop.open {
+    display: flex;
+    opacity: 1;
+  }
 
-    .verdict-btn:hover {
-      transform: translateY(-2px);
-    }
+  .modal {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 26px 24px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(14px) scale(0.95);
+    opacity: 0;
+    transition: transform 250ms var(--ease), opacity 220ms var(--ease);
+  }
 
-    .verdict-btn.correct {
-      background: var(--success);
-      color: #ffffff;
-      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.45);
-    }
+  .modal-backdrop.open .modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 
-    .verdict-btn.wrong {
-      background: var(--danger);
-      color: #ffffff;
-      box-shadow: 0 8px 18px -6px rgba(220, 38, 38, 0.45);
-    }
+  .modal-num {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
 
-    .modal-footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+  .modal-box {
+    min-height: 84px;
+    padding: 18px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text);
+    animation: fadeStep 220ms var(--ease);
+  }
 
-    /* Экран победителя и салют */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 50;
-      display: none;
-    }
+  .answer-box {
+    margin-top: 12px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1e3a8a;
+    display: none;
+    animation: fadeStep 240ms var(--ease);
+  }
 
-    #confetti-canvas.active {
-      display: block;
-    }
+  .answer-box.visible {
+    display: block;
+  }
 
-    .winner-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 45;
-      opacity: 0;
-      transition: opacity var(--t-slow) var(--ease-smooth);
-    }
+  @keyframes fadeStep {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
-    .winner-modal.open {
-      display: flex;
-      opacity: 1;
-    }
+  .modal-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
 
-    .winner-card {
-      width: 100%;
-      max-width: 500px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      border: 2px solid rgba(26, 115, 232, 0.25);
-      border-radius: 28px;
-      padding: 34px 28px;
-      box-shadow: 0 28px 70px -15px rgba(26, 115, 232, 0.28);
-      transform: translateY(28px) scale(0.9);
-      transition: transform 620ms var(--ease-spring);
-    }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 180ms var(--ease);
+  }
 
-    .winner-modal.open .winner-card {
-      transform: translateY(0) scale(1);
-    }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn:active { transform: translateY(0) scale(0.97); }
 
-    .trophy-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      background: var(--warning-soft);
-      color: var(--warning);
-      font-size: 36px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 24px -8px rgba(217, 119, 6, 0.35);
-      animation: grandPop 700ms var(--ease-spring) 120ms both;
-    }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-ok      { background: var(--ok); color: #fff; flex: 1; }
+  .btn-bad     { background: var(--bad); color: #fff; flex: 1; }
 
-    .winner-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
+  .judge-row {
+    display: none;
+    gap: 10px;
+    width: 100%;
+  }
 
-    .winner-name {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent-primary);
-      margin-bottom: 8px;
-    }
+  .judge-row.visible {
+    display: flex;
+    animation: fadeStep 220ms var(--ease);
+  }
 
-    .winner-score {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+  .winner-trophy {
+    font-size: 46px;
+    text-align: center;
+    margin-bottom: 10px;
+    animation: fadeStep 260ms var(--ease);
+  }
 
-    /* Тост уведомлений */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--text-main);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 60;
-      transition: opacity var(--t-med) var(--ease-smooth), transform var(--t-med) var(--ease-smooth);
-    }
+  .winner-title {
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 16px;
+  }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+  .winner-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
 
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+  .winner-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
 
-    @keyframes fadeSlideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+  .saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
 
-    @keyframes pulseRing {
-      0%, 100% {
-        opacity: 0.9;
-      }
-      50% {
-        opacity: 0.35;
-      }
-    }
+  .saved-empty {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 14px 0;
+    text-align: center;
+  }
 
-    @keyframes grandPop {
-      0% {
-        transform: scale(0.5) rotate(-10deg);
-      }
-      70% {
-        transform: scale(1.12) rotate(4deg);
-      }
-      100% {
-        transform: scale(1) rotate(0deg);
-      }
-    }
+  .saved-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  .saved-meta {
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-mini {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .grid.g24 { grid-template-columns: repeat(4, 1fr); }
+    .sq-card { font-size: 18px; border-radius: 12px; }
+  }
+</style>
 </head>
 <body>
-  <!-- Редкий школьный фон: перо, книга, яблоко, пробирка -->
-  <div class="ambient-bg" aria-hidden="true">
-    <!-- Перо -->
-    <svg class="ambient-icon" style="top: 9%; left: 7%; transform: rotate(-18deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
-      <line x1="16" y1="8" x2="2" y2="22" />
-    </svg>
-    <!-- Книга -->
-    <svg class="ambient-icon" style="top: 16%; right: 8%; transform: rotate(12deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-    <!-- Яблоко -->
-    <svg class="ambient-icon" style="top: 48%; left: 4%; transform: rotate(-10deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M12 6.5c1.5-2 4-2.5 6-1 2 1.5 2.5 4.5 1 7.5-1.2 2.4-3 5-5 5-1.2 0-1.6-.6-2-.6s-.8.6-2 .6c-2 0-3.8-2.6-5-5-1.5-3-1-6 1-7.5 2-1.5 4.5-1 6 1z" />
-      <path d="M12 6.5V3" />
-    </svg>
-    <!-- Пробирка -->
-    <svg class="ambient-icon" style="top: 54%; right: 6%; transform: rotate(16deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M9 3h6" />
-      <path d="M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3" />
-      <path d="M7.5 15h9" />
-    </svg>
-    <!-- Книга внизу слева -->
-    <svg class="ambient-icon" style="bottom: 12%; left: 11%; transform: rotate(9deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-    </svg>
-    <!-- Пробирка внизу справа -->
-    <svg class="ambient-icon" style="bottom: 15%; right: 12%; transform: rotate(-14deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-      <path d="M14.5 2v7.5L19 18a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l4.5-8.5V2" />
-      <line x1="8" y1="2" x2="16" y2="2" />
-    </svg>
+
+<div class="bg-props" aria-hidden="true">
+  <!-- Колба -->
+  <svg class="prop prop-flask" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 10h14M28 10v13L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 23V10"/>
+    <path d="M19 40h26"/>
+  </svg>
+  <!-- Книжка -->
+  <svg class="prop prop-book" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 18c-5-4-13-5-20-3v31c7-2 15-1 20 3 5-4 13-5 20-3V15c-7-2-15-1-20 3z"/>
+    <path d="M32 18v31"/>
+  </svg>
+  <!-- Ручка -->
+  <svg class="prop prop-pen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 10l10 10-28 28-13 3 3-13 28-28z"/>
+    <path d="M39 15l10 10"/>
+  </svg>
+</div>
+
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-title" id="langTitle">Язык</div>
+  <div class="lang-group">
+    <button class="lang-opt active" data-lang="ru">RU</button>
+    <button class="lang-opt" data-lang="uz">UZ</button>
+    <button class="lang-opt" data-lang="en">EN</button>
   </div>
+  <button class="drawer-item" id="savedBtn">
+    <span id="savedLabel">Сохранённые</span>
+    <span id="savedCount">0</span>
+  </button>
+</aside>
 
-  <div class="page-shell">
-    <!-- Верхняя строка -->
-    <div class="top-utility">
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button class="lang-btn" data-lang="uz" type="button">UZ</button>
-        <button class="lang-btn active" data-lang="ru" type="button">RU</button>
-        <button class="lang-btn" data-lang="en" type="button">EN</button>
-      </div>
-
-      <div class="utility-group">
-        <button id="sound-toggle" class="icon-btn" type="button" title="Звук">
-          <span id="sound-icon">🔊</span>
-          <span id="sound-label">Звук: вкл</span>
-        </button>
-        <button id="reset-btn" class="icon-btn" type="button">
-          <span>↺</span>
-          <span id="reset-label">Новая игра</span>
-        </button>
-      </div>
+<main class="app">
+  <!-- Главный экран -->
+  <section class="screen active" id="homeScreen">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <div class="brand-name">SinfBattle</div>
+      <div class="brand-ai">AI</div>
     </div>
 
-    <!-- Заголовок / логотип -->
-    <header class="brand-hero">
-      <div class="brand-logo">
-        <span class="brand-badge">⚡</span>
-        <span>SinfBattle</span>
-        <span class="brand-ai-pill">AI</span>
-      </div>
-      <p id="brand-subtitle" class="brand-subtitle">Интерактивная командная викторина для класса</p>
-    </header>
+    <div class="search-box">
+      <input class="search-input" id="topicInput" type="text" autocomplete="off" />
+      <button class="send-btn" id="startBtn" aria-label="Start">↑</button>
+    </div>
 
-    <!-- Панель настроек и поиска -->
-    <section class="control-panel">
-      <div class="controls-row">
-        <div class="field-group">
-          <label id="search-label" class="field-label" for="search-input">Поиск по карточкам</label>
-          <input
-            id="search-input"
-            class="search-input"
-            type="search"
-            placeholder="Тема или номер вопроса..."
-          />
-        </div>
-
-        <div class="field-group">
-          <span id="grid-label" class="field-label">Размер сетки</span>
-          <div class="segmented">
-            <button class="seg-btn active" data-grid="16" type="button">16 карточек</button>
-            <button class="seg-btn" data-grid="24" type="button">24 карточки</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label id="teams-count-label" class="field-label" for="teams-select">Команд</label>
-          <select id="teams-select" class="select-input">
-            <option value="2">2 команды</option>
-            <option value="3">3 команды</option>
-            <option value="4">4 команды</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <span class="field-label" style="opacity: 0;">Действие</span>
-          <button id="finish-btn" class="primary-btn" type="button">Итоги и победитель</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Команды -->
-    <section id="teams-bar" class="teams-bar"></section>
-
-    <!-- Карточки сетки -->
-    <main>
-      <div id="board-grid" class="board-grid"></div>
-
-      <div class="footer-actions">
-        <span id="progress-text" class="team-meta">Открыто: 0 / 16</span>
-        <button id="shuffle-btn" class="secondary-btn" type="button">Перемешать сетку</button>
-      </div>
-    </main>
-  </div>
-
-  <!-- Модальное окно вопроса -->
-  <div id="question-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-meta">
-        <span id="modal-topic">Тема</span>
-        <span id="modal-points">+100</span>
-      </div>
-      <div id="modal-question" class="modal-question">Текст вопроса</div>
-
-      <div id="answer-box" class="answer-box" style="display: none;">
-        <strong id="answer-title">Ответ:</strong> <span id="modal-answer"></span>
+    <div class="controls-row">
+      <div class="seg-group" id="teamsGroup">
+        <button class="seg-btn" data-teams="1">1</button>
+        <button class="seg-btn active" data-teams="2">2</button>
+        <button class="seg-btn" data-teams="3">3</button>
       </div>
 
-      <div class="verdict-row">
-        <button id="btn-correct" class="verdict-btn correct" type="button">✓ Верно</button>
-        <button id="btn-wrong" class="verdict-btn wrong" type="button">✕ Неверно</button>
+      <div class="seg-group" id="cardsGroup">
+        <button class="seg-btn" data-cards="16">16</button>
+        <button class="seg-btn active" data-cards="24">24</button>
       </div>
+    </div>
+  </section>
 
-      <div class="modal-footer-row">
-        <button id="btn-reveal" class="secondary-btn" type="button">Показать ответ</button>
-        <button id="btn-close-modal" class="secondary-btn" type="button">Закрыть</button>
+  <!-- Игровой экран -->
+  <section class="screen game-screen" id="gameScreen">
+    <div class="teams-bar" id="teamsBar"></div>
+    <div class="grid g24" id="cardsGrid"></div>
+  </section>
+</main>
+
+<!-- Модалка вопроса -->
+<div class="modal-backdrop" id="qModalBackdrop">
+  <div class="modal" id="qModal">
+    <div class="modal-num" id="qNum">#1</div>
+    <div class="modal-box" id="qText"></div>
+    <div class="answer-box" id="aText"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="nextBtn">Далее</button>
+      <div class="judge-row" id="judgeRow">
+        <button class="btn btn-ok" id="correctBtn">Верно</button>
+        <button class="btn btn-bad" id="wrongBtn">Неверно</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Экран победителя -->
-  <div id="winner-modal" class="winner-modal" role="dialog" aria-modal="true">
-    <div class="winner-card">
-      <div class="trophy-badge">🏆</div>
-      <h2 id="winner-heading" class="winner-title">Победитель!</h2>
-      <div id="winner-team-name" class="winner-name">Команда 1</div>
-      <p id="winner-score-text" class="winner-score">Итоговый счёт: 0 очков</p>
-      <button id="winner-replay-btn" class="primary-btn" type="button">Сыграть ещё раз</button>
+<!-- Модалка победителя -->
+<div class="modal-backdrop" id="winModalBackdrop">
+  <div class="modal" id="winModal">
+    <div class="winner-trophy">🏆</div>
+    <div class="winner-title" id="winnerTitle"></div>
+    <div class="winner-scores" id="winnerScores"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="toHomeBtn">OK</button>
     </div>
   </div>
+</div>
 
-  <!-- Холст для салюта -->
-  <canvas id="confetti-canvas"></canvas>
+<!-- Модалка сохранённых -->
+<div class="modal-backdrop" id="savedModalBackdrop">
+  <div class="modal" id="savedModal">
+    <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;">Сохранённые</div>
+    <div class="saved-list" id="savedList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="closeSavedBtn">OK</button>
+    </div>
+  </div>
+</div>
 
-  <!-- Тост -->
-  <div id="toast" class="toast"></div>
+<script>
+(() => {
+  const I18N = {
+    ru: {
+      placeholder: "Тема, класс...",
+      langTitle: "Язык",
+      saved: "Сохранённые",
+      team: "Команда",
+      next: "Далее",
+      correct: "Верно",
+      wrong: "Неверно",
+      winner: "Победитель",
+      draw: "Ничья",
+      pts: "очк.",
+      emptySaved: "Пока пусто",
+      open: "Открыть",
+      qPlaceholder: (n) => `№ ${n}`,
+      aPlaceholder: (n) => `№ ${n}`
+    },
+    uz: {
+      placeholder: "Mavzu, sinf...",
+      langTitle: "Til",
+      saved: "Saqlanganlar",
+      team: "Jamoa",
+      next: "Keyingi",
+      correct: "To'g'ri",
+      wrong: "Noto'g'ri",
+      winner: "G'olib",
+      draw: "Durang",
+      pts: "ball",
+      emptySaved: "Hozircha bo'sh",
+      open: "Ochish",
+      qPlaceholder: (n) => `№ ${n}`,
+      aPlaceholder: (n) => `№ ${n}`
+    },
+    en: {
+      placeholder: "Topic, grade...",
+      langTitle: "Language",
+      saved: "Saved",
+      team: "Team",
+      next: "Next",
+      correct: "Correct",
+      wrong: "Incorrect",
+      winner: "Winner",
+      draw: "Draw",
+      pts: "pts",
+      emptySaved: "Empty",
+      open: "Open",
+      qPlaceholder: (n) => `#${n}`,
+      aPlaceholder: (n) => `#${n}`
+    }
+  };
 
-  <script>
-    const STORAGE_KEY = 'sinfbattle_ai_state_v1';
+  const STORAGE_KEY = "sinfbattle_saved_v1";
 
-    const I18N = {
-      ru: {
-        subtitle: 'Интерактивная командная викторина для класса',
-        soundOn: 'Звук: вкл',
-        soundOff: 'Звук: выкл',
-        reset: 'Новая игра',
-        searchLabel: 'Поиск по карточкам',
-        searchPlaceholder: 'Тема или номер вопроса...',
-        gridLabel: 'Размер сетки',
-        cardsSuffix: 'карточек',
-        teamsLabel: 'Команд',
-        teamPrefix: 'Команда',
-        turnBadge: 'Ход',
-        ptsShort: 'очк.',
-        finishBtn: 'Итоги и победитель',
-        shuffleBtn: 'Перемешать сетку',
-        progressPrefix: 'Открыто:',
-        revealBtn: 'Показать ответ',
-        hideBtn: 'Скрыть ответ',
-        answerTitle: 'Ответ:',
-        correctBtn: '✓ Верно',
-        wrongBtn: '✕ Неверно',
-        closeBtn: 'Закрыть',
-        winnerHeading: 'Победитель!',
-        drawText: 'Ничья между лидерами!',
-        finalScore: 'Итоговый счёт:',
-        replayBtn: 'Сыграть ещё раз',
-        toastCorrect: 'Верно! Очки начислены',
-        toastWrong: 'Неверно! Ход переходит дальше',
-        toastShuffled: 'Карточки перемешаны',
-        toastReset: 'Игра сброшена'
-      },
-      uz: {
-        subtitle: 'Sinf uchun interaktiv jamoaviy viktorina',
-        soundOn: 'Ovoz: yoqilgan',
-        soundOff: 'Ovoz: o‘chirilgan',
-        reset: 'Yangi o‘yin',
-        searchLabel: 'Kartochkalar bo‘yicha qidiruv',
-        searchPlaceholder: 'Mavzu yoki savol raqami...',
-        gridLabel: 'Katakchalar soni',
-        cardsSuffix: 'ta karta',
-        teamsLabel: 'Jamoalar',
-        teamPrefix: 'Jamoa',
-        turnBadge: 'Navbat',
-        ptsShort: 'ball',
-        finishBtn: 'Natija va g‘olib',
-        shuffleBtn: 'Kartalarni aralashtirish',
-        progressPrefix: 'Ochildi:',
-        revealBtn: 'Javobni ko‘rsatish',
-        hideBtn: 'Javobni yashirish',
-        answerTitle: 'Javob:',
-        correctBtn: '✓ To‘g‘ri',
-        wrongBtn: '✕ Noto‘g‘ri',
-        closeBtn: 'Yopish',
-        winnerHeading: 'G‘olib!',
-        drawText: 'Yetakchilar o‘rtasida durang!',
-        finalScore: 'Yakuniy hisob:',
-        replayBtn: 'Qayta o‘ynash',
-        toastCorrect: 'To‘g‘ri! Ball qo‘shildi',
-        toastWrong: 'Noto‘g‘ri! Navbat o‘tdi',
-        toastShuffled: 'Kartalar aralashtirildi',
-        toastReset: 'O‘yin yangilandi'
-      },
-      en: {
-        subtitle: 'Interactive team classroom quiz game',
-        soundOn: 'Sound: on',
-        soundOff: 'Sound: off',
-        reset: 'New game',
-        searchLabel: 'Search cards',
-        searchPlaceholder: 'Topic or question number...',
-        gridLabel: 'Grid size',
-        cardsSuffix: 'cards',
-        teamsLabel: 'Teams',
-        teamPrefix: 'Team',
-        turnBadge: 'Turn',
-        ptsShort: 'pts',
-        finishBtn: 'Winner & Results',
-        shuffleBtn: 'Shuffle grid',
-        progressPrefix: 'Opened:',
-        revealBtn: 'Show answer',
-        hideBtn: 'Hide answer',
-        answerTitle: 'Answer:',
-        correctBtn: '✓ Correct',
-        wrongBtn: '✕ Wrong',
-        closeBtn: 'Close',
-        winnerHeading: 'Winner!',
-        drawText: 'Tie at the top!',
-        finalScore: 'Final score:',
-        replayBtn: 'Play again',
-        toastCorrect: 'Correct! Points awarded',
-        toastWrong: 'Wrong! Next team’s turn',
-        toastShuffled: 'Cards shuffled',
-        toastReset: 'Game reset'
-      }
+  let state = {
+    lang: "ru",
+    teamsCount: 2,
+    cardsCount: 24,
+    topic: "",
+    scores: [0, 0],
+    turn: 0,
+    used: [],
+    activeCard: null
+  };
+
+  const el = (id) => document.getElementById(id);
+
+  function t() {
+    return I18N[state.lang] || I18N.ru;
+  }
+
+  function applyTexts() {
+    const tr = t();
+    el("topicInput").placeholder = tr.placeholder;
+    el("langTitle").textContent = tr.langTitle;
+    el("savedLabel").textContent = tr.saved;
+    el("savedModalTitle").textContent = tr.saved;
+    el("nextBtn").textContent = tr.next;
+    el("correctBtn").textContent = tr.correct;
+    el("wrongBtn").textContent = tr.wrong;
+    document.querySelectorAll(".lang-opt").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+    });
+    renderTeams();
+    updateSavedBadge();
+  }
+
+  function getSaved() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function setSaved(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedBadge();
+  }
+
+  function updateSavedBadge() {
+    el("savedCount").textContent = getSaved().length;
+  }
+
+  function saveSnapshot() {
+    if (!state.used.length && state.scores.every(s => s === 0)) return;
+    const list = getSaved();
+    const entry = {
+      id: Date.now(),
+      topic: state.topic || "—",
+      teamsCount: state.teamsCount,
+      cardsCount: state.cardsCount,
+      scores: [...state.scores],
+      turn: state.turn,
+      used: [...state.used]
     };
+    const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
+    filtered.unshift(entry);
+    setSaved(filtered.slice(0, 12));
+  }
 
-    const QUESTION_BANK = [
-      { topic: { ru: 'Информатика', uz: 'Informatika', en: 'Computer Science' }, points: 100, q: { ru: 'Сколько бит в одном байте?', uz: 'Bir baytda necha bit bor?', en: 'How many bits are in one byte?' }, a: { ru: '8 бит', uz: '8 bit', en: '8 bits' } },
-      { topic: { ru: 'География', uz: 'Geografiya', en: 'Geography' }, points: 100, q: { ru: 'Какой океан самый большой на Земле?', uz: 'Yerdagi eng katta okean qaysi?', en: 'Which ocean is the largest on Earth?' }, a: { ru: 'Тихий океан', uz: 'Tinch okeani', en: 'Pacific Ocean' } },
-      { topic: { ru: 'Математика', uz: 'Matematika', en: 'Mathematics' }, points: 150, q: { ru: 'Чему равен квадратный корень из 144?', uz: '144 ning kvadrat ildizi nechaga teng?', en: 'What is the square root of 144?' }, a: { ru: '12', uz: '12', en: '12' } },
-      { topic: { ru: 'История', uz: 'Tarix', en: 'History' }, points: 150, q: { ru: 'В каком году человек впервые полетел в космос?', uz: 'Inson ilk bor koinotga qachon uchgan?', en: 'In what year did humans first go to space?' }, a: { ru: '1961 год', uz: '1961-yil', en: '1961' } },
-      { topic: { ru: 'Физика', uz: 'Fizika', en: 'Physics' }, points: 200, q: { ru: 'В каких единицах измеряется сила тока?', uz: 'Elektr toki kuchi qaysi birlikda o‘lchanadi?', en: 'What unit is electric current measured in?' }, a: { ru: 'Ампер (А)', uz: 'Amper (A)', en: 'Ampere (A)' } },
-      { topic: { ru: 'Химия', uz: 'Kimyo', en: 'Chemistry' }, points: 200, q: { ru: 'Какая химическая формула у воды?', uz: 'Suvning kimyoviy formulasi qanday?', en: 'What is the chemical formula of water?' }, a: { ru: 'H₂O', uz: 'H₂O', en: 'H₂O' } },
-      { topic: { ru: 'Английский', uz: 'Ingliz tili', en: 'English' }, points: 150, q: { ru: 'Переведи слово "knowledge" на русский.', uz: '“Knowledge” so‘zini tarjima qiling.', en: 'What does "knowledge" mean?' }, a: { ru: 'Знание', uz: 'Bilim', en: 'Knowledge' } },
-      { topic: { ru: 'Биология', uz: 'Biologiya', en: 'Biology' }, points: 200, q: { ru: 'Какой орган качает кровь по организму?', uz: 'Qonni organizm bo‘ylab haydaydigan a’zo qaysi?', en: 'Which organ pumps blood through the body?' }, a: { ru: 'Сердце', uz: 'Yurak', en: 'Heart' } },
-      { topic: { ru: 'Литература', uz: 'Adabiyot', en: 'Literature' }, points: 150, q: { ru: 'Кто написал роман «Преступление и наказание»?', uz: '«Jinoyat va jazo» asarini kim yozgan?', en: 'Who wrote "Crime and Punishment"?' }, a: { ru: 'Фёдор Достоевский', uz: 'Fyodor Dostoyevskiy', en: 'Fyodor Dostoevsky' } },
-      { topic: { ru: 'Астрономия', uz: 'Astronomiya', en: 'Astronomy' }, points: 250, q: { ru: 'Какая планета Солнечной системы ближе всего к Солнцу?', uz: 'Quyoshga eng yaqin sayyora qaysi?', en: 'Which planet is closest to the Sun?' }, a: { ru: 'Меркурий', uz: 'Merkuriy', en: 'Mercury' } },
-      { topic: { ru: 'Информатика', uz: 'Informatika', en: 'Computer Science' }, points: 200, q: { ru: 'Что означает аббревиатура HTML?', uz: 'HTML abbreviaturasi nimani anglatadi?', en: 'What does HTML stand for?' }, a: { ru: 'HyperText Markup Language', uz: 'HyperText Markup Language', en: 'HyperText Markup Language' } },
-      { topic: { ru: 'География', uz: 'Geografiya', en: 'Geography' }, points: 250, q: { ru: 'Какая река самая длинная в мире?', uz: 'Dunyodagi eng uzun daryo qaysi?', en: 'Which river is the longest in the world?' }, a: { ru: 'Нил (или Амазонка по дискуссиям)', uz: 'Nil', en: 'Nile' } },
-      { topic: { ru: 'Математика', uz: 'Matematika', en: 'Mathematics' }, points: 250, q: { ru: 'Сколько градусов в сумме углов любого треугольника?', uz: 'Uchburchak ichki burchaklari yig‘indisi necha gradus?', en: 'What is the sum of angles in any triangle?' }, a: { ru: '180°', uz: '180°', en: '180°' } },
-      { topic: { ru: 'Физика', uz: 'Fizika', en: 'Physics' }, points: 300, q: { ru: 'Как называется явление отражения света от зеркала?', uz: 'Yorug‘likning ko‘zgudan qaytish hodisasi nima deyiladi?', en: 'What is the bouncing of light off a surface called?' }, a: { ru: 'Отражение света', uz: 'Yorug‘likning qaytishi', en: 'Reflection' } },
-      { topic: { ru: 'Химия', uz: 'Kimyo', en: 'Chemistry' }, points: 250, q: { ru: 'Какой газ преобладает в атмосфере Земли?', uz: 'Yer atmosferasida qaysi gaz eng ko‘p?', en: 'Which gas makes up most of Earth’s atmosphere?' }, a: { ru: 'Азот (~78%)', uz: 'Azot (~78%)', en: 'Nitrogen (~78%)' } },
-      { topic: { ru: 'Логика', uz: 'Mantiq', en: 'Logic' }, points: 300, q: { ru: 'Что тяжелее: 1 кг железа или 1 кг ваты?', uz: '1 kg temir og‘irmi yoki 1 kg paxta?', en: 'Which is heavier: 1 kg of steel or 1 kg of feathers?' }, a: { ru: 'Одинаково — по 1 кг', uz: 'Baravar — 1 kg dan', en: 'They weigh the same' } },
-      { topic: { ru: 'История', uz: 'Tarix', en: 'History' }, points: 200, q: { ru: 'Как называлась древняя система письма в Египте?', uz: 'Qadimgi Misrdagi yozuv tizimi qanday atalgan?', en: 'What was the ancient Egyptian writing system called?' }, a: { ru: 'Иероглифы', uz: 'Ierogliflar', en: 'Hieroglyphics' } },
-      { topic: { ru: 'Биология', uz: 'Biologiya', en: 'Biology' }, points: 250, q: { ru: 'Как называется процесс образования глюкозы на свету у растений?', uz: 'O‘simliklarda yorug‘likda modda hosil bo‘lish jarayoni?', en: 'What process do plants use to make food using sunlight?' }, a: { ru: 'Фотосинтез', uz: 'Fotosintez', en: 'Photosynthesis' } },
-      { topic: { ru: 'Английский', uz: 'Ingliz tili', en: 'English' }, points: 200, q: { ru: 'Past Simple форма глагола "go"?', uz: '“Go” fe’lining o‘tgan zamon shakli?', en: 'What is the past tense of "go"?' }, a: { ru: 'Went', uz: 'Went', en: 'Went' } },
-      { topic: { ru: 'Математика', uz: 'Matematika', en: 'Mathematics' }, points: 300, q: { ru: 'Чему равно 15% от 200?', uz: '200 ning 15% i nechaga teng?', en: 'What is 15% of 200?' }, a: { ru: '30', uz: '30', en: '30' } },
-      { topic: { ru: 'Информатика', uz: 'Informatika', en: 'Computer Science' }, points: 250, q: { ru: 'Какая система счисления использует только 0 и 1?', uz: 'Faqat 0 va 1 dan foydalanadigan sanoq sistemasi?', en: 'Which number system uses only 0 and 1?' }, a: { ru: 'Двоичная', uz: 'Ikkilik sanoq sistemasi', en: 'Binary' } },
-      { topic: { ru: 'География', uz: 'Geografiya', en: 'Geography' }, points: 300, q: { ru: 'Какой материк омывается всеми четырьмя океанами?', uz: 'Qaysi materik barcha okeanlar bilan yuviladi?', en: 'Which continent is surrounded by all major oceans?' }, a: { ru: 'Евразия', uz: 'Yevrosiyo', en: 'Eurasia' } },
-      { topic: { ru: 'Астрономия', uz: 'Astronomiya', en: 'Astronomy' }, points: 300, q: { ru: 'Как называется естественный спутник Земли?', uz: 'Yerning tabiiy yo‘ldoshi nima deb ataladi?', en: 'What is Earth’s natural satellite called?' }, a: { ru: 'Луна', uz: 'Oy', en: 'Moon' } },
-      { topic: { ru: 'Физика', uz: 'Fizika', en: 'Physics' }, points: 350, q: { ru: 'Чему равна примерная скорость света в вакууме?', uz: 'Vakuumda yorug‘lik tezligi taxminan qancha?', en: 'What is the approximate speed of light in vacuum?' }, a: { ru: 'Около 300 000 км/с', uz: 'Taxminan 300 000 km/s', en: 'About 300,000 km/s' } }
-    ];
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    el(id).classList.add("active");
+  }
 
-    // Звуковой движок (Web Audio API) — без внешних файлов
-    const SoundEngine = {
-      ctx: null,
-      ensureCtx() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-      },
-      playCorrect(enabled) {
-        if (!enabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.08 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.08 + 0.24);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.26);
+  function renderTeams(bumpIndex = null) {
+    const tr = t();
+    const bar = el("teamsBar");
+    bar.innerHTML = "";
+    for (let i = 0; i < state.teamsCount; i++) {
+      const card = document.createElement("div");
+      card.className = "team-card" + (i === state.turn ? " active" : "");
+      card.innerHTML = `
+        <div class="team-label">${tr.team} ${i + 1}</div>
+        <div class="team-score${bumpIndex === i ? " bump" : ""}">${state.scores[i] ?? 0}</div>
+      `;
+      bar.appendChild(card);
+    }
+    if (bumpIndex !== null) {
+      setTimeout(() => {
+        const sc = bar.children[bumpIndex]?.querySelector(".team-score");
+        if (sc) sc.classList.remove("bump");
+      }, 240);
+    }
+  }
+
+  function renderGrid() {
+    const grid = el("cardsGrid");
+    grid.className = "grid " + (state.cardsCount === 16 ? "g16" : "g24");
+    grid.innerHTML = "";
+    for (let i = 1; i <= state.cardsCount; i++) {
+      const btn = document.createElement("button");
+      const isUsed = state.used.includes(i);
+      btn.className = "sq-card" + (isUsed ? " used" : "");
+      btn.style.setProperty("--d", `${(i - 1) * 24}ms`);
+      btn.textContent = i;
+      btn.disabled = isUsed;
+      btn.addEventListener("click", () => openCard(i));
+      grid.appendChild(btn);
+    }
+  }
+
+  function startGame() {
+    state.topic = el("topicInput").value.trim();
+    state.scores = Array(state.teamsCount).fill(0);
+    state.turn = 0;
+    state.used = [];
+    state.activeCard = null;
+    showScreen("gameScreen");
+    renderTeams();
+    renderGrid();
+  }
+
+  function openModal(backdropId) {
+    const b = el(backdropId);
+    b.classList.add("open");
+  }
+
+  function closeModal(backdropId) {
+    const b = el(backdropId);
+    b.classList.remove("open");
+  }
+
+  function openCard(num) {
+    if (state.used.includes(num)) return;
+    const tr = t();
+    state.activeCard = num;
+    el("qNum").textContent = `#${num}`;
+    el("qText").textContent = tr.qPlaceholder(num);
+    el("aText").textContent = tr.aPlaceholder(num);
+    el("aText").classList.remove("visible");
+    el("nextBtn").style.display = "inline-block";
+    el("judgeRow").classList.remove("visible");
+    openModal("qModalBackdrop");
+  }
+
+  el("nextBtn").addEventListener("click", () => {
+    el("nextBtn").style.display = "none";
+    el("aText").classList.add("visible");
+    el("judgeRow").classList.add("visible");
+  });
+
+  function finishCard(isCorrect) {
+    const num = state.activeCard;
+    if (num == null) return;
+    const bumpedTeam = isCorrect ? state.turn : null;
+    if (isCorrect) {
+      state.scores[state.turn] = (state.scores[state.turn] || 0) + 100;
+    }
+    if (!state.used.includes(num)) {
+      state.used.push(num);
+    }
+    state.turn = (state.turn + 1) % state.teamsCount;
+    state.activeCard = null;
+    closeModal("qModalBackdrop");
+    renderTeams(bumpedTeam);
+    renderGrid();
+    saveSnapshot();
+
+    if (state.used.length >= state.cardsCount) {
+      setTimeout(showWinner, 280);
+    }
+  }
+
+  el("correctBtn").addEventListener("click", () => finishCard(true));
+  el("wrongBtn").addEventListener("click", () => finishCard(false));
+
+  function showWinner() {
+    const tr = t();
+    const maxScore = Math.max(...state.scores);
+    const winners = state.scores
+      .map((s, idx) => ({ s, idx }))
+      .filter(x => x.s === maxScore);
+
+    el("winnerTitle").textContent = winners.length > 1
+      ? tr.draw
+      : `${tr.winner}: ${tr.team} ${winners[0].idx + 1}`;
+
+    const box = el("winnerScores");
+    box.innerHTML = "";
+    state.scores.forEach((s, idx) => {
+      const row = document.createElement("div");
+      row.className = "winner-row";
+      row.innerHTML = `<span>${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
+      box.appendChild(row);
+    });
+    openModal("winModalBackdrop");
+  }
+
+  el("toHomeBtn").addEventListener("click", () => {
+    closeModal("winModalBackdrop");
+    showScreen("homeScreen");
+  });
+
+  /* Меню */
+  function toggleDrawer(force) {
+    const open = typeof force === "boolean" ? force : !el("drawer").classList.contains("open");
+    el("drawer").classList.toggle("open", open);
+    el("drawerBackdrop").classList.toggle("open", open);
+  }
+
+  el("menuBtn").addEventListener("click", () => toggleDrawer());
+  el("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
+
+  document.querySelectorAll(".lang-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      applyTexts();
+    });
+  });
+
+  el("savedBtn").addEventListener("click", () => {
+    toggleDrawer(false);
+    const tr = t();
+    const list = getSaved();
+    const container = el("savedList");
+    container.innerHTML = "";
+    if (!list.length) {
+      container.innerHTML = `<div class="saved-empty">${tr.emptySaved}</div>`;
+    } else {
+      list.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        div.innerHTML = `
+          <div class="saved-meta">${item.topic} · ${item.teamsCount}T · ${item.cardsCount}</div>
+          <button class="btn btn-primary btn-mini">${tr.open}</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          state.teamsCount = item.teamsCount;
+          state.cardsCount = item.cardsCount;
+          state.topic = item.topic === "—" ? "" : item.topic;
+          state.scores = [...item.scores];
+          state.turn = item.turn || 0;
+          state.used = [...item.used];
+          state.activeCard = null;
+          closeModal("savedModalBackdrop");
+          showScreen("gameScreen");
+          renderTeams();
+          renderGrid();
         });
-      },
-      playWrong(enabled) {
-        if (!enabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const notes = [260, 195];
-        notes.forEach((freq, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.13);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.13);
-          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.13 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.13 + 0.25);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.13);
-          osc.stop(now + idx * 0.13 + 0.27);
-        });
-      }
-    };
-
-    function createInitialState(gridSize = 16, teamCount = 2, lang = 'ru', soundEnabled = true) {
-      const sliced = QUESTION_BANK.slice(0, gridSize);
-      const cards = sliced.map((item, idx) => ({
-        id: idx + 1,
-        num: idx + 1,
-        topic: item.topic,
-        points: item.points,
-        q: item.q,
-        a: item.a,
-        used: false
-      }));
-
-      const t = I18N[lang] || I18N.ru;
-      const teams = Array.from({ length: teamCount }, (_, i) => ({
-        id: i,
-        name: `${t.teamPrefix} ${i + 1}`,
-        score: 0
-      }));
-
-      return {
-        lang,
-        soundEnabled,
-        gridSize,
-        teamCount,
-        currentTurn: 0,
-        search: '',
-        teams,
-        cards
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.cards) || !Array.isArray(parsed.teams)) {
-          return createInitialState();
-        }
-        return parsed;
-      } catch {
-        return createInitialState();
-      }
-    }
-
-    let state = loadState();
-    let activeCardId = null;
-    let lastBumpedTeam = null;
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2200);
-    }
-
-    function applyStaticTranslations() {
-      const t = I18N[state.lang] || I18N.ru;
-      document.documentElement.lang = state.lang;
-
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+        container.appendChild(div);
       });
-
-      document.getElementById('brand-subtitle').textContent = t.subtitle;
-      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = state.soundEnabled ? t.soundOn : t.soundOff;
-      document.getElementById('sound-toggle').classList.toggle('muted', !state.soundEnabled);
-      document.getElementById('reset-label').textContent = t.reset;
-
-      document.getElementById('search-label').textContent = t.searchLabel;
-      document.getElementById('search-input').placeholder = t.searchPlaceholder;
-      document.getElementById('search-input').value = state.search || '';
-
-      document.getElementById('grid-label').textContent = t.gridLabel;
-      document.querySelectorAll('.seg-btn').forEach((btn) => {
-        const size = Number(btn.dataset.grid);
-        btn.textContent = `${size} ${t.cardsSuffix}`;
-        btn.classList.toggle('active', size === state.gridSize);
-      });
-
-      document.getElementById('teams-count-label').textContent = t.teamsLabel;
-      const teamsSelect = document.getElementById('teams-select');
-      teamsSelect.value = String(state.teamCount);
-      Array.from(teamsSelect.options).forEach((opt) => {
-        const n = Number(opt.value);
-        opt.textContent = `${n} ${t.teamPrefix.toLowerCase()}...`.replace('...', n === 1 ? '' : state.lang === 'ru' ? (n < 5 ? 'ы' : '') : state.lang === 'en' ? 's' : 'si');
-        if (state.lang === 'ru') opt.textContent = `${n} ${n === 2 ? 'команды' : 'команд'}`;
-        if (state.lang === 'en') opt.textContent = `${n} teams`;
-        if (state.lang === 'uz') opt.textContent = `${n} ta jamoa`;
-      });
-
-      document.getElementById('finish-btn').textContent = t.finishBtn;
-      document.getElementById('shuffle-btn').textContent = t.shuffleBtn;
-      document.getElementById('btn-correct').textContent = t.correctBtn;
-      document.getElementById('btn-wrong').textContent = t.wrongBtn;
-      document.getElementById('btn-close-modal').textContent = t.closeBtn;
-      document.getElementById('answer-title').textContent = t.answerTitle;
-      document.getElementById('winner-heading').textContent = t.winnerHeading;
-      document.getElementById('winner-replay-btn').textContent = t.replayBtn;
     }
+    openModal("savedModalBackdrop");
+  });
 
-    function renderTeams() {
-      const t = I18N[state.lang] || I18N.ru;
-      const bar = document.getElementById('teams-bar');
-      bar.innerHTML = '';
+  el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
 
-      state.teams.forEach((team, idx) => {
-        const card = document.createElement('div');
-        card.className = 'team-card' + (idx === state.currentTurn ? ' active-turn' : '');
+  /* Переключатели команд и карточек */
+  el("teamsGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.teamsCount = Number(btn.dataset.teams);
+    el("teamsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
 
-        const header = document.createElement('div');
-        header.className = 'team-header';
+  el("cardsGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.cardsCount = Number(btn.dataset.cards);
+    el("cardsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
 
-        const nameInput = document.createElement('input');
-        nameInput.className = 'team-name-input';
-        nameInput.value = team.name;
-        nameInput.setAttribute('aria-label', t.teamPrefix);
-        nameInput.addEventListener('change', (e) => {
-          team.name = e.target.value.trim() || `${t.teamPrefix} ${idx + 1}`;
-          saveState();
-        });
+  el("startBtn").addEventListener("click", startGame);
+  el("topicInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") startGame();
+  });
 
-        const badge = document.createElement('span');
-        badge.className = 'turn-pill';
-        badge.textContent = t.turnBadge;
-
-        header.appendChild(nameInput);
-        header.appendChild(badge);
-
-        const scoreRow = document.createElement('div');
-        scoreRow.className = 'team-score-row';
-
-        const scoreEl = document.createElement('div');
-        scoreEl.className = 'team-score' + (lastBumpedTeam === idx ? ' bump' : '');
-        scoreEl.textContent = team.score;
-
-        const metaEl = document.createElement('div');
-        metaEl.className = 'team-meta';
-        metaEl.textContent = t.ptsShort;
-
-        scoreRow.appendChild(scoreEl);
-        scoreRow.appendChild(metaEl);
-
-        card.appendChild(header);
-        card.appendChild(scoreRow);
-        bar.appendChild(card);
-      });
-
-      lastBumpedTeam = null;
-    }
-
-    function renderBoard() {
-      const t = I18N[state.lang] || I18N.ru;
-      const grid = document.getElementById('board-grid');
-      const query = (state.search || '').trim().toLowerCase();
-      grid.innerHTML = '';
-
-      let usedCount = 0;
-
-      state.cards.forEach((cardData, idx) => {
-        if (cardData.used) usedCount += 1;
-
-        const topicText = cardData.topic[state.lang] || cardData.topic.ru;
-        const matchesQuery =
-          !query ||
-          String(cardData.num).includes(query) ||
-          topicText.toLowerCase().includes(query);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className =
-          'tile-card' +
-          (cardData.used ? ' used' : '') +
-          (!matchesQuery ? ' filtered-out' : '');
-        btn.style.animationDelay = `${Math.min(idx * 22, 350)}ms`;
-
-        const top = document.createElement('div');
-        top.className = 'tile-top';
-
-        const numEl = document.createElement('span');
-        numEl.className = 'tile-num';
-        numEl.textContent = `#${cardData.num}`;
-
-        const ptsEl = document.createElement('span');
-        ptsEl.className = 'tile-points';
-        ptsEl.textContent = `+${cardData.points}`;
-
-        top.appendChild(numEl);
-        top.appendChild(ptsEl);
-
-        const topicEl = document.createElement('div');
-        topicEl.className = 'tile-topic';
-        topicEl.textContent = topicText;
-
-        btn.appendChild(top);
-        btn.appendChild(topicEl);
-
-        if (!cardData.used) {
-          btn.addEventListener('click', () => openQuestion(cardData.id));
-        }
-
-        grid.appendChild(btn);
-      });
-
-      document.getElementById('progress-text').textContent =
-        `${t.progressPrefix} ${usedCount} / ${state.cards.length}`;
-    }
-
-    function openQuestion(cardId) {
-      const cardData = state.cards.find((c) => c.id === cardId);
-      if (!cardData || cardData.used) return;
-
-      activeCardId = cardId;
-      const t = I18N[state.lang] || I18N.ru;
-
-      document.getElementById('modal-topic').textContent =
-        `${cardData.topic[state.lang] || cardData.topic.ru} · #${cardData.num}`;
-      document.getElementById('modal-points').textContent = `+${cardData.points} ${t.ptsShort}`;
-      document.getElementById('modal-question').textContent =
-        cardData.q[state.lang] || cardData.q.ru;
-      document.getElementById('modal-answer').textContent =
-        cardData.a[state.lang] || cardData.a.ru;
-
-      const ansBox = document.getElementById('answer-box');
-      ansBox.style.display = 'none';
-      document.getElementById('btn-reveal').textContent = t.revealBtn;
-
-      const backdrop = document.getElementById('question-modal');
-      backdrop.classList.add('open');
-    }
-
-    function closeQuestionModal() {
-      activeCardId = null;
-      document.getElementById('question-modal').classList.remove('open');
-    }
-
-    function resolveQuestion(isCorrect) {
-      if (activeCardId === null) return;
-      const t = I18N[state.lang] || I18N.ru;
-      const cardData = state.cards.find((c) => c.id === activeCardId);
-      if (!cardData) return;
-
-      cardData.used = true;
-      const currentTeamIdx = state.currentTurn;
-
-      if (isCorrect) {
-        state.teams[currentTeamIdx].score += cardData.points;
-        lastBumpedTeam = currentTeamIdx;
-        SoundEngine.playCorrect(state.soundEnabled);
-        showToast(t.toastCorrect);
-      } else {
-        SoundEngine.playWrong(state.soundEnabled);
-        showToast(t.toastWrong);
-      }
-
-      state.currentTurn = (state.currentTurn + 1) % state.teams.length;
-      saveState();
-      closeQuestionModal();
-      renderTeams();
-      renderBoard();
-
-      if (state.cards.every((c) => c.used)) {
-        setTimeout(() => showWinnerScreen(), 420);
-      }
-    }
-
-    // Салют / конфетти на canvas
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      canvas.classList.add('active');
-
-      const colors = ['#1a73e8', '#16a34a', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
-      const particles = Array.from({ length: 120 }, () => {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 2.5 + Math.random() * 7;
-        return {
-          x: canvas.width * (0.25 + Math.random() * 0.5),
-          y: canvas.height * (0.25 + Math.random() * 0.25),
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 3.5,
-          size: 5 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI,
-          vRot: (Math.random() - 0.5) * 0.22,
-          life: 1
-        };
-      });
-
-      let frame = 0;
-      function tick() {
-        frame += 1;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        particles.forEach((p) => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.16;
-          p.vx *= 0.99;
-          p.rot += p.vRot;
-          if (frame > 55) p.life -= 0.022;
-
-          if (p.life > 0) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-            ctx.restore();
-          }
-        });
-
-        if (frame < 130 && particles.some((p) => p.life > 0)) {
-          requestAnimationFrame(tick);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.classList.remove('active');
-        }
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    function showWinnerScreen() {
-      const t = I18N[state.lang] || I18N.ru;
-      const sorted = [...state.teams].sort((a, b) => b.score - a.score);
-      const topScore = sorted[0]?.score ?? 0;
-      const topTeams = sorted.filter((item) => item.score === topScore);
-
-      document.getElementById('winner-heading').textContent = t.winnerHeading;
-      document.getElementById('winner-team-name').textContent =
-        topTeams.length > 1
-          ? `${t.drawText} (${topTeams.map((x) => x.name).join(' & ')})`
-          : topTeams[0]?.name || '';
-      document.getElementById('winner-score-text').textContent =
-        `${t.finalScore} ${topScore} ${t.ptsShort}`;
-
-      document.getElementById('winner-modal').classList.add('open');
-      SoundEngine.playCorrect(state.soundEnabled);
-      launchConfetti();
-    }
-
-    function hideWinnerScreen() {
-      document.getElementById('winner-modal').classList.remove('open');
-    }
-
-    function rebuildAll() {
-      applyStaticTranslations();
-      renderTeams();
-      renderBoard();
-      saveState();
-    }
-
-    // События интерфейса
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.lang = btn.dataset.lang;
-        rebuildAll();
-      });
-    });
-
-    document.getElementById('sound-toggle').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      if (state.soundEnabled) SoundEngine.playCorrect(true);
-      rebuildAll();
-    });
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      saveState();
-      renderBoard();
-    });
-
-    document.querySelectorAll('.seg-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextGrid = Number(btn.dataset.grid);
-        if (nextGrid === state.gridSize) return;
-        state = createInitialState(nextGrid, state.teamCount, state.lang, state.soundEnabled);
-        rebuildAll();
-      });
-    });
-
-    document.getElementById('teams-select').addEventListener('change', (e) => {
-      const nextCount = Number(e.target.value);
-      state.teamCount = nextCount;
-      const t = I18N[state.lang] || I18N.ru;
-      if (state.teams.length < nextCount) {
-        for (let i = state.teams.length; i < nextCount; i++) {
-          state.teams.push({ id: i, name: `${t.teamPrefix} ${i + 1}`, score: 0 });
-        }
-      } else {
-        state.teams = state.teams.slice(0, nextCount);
-      }
-      state.currentTurn = state.currentTurn % state.teams.length;
-      rebuildAll();
-    });
-
-    document.getElementById('shuffle-btn').addEventListener('click', () => {
-      const t = I18N[state.lang] || I18N.ru;
-      for (let i = state.cards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
-      }
-      saveState();
-      renderBoard();
-      showToast(t.toastShuffled);
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      const t = I18N[state.lang] || I18N.ru;
-      state = createInitialState(state.gridSize, state.teamCount, state.lang, state.soundEnabled);
-      rebuildAll();
-      showToast(t.toastReset);
-    });
-
-    document.getElementById('finish-btn').addEventListener('click', () => {
-      showWinnerScreen();
-    });
-
-    document.getElementById('btn-reveal').addEventListener('click', () => {
-      const t = I18N[state.lang] || I18N.ru;
-      const box = document.getElementById('answer-box');
-      const isHidden = box.style.display === 'none';
-      box.style.display = isHidden ? 'block' : 'none';
-      document.getElementById('btn-reveal').textContent = isHidden ? t.hideBtn : t.revealBtn;
-    });
-
-    document.getElementById('btn-correct').addEventListener('click', () => resolveQuestion(true));
-    document.getElementById('btn-wrong').addEventListener('click', () => resolveQuestion(false));
-    document.getElementById('btn-close-modal').addEventListener('click', closeQuestionModal);
-
-    document.getElementById('question-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'question-modal') closeQuestionModal();
-    });
-
-    document.getElementById('winner-replay-btn').addEventListener('click', () => {
-      hideWinnerScreen();
-      state = createInitialState(state.gridSize, state.teamCount, state.lang, state.soundEnabled);
-      rebuildAll();
-    });
-
-    window.addEventListener('resize', () => {
-      const canvas = document.getElementById('confetti-canvas');
-      if (canvas.classList.contains('active')) {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    });
-
-    // Первый запуск
-    rebuildAll();
-  </script>
+  applyTexts();
+})();
+</script>
 </body>
 </html>
