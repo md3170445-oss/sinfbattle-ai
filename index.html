@@ -1,1830 +1,1790 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SinfBattle AI</title>
-<style>
-  :root {
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --blue: #2563eb;
-    --blue-dark: #1d4ed8;
-    --blue-soft: #eff6ff;
-    --ok: #16a34a;
-    --bad: #dc2626;
-    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 22px 45px -12px rgba(15, 23, 42, 0.16);
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* Белый фон + цветные 3D-предметы и стикеры/эмоции */
-  .bg-props {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .prop-3d {
-    position: absolute;
-    opacity: 0.78;
-    filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.14)) drop-shadow(0 2px 3px rgba(15, 23, 42, 0.08));
-    animation: float3d var(--dur, 8.5s) var(--ease) infinite alternate;
-    animation-delay: var(--delay, 0s);
-    will-change: transform;
-    --rot: 0deg;
-  }
-
-  @keyframes float3d {
-    0% {
-      transform: translate3d(0px, 0px, 0) rotate(var(--rot)) scale(1);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SinfBattle AI</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 22px 45px -12px rgba(15, 23, 42, 0.16);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    50% {
-      transform: translate3d(var(--dx, 7px), var(--dy, -9px), 0) rotate(calc(var(--rot) + var(--drot, 5deg))) scale(1.04);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      overflow-x: hidden;
+      position: relative;
     }
-    100% {
-      transform: translate3d(calc(var(--dx, 7px) * -0.5), calc(var(--dy, -9px) * -0.6), 0) rotate(calc(var(--rot) - var(--drot, 5deg))) scale(0.98);
+
+    /* Белый фон + цветные 3D-предметы и стикеры/эмоции */
+    .bg-props { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .prop-3d {
+      position: absolute;
+      opacity: 0.78;
+      filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.14)) drop-shadow(0 2px 3px rgba(15, 23, 42, 0.08));
+      animation: float3d var(--dur, 8.5s) var(--ease) infinite alternate;
+      animation-delay: var(--delay, 0s);
+      will-change: transform;
+      --rot: 0deg;
     }
-  }
 
-  .p-flask-1  { top: 9%;  left: 6%;   width: 62px; --rot: -11deg; --dx: 8px;  --dy: -10px; --drot: 5deg;  --dur: 8.2s; --delay: -1s; }
-  .p-book-1   { top: 14%; right: 7%;  width: 66px; --rot: 10deg;  --dx: -8px; --dy: -9px;  --drot: -5deg; --dur: 9.4s; --delay: -2.2s; }
-  .p-pen-1    { bottom: 13%; left: 7%; width: 60px; --rot: -18deg; --dx: 9px;  --dy: -8px;  --drot: 6deg;  --dur: 7.8s; --delay: -0.6s; }
-  .p-cap-1    { bottom: 15%; right: 7%; width: 64px; --rot: 12deg; --dx: -7px; --dy: -10px; --drot: -4deg; --dur: 9.8s; --delay: -3s; }
-  .p-star-1   { top: 38%; left: 4.5%; width: 52px; --rot: -8deg; --dx: 6px;  --dy: -11px; --drot: 8deg;  --dur: 8.6s; --delay: -1.8s; }
-  .p-heart-1  { top: 43%; right: 4.5%; width: 52px; --rot: 9deg; --dx: -6px; --dy: -9px;  --drot: -6deg; --dur: 8.9s; --delay: -2.6s; }
-  .p-smile-1  { top: 72%; left: 21%;  width: 50px; --rot: -6deg;  --dx: 6px;  --dy: -8px;  --drot: 5deg;  --dur: 10.2s; --delay: -1.2s; }
-  .p-bolt-1   { top: 11%; left: 29%;  width: 50px; --rot: 14deg;  --dx: 5px;  --dy: -8px;  --drot: -5deg; --dur: 9.1s; --delay: -2.8s; }
-  .p-note-1   { top: 27%; right: 18%; width: 54px; --rot: -9deg;  --dx: -6px; --dy: -7px;  --drot: 4deg;  --dur: 10.6s; --delay: -0.9s; }
-  .p-ruler-1  { bottom: 11%; right: 24%; width: 58px; --rot: 15deg; --dx: -7px; --dy: -7px; --drot: -5deg; --dur: 9.6s; --delay: -2s; }
-  .p-flask-2  { top: 68%; right: 18%; width: 50px; --rot: 8deg;   --dx: -5px; --dy: -8px;  --drot: 4deg;  --dur: 11s; --delay: -1.5s; }
-  .p-cool-1   { top: 24%; left: 19%;  width: 50px; --rot: 7deg;   --dx: 6px;  --dy: -7px;  --drot: -4deg; --dur: 8.7s; --delay: -3.2s; }
-
-  /* Верхняя левая кнопка меню */
-  .menu-btn {
-    position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 30;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
-  }
-
-  .menu-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-  }
-
-  .menu-btn:active {
-    transform: translateY(0) scale(0.96);
-  }
-
-  /* Кнопка выхода в главное меню на игровом экране */
-  .home-btn {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 30;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
-  }
-
-  .home-btn.visible {
-    display: inline-flex;
-    animation: fadeStep 220ms var(--ease);
-  }
-
-  .home-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    background: #f8fafc;
-  }
-
-  .home-btn:active {
-    transform: translateY(0) scale(0.96);
-  }
-
-  /* Всплывающее меню */
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.22);
-    backdrop-filter: blur(2px);
-    z-index: 40;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms var(--ease);
-  }
-
-  .drawer-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .drawer {
-    position: fixed;
-    top: 70px;
-    left: 18px;
-    width: 240px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-lg);
-    padding: 12px;
-    z-index: 50;
-    opacity: 0;
-    transform: translateY(-8px) scale(0.97);
-    pointer-events: none;
-    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
-  }
-
-  .drawer.open {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-  }
-
-  .drawer-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    padding: 6px 10px 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .lang-group {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 4px 6px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .lang-opt {
-    padding: 7px 0;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 180ms var(--ease);
-  }
-
-  .lang-opt.active {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-  }
-
-  .drawer-item {
-    width: 100%;
-    margin-top: 6px;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: background 180ms var(--ease), transform 180ms var(--ease);
-  }
-
-  .drawer-item:hover {
-    background: #f3f4f6;
-    transform: translateX(2px);
-  }
-
-  /* Контейнер экранов */
-  .app {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 76px 20px 48px;
-  }
-
-  .screen {
-    width: 100%;
-    max-width: 780px;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .screen.active {
-    display: flex;
-    animation: screenIn 280ms var(--ease) both;
-  }
-
-  @keyframes screenIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.99); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  /* Логотип SinfBattle AI */
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 26px;
-    user-select: none;
-  }
-
-  .brand-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #3b82f6, #1d4ed8);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 18px;
-    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  }
-
-  .brand-name {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #0f172a;
-  }
-
-  .brand-ai {
-    font-size: 13px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--blue-soft);
-    color: var(--blue);
-    border: 1px solid #dbeafe;
-  }
-
-  /* Поисковик со стрелкой вверх */
-  .search-box {
-    width: 100%;
-    max-width: 620px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 8px 8px 20px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
-    transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease);
-  }
-
-  .search-box:focus-within {
-    border-color: #93c5fd;
-    box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
-    transform: translateY(-1px);
-  }
-
-  .search-input {
-    flex: 1;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 16px;
-    color: var(--text);
-    min-width: 0;
-  }
-
-  .send-btn {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: none;
-    background: var(--blue);
-    color: #fff;
-    font-size: 19px;
-    font-weight: 700;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    transition: transform 180ms var(--ease), background 180ms var(--ease), box-shadow 180ms var(--ease);
-  }
-
-  .send-btn:hover {
-    background: var(--blue-dark);
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 9px 18px rgba(37, 99, 235, 0.38);
-  }
-
-  .send-btn:active {
-    transform: scale(0.95);
-  }
-
-  .send-btn:disabled {
-    opacity: 0.65;
-    cursor: wait;
-    transform: none;
-  }
-
-  /* Выбор команд (1-3), карточек (16 / 24) и сложности */
-  .controls-row {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-  }
-
-  .seg-group {
-    display: inline-flex;
-    padding: 4px;
-    border-radius: 14px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    gap: 4px;
-  }
-
-  .seg-btn {
-    min-width: 42px;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 180ms var(--ease);
-  }
-
-  .seg-btn.active {
-    background: #fff;
-    color: var(--text);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-  }
-
-  /* Игровой экран */
-  .game-screen {
-    max-width: 860px;
-  }
-
-  .teams-bar {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-
-  .team-card {
-    position: relative;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 14px 18px;
-    text-align: center;
-    box-shadow: var(--shadow-sm);
-    transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease), background 240ms var(--ease);
-  }
-
-  .team-card.active {
-    border-color: var(--blue);
-    background: var(--blue-soft);
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
-  }
-
-  /* Анимированная корона у лидера (1-е место) */
-  .team-card.is-leader {
-    border-color: #eab308;
-    box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25);
-  }
-
-  .team-card.is-leader.active {
-    border-color: #ca8a04;
-    background: linear-gradient(180deg, #fefce8 0%, var(--blue-soft) 100%);
-  }
-
-  .leader-crown {
-    display: none;
-    position: absolute;
-    top: -13px;
-    right: 12px;
-    font-size: 20px;
-    line-height: 1;
-    filter: drop-shadow(0 3px 6px rgba(234, 179, 8, 0.55));
-    animation: crownBounce 1.8s ease-in-out infinite;
-  }
-
-  .team-card.is-leader .leader-crown {
-    display: inline-block;
-  }
-
-  @keyframes crownBounce {
-    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
-    50%      { transform: translateY(-4px) rotate(6deg) scale(1.08); }
-  }
-
-  /* Анимированный огонь у команды на последнем месте */
-  .team-card.is-last {
-    border-color: #f97316;
-    box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22);
-  }
-
-  .last-flame {
-    display: none;
-    position: absolute;
-    top: -12px;
-    left: 12px;
-    font-size: 19px;
-    line-height: 1;
-    filter: drop-shadow(0 3px 6px rgba(239, 68, 68, 0.5));
-    animation: flameFlicker 0.95s ease-in-out infinite alternate;
-  }
-
-  .team-card.is-last .last-flame {
-    display: inline-block;
-  }
-
-  @keyframes flameFlicker {
-    0%   { transform: translateY(0) scale(0.96) rotate(-4deg); }
-    100% { transform: translateY(-3px) scale(1.12) rotate(5deg); }
-  }
-
-  .team-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-
-  .team-card.active .team-label {
-    color: var(--blue);
-  }
-
-  .team-score {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--text);
-    transition: transform 220ms var(--ease);
-  }
-
-  .team-score.bump {
-    transform: scale(1.18);
-  }
-
-  /* Сетка синих квадратов */
-  .grid {
-    width: 100%;
-    display: grid;
-    gap: 12px;
-  }
-
-  .grid.g16 { grid-template-columns: repeat(4, 1fr); max-width: 540px; }
-  .grid.g24 { grid-template-columns: repeat(6, 1fr); max-width: 720px; }
-
-  .sq-card {
-    aspect-ratio: 1 / 1;
-    border: none;
-    border-radius: 16px;
-    background: linear-gradient(155deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
-    color: #ffffff;
-    font-size: 22px;
-    font-weight: 700;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(29, 78, 216, 0.22);
-    opacity: 0;
-    transform: translateY(14px) scale(0.92);
-    animation: cardAppear 260ms var(--ease) forwards;
-    animation-delay: var(--d, 0ms);
-    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
-  }
-
-  @keyframes cardAppear {
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    @keyframes float3d {
+      0%   { transform: translate3d(0px, 0px, 0) rotate(var(--rot)) scale(1); }
+      50%  { transform: translate3d(var(--dx, 7px), var(--dy, -9px), 0) rotate(calc(var(--rot) + var(--drot, 5deg))) scale(1.04); }
+      100% { transform: translate3d(calc(var(--dx, 7px) * -0.5), calc(var(--dy, -9px) * -0.6), 0) rotate(calc(var(--rot) - var(--drot, 5deg))) scale(0.98); }
     }
-  }
 
-  .sq-card:hover:not(.used) {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 10px 0 #1e40af, 0 16px 26px rgba(29, 78, 216, 0.28);
-  }
+    .p-flask-1 { top: 9%;  left: 6%;   width: 62px; --rot: -11deg; --dx: 8px;  --dy: -10px; --drot: 5deg;  --dur: 8.2s; --delay: -1s; }
+    .p-book-1  { top: 14%; right: 7%;  width: 66px; --rot: 10deg;  --dx: -8px; --dy: -9px;  --drot: -5deg; --dur: 9.4s; --delay: -2.2s; }
+    .p-pen-1   { bottom: 13%; left: 7%; width: 60px; --rot: -18deg; --dx: 9px;  --dy: -8px;  --drot: 6deg;  --dur: 7.8s; --delay: -0.6s; }
+    .p-cap-1   { bottom: 15%; right: 7%; width: 64px; --rot: 12deg; --dx: -7px; --dy: -10px; --drot: -4deg; --dur: 9.8s; --delay: -3s; }
+    .p-star-1  { top: 38%; left: 4.5%; width: 52px; --rot: -8deg; --dx: 6px;  --dy: -11px; --drot: 8deg;  --dur: 8.6s; --delay: -1.8s; }
+    .p-heart-1 { top: 43%; right: 4.5%; width: 52px; --rot: 9deg; --dx: -6px; --dy: -9px;  --drot: -6deg; --dur: 8.9s; --delay: -2.6s; }
+    .p-smile-1 { top: 72%; left: 21%;  width: 50px; --rot: -6deg;  --dx: 6px;  --dy: -8px;  --drot: 5deg;  --dur: 10.2s; --delay: -1.2s; }
+    .p-bolt-1  { top: 11%; left: 29%;  width: 50px; --rot: 14deg;  --dx: 5px;  --dy: -8px;  --drot: -5deg; --dur: 9.1s; --delay: -2.8s; }
+    .p-note-1  { top: 27%; right: 18%; width: 54px; --rot: -9deg;  --dx: -6px; --dy: -7px;  --drot: 4deg;  --dur: 10.6s; --delay: -0.9s; }
+    .p-ruler-1 { bottom: 11%; right: 24%; width: 58px; --rot: 15deg; --dx: -7px; --dy: -7px; --drot: -5deg; --dur: 9.6s; --delay: -2s; }
+    .p-flask-2 { top: 68%; right: 18%; width: 50px; --rot: 8deg;   --dx: -5px; --dy: -8px;  --drot: 4deg;  --dur: 11s; --delay: -1.5s; }
+    .p-cool-1  { top: 24%; left: 19%;  width: 50px; --rot: 7deg;   --dx: 6px;  --dy: -7px;  --drot: -4deg; --dur: 8.7s; --delay: -3.2s; }
 
-  .sq-card:active:not(.used) {
-    transform: translateY(4px) scale(0.97);
-    box-shadow: 0 3px 0 #1e40af, 0 6px 10px rgba(29, 78, 216, 0.2);
-  }
+    /* Верхняя левая кнопка меню */
+    .menu-btn {
+      position: fixed; top: 18px; left: 18px; z-index: 30;
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      box-shadow: var(--shadow-sm); cursor: pointer; display: grid; place-items: center;
+      font-size: 19px;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
+    }
+    .menu-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .menu-btn:active { transform: translateY(0) scale(0.96); }
 
-  .sq-card.used {
-    background: #dbeafe;
-    color: #93c5fd;
-    box-shadow: inset 0 2px 6px rgba(30, 64, 175, 0.12);
-    cursor: default;
-    opacity: 0.72;
-  }
+    /* Кнопка выхода в главное меню на игровом экране */
+    .home-btn {
+      position: fixed; top: 18px; right: 18px; z-index: 30;
+      width: 42px; height: 42px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      box-shadow: var(--shadow-sm); cursor: pointer; display: none; align-items: center; justify-content: center;
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
+    }
+    .home-btn.visible { display: inline-flex; animation: fadeStep 220ms var(--ease); }
+    .home-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: #f8fafc; }
+    .home-btn:active { transform: translateY(0) scale(0.96); }
 
-  /* Модальное окно вопроса и победителя */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.34);
-    backdrop-filter: blur(3px);
-    z-index: 60;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    transition: opacity 240ms var(--ease);
-  }
+    /* Всплывающее меню */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(2px); z-index: 40; opacity: 0; pointer-events: none;
+      transition: opacity 220ms var(--ease);
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
-  .modal-backdrop.open {
-    display: flex;
-    opacity: 1;
-  }
+    .drawer {
+      position: fixed; top: 70px; left: 18px; width: 240px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-lg); padding: 12px; z-index: 50;
+      opacity: 0; transform: translateY(-8px) scale(0.97); pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+    .drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 
-  .modal {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 520px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 28px 26px 24px;
-    box-shadow: var(--shadow-lg);
-    transform: translateY(20px) scale(0.92);
-    opacity: 0;
-    transition: transform 340ms var(--ease), opacity 260ms var(--ease);
-  }
+    .drawer-title { font-size: 12px; font-weight: 600; color: var(--muted); padding: 6px 10px 4px; text-transform: uppercase; letter-spacing: 0.04em; }
 
-  .modal-backdrop.open .modal {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
+    .lang-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px 6px 10px; border-bottom: 1px solid var(--border); }
+    .lang-opt {
+      padding: 7px 0; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 180ms var(--ease);
+    }
+    .lang-opt.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
 
-  /* Холст салюта и конфетти поверх окна победителя */
-  .confetti-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-    display: none;
-  }
+    .drawer-item {
+      width: 100%; margin-top: 6px; padding: 10px 12px; border: none; border-radius: 12px;
+      background: transparent; color: var(--text); font-size: 14px; font-weight: 500;
+      text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      transition: background 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .drawer-item:hover { background: #f3f4f6; transform: translateX(2px); }
 
-  .modal-backdrop.open .confetti-canvas {
-    display: block;
-  }
+    /* Контейнер экранов */
+    .app {
+      position: relative; z-index: 1; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 76px 20px 48px;
+    }
 
-  .modal-num {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue);
-    background: var(--blue-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
+    .screen { width: 100%; max-width: 780px; display: none; flex-direction: column; align-items: center; }
+    .screen.active { display: flex; animation: screenIn 280ms var(--ease) both; }
 
-  .modal-box {
-    min-height: 84px;
-    padding: 18px;
-    border-radius: 16px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    font-size: 18px;
-    line-height: 1.45;
-    font-weight: 500;
-    color: var(--text);
-    animation: fadeStep 220ms var(--ease);
-  }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-  .answer-box {
-    margin-top: 12px;
-    padding: 16px 18px;
-    border-radius: 16px;
-    background: var(--blue-soft);
-    border: 1px solid #bfdbfe;
-    font-size: 17px;
-    font-weight: 600;
-    color: #1e3a8a;
-    display: none;
-    animation: fadeStep 240ms var(--ease);
-  }
+    /* Логотип SinfBattle AI */
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; user-select: none; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .brand-name { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+    .brand-ai { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); border: 1px solid #dbeafe; }
 
-  .answer-box.visible {
-    display: block;
-  }
+    /* Поисковик со стрелкой вверх */
+    .search-box {
+      width: 100%; max-width: 620px; display: flex; align-items: center; gap: 10px;
+      padding: 8px 8px 8px 20px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+      transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease);
+    }
+    .search-box:focus-within {
+      border-color: #93c5fd;
+      box-shadow: 0 14px 30px -6px rgba(37, 99, 235, 0.14), 0 4px 10px rgba(15, 23, 42, 0.05);
+      transform: translateY(-1px);
+    }
 
-  @keyframes fadeStep {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+    .search-input { flex: 1; border: none; outline: none; background: transparent; font-size: 16px; color: var(--text); min-width: 0; }
 
-  .modal-actions {
-    margin-top: 20px;
-    display: flex;
-    gap: 10px;
-    justify-content: flex-end;
-  }
+    .send-btn {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none;
+      background: var(--blue); color: #fff; font-size: 19px; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 180ms var(--ease), background 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+    .send-btn:hover { background: var(--blue-dark); transform: translateY(-2px) scale(1.03); box-shadow: 0 9px 18px rgba(37, 99, 235, 0.38); }
+    .send-btn:active { transform: scale(0.95); }
+    .send-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
-  .btn {
-    border: none;
-    border-radius: 14px;
-    padding: 12px 20px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 180ms var(--ease);
-  }
+    /* Выбор команд (1-3), карточек (16 / 24) и сложности */
+    .controls-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+    .seg-group {
+      display: inline-flex; padding: 4px; border-radius: 14px;
+      background: #f8fafc; border: 1px solid var(--border); box-shadow: var(--shadow-sm); gap: 4px;
+    }
+    .seg-btn {
+      min-width: 42px; height: 34px; padding: 0 12px; border-radius: 10px; border: none;
+      background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 180ms var(--ease);
+    }
+    .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
-  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-  .btn:active { transform: translateY(0) scale(0.97); }
+    /* Игровой экран */
+    .game-screen { max-width: 860px; }
+    .teams-bar { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 24px; }
 
-  .btn-primary { background: var(--blue); color: #fff; }
-  .btn-ok      { background: var(--ok); color: #fff; flex: 1; }
-  .btn-bad     { background: var(--bad); color: #fff; flex: 1; }
+    .team-card {
+      position: relative; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 14px 18px; text-align: center; box-shadow: var(--shadow-sm);
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease), background 240ms var(--ease);
+    }
+    .team-card.active {
+      border-color: var(--blue); background: var(--blue-soft);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
 
-  .judge-row {
-    display: none;
-    gap: 10px;
-    width: 100%;
-  }
+    /* Анимированная корона у лидера (1-е место) */
+    .team-card.is-leader {
+      border-color: #eab308;
+      box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25);
+    }
+    .team-card.is-leader.active {
+      border-color: #ca8a04;
+      background: linear-gradient(180deg, #fefce8 0%, var(--blue-soft) 100%);
+    }
+    .leader-crown {
+      display: none; position: absolute; top: -13px; right: 12px;
+      font-size: 20px; line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(234, 179, 8, 0.55));
+      animation: crownBounce 1.8s ease-in-out infinite;
+    }
+    .team-card.is-leader .leader-crown { display: inline-block; }
 
-  .judge-row.visible {
-    display: flex;
-    animation: fadeStep 220ms var(--ease);
-  }
+    @keyframes crownBounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50%      { transform: translateY(-4px) rotate(6deg) scale(1.08); }
+    }
 
-  .winner-trophy {
-    font-size: 50px;
-    text-align: center;
-    margin-bottom: 10px;
-    opacity: 0;
-    transform: scale(0.55) rotate(-14deg);
-  }
+    /* Анимированный огонь у команды на последнем месте */
+    .team-card.is-last {
+      border-color: #f97316;
+      box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22);
+    }
+    .last-flame {
+      display: none; position: absolute; top: -12px; left: 12px;
+      font-size: 19px; line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(239, 68, 68, 0.5));
+      animation: flameFlicker 0.95s ease-in-out infinite alternate;
+    }
+    .team-card.is-last .last-flame { display: inline-block; }
 
-  .modal-backdrop.open .winner-trophy {
-    animation: trophyPop 520ms var(--ease) 80ms forwards;
-  }
+    @keyframes flameFlicker {
+      0%   { transform: translateY(0) scale(0.96) rotate(-4deg); }
+      100% { transform: translateY(-3px) scale(1.12) rotate(5deg); }
+    }
 
-  @keyframes trophyPop {
-    0%   { opacity: 0; transform: scale(0.55) rotate(-14deg); }
-    65%  { opacity: 1; transform: scale(1.14) rotate(6deg); }
-    100% { opacity: 1; transform: scale(1) rotate(0deg); }
-  }
+    .team-label {
+      font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .team-card.active .team-label { color: #1f2937; }
 
-  .winner-title {
-    font-size: 24px;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 16px;
-    opacity: 0;
-    transform: translateY(10px);
-  }
+    /* Фиксированный тёмно-серый/чёрный ▶ с волной света в сторону острого носика */
+    .turn-play {
+      display: none;
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      position: relative;
+      clip-path: polygon(10% 8%, 96% 50%, 10% 92%);
+      background: #1f2937;
+    }
+    .turn-play::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 32%,
+        rgba(255, 255, 255, 0.78) 50%,
+        rgba(255, 255, 255, 0.05) 68%,
+        transparent 100%
+      );
+      transform: translateX(-115%);
+      animation: playTipWave 1.65s ease-in-out infinite;
+    }
+    .team-card.active .turn-play { display: inline-block; }
 
-  .modal-backdrop.open .winner-title {
-    animation: fadeStep 340ms var(--ease) 140ms forwards;
-  }
+    @keyframes playTipWave {
+      0%   { transform: translateX(-115%); }
+      75%  { transform: translateX(115%); }
+      100% { transform: translateX(115%); }
+    }
 
-  .winner-scores {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
+    .team-score { font-size: 26px; font-weight: 800; color: var(--text); transition: transform 220ms var(--ease); }
+    .team-score.bump { transform: scale(1.18); }
 
-  .winner-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    font-weight: 600;
-    opacity: 0;
-    transform: translateY(10px);
-  }
+    /* Сетка синих квадратов */
+    .grid { width: 100%; display: grid; gap: 12px; }
+    .grid.g16 { grid-template-columns: repeat(4, 1fr); max-width: 540px; }
+    .grid.g24 { grid-template-columns: repeat(6, 1fr); max-width: 720px; }
 
-  .modal-backdrop.open .winner-row {
-    animation: fadeStep 300ms var(--ease) var(--row-d, 180ms) forwards;
-  }
+    .sq-card {
+      aspect-ratio: 1 / 1; border: none; border-radius: 16px;
+      background: linear-gradient(155deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+      color: #ffffff; font-size: 22px; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center;
+      box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(29, 78, 216, 0.22);
+      opacity: 0; transform: translateY(14px) scale(0.92);
+      animation: cardAppear 260ms var(--ease) forwards;
+      animation-delay: var(--d, 0ms);
+      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
+    }
+    @keyframes cardAppear {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sq-card:hover:not(.used) { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 0 #1e40af, 0 16px 26px rgba(29, 78, 216, 0.28); }
+    .sq-card:active:not(.used) { transform: translateY(4px) scale(0.97); box-shadow: 0 3px 0 #1e40af, 0 6px 10px rgba(29, 78, 216, 0.2); }
+    .sq-card.used { background: #dbeafe; color: #93c5fd; box-shadow: inset 0 2px 6px rgba(30, 64, 175, 0.12); cursor: default; opacity: 0.72; }
 
-  .winner-row.top-winner {
-    background: linear-gradient(90deg, #fef9c3 0%, #eff6ff 100%);
-    border-color: #eab308;
-    box-shadow: 0 6px 16px rgba(234, 179, 8, 0.2);
-  }
+    /* Модальное окно вопроса, спец-клетки и победителя */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(3px); z-index: 60; display: none; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; transition: opacity 240ms var(--ease);
+    }
+    .modal-backdrop.open { display: flex; opacity: 1; }
 
-  .saved-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-    max-height: 260px;
-    overflow-y: auto;
-  }
+    .modal {
+      position: relative; z-index: 2; width: 100%; max-width: 520px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 28px 26px 24px; box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.92); opacity: 0;
+      transition: transform 340ms var(--ease), opacity 260ms var(--ease);
+    }
+    .modal-backdrop.open .modal { transform: translateY(0) scale(1); opacity: 1; }
 
-  .saved-empty {
-    color: var(--muted);
-    font-size: 14px;
-    padding: 14px 0;
-    text-align: center;
-  }
+    .target-pick-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-target {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 14px;
+      font-size: 14px;
+      flex: 1 1 130px;
+    }
+    .btn-target.selected {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
 
-  .saved-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: #f8fafc;
-  }
+    /* Короткие полноэкранные эффекты (~1 сек, без затягивания) */
+    .fx-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fx-overlay.active { display: flex; }
 
-  .saved-meta {
-    font-size: 13px;
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    .fx-overlay.fx-bomb {
+      background: radial-gradient(circle, rgba(254, 202, 202, 0.55) 0%, rgba(220, 38, 38, 0.25) 55%, transparent 100%);
+      animation: fxFlashQuick 950ms var(--ease) forwards, fxShakeQuick 520ms ease-in-out;
+    }
+    .fx-overlay.fx-cry,
+    .fx-overlay.fx-cool,
+    .fx-overlay.fx-fire {
+      animation: fxFlashQuick 950ms var(--ease) forwards;
+    }
 
-  .btn-mini {
-    padding: 6px 12px;
-    font-size: 13px;
-    border-radius: 10px;
-  }
+    .fx-emoji {
+      font-size: clamp(96px, 22vw, 180px);
+      line-height: 1;
+      filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.28));
+    }
+    .fx-overlay.fx-bomb .fx-emoji { animation: fxBombBoom 950ms var(--ease) forwards; }
+    .fx-overlay.fx-cry .fx-emoji  { animation: fxCryPop 950ms var(--ease) forwards; }
+    .fx-overlay.fx-cool .fx-emoji { animation: fxCoolSlide 950ms var(--ease) forwards; }
+    .fx-overlay.fx-fire .fx-emoji { animation: fxFireSurge 950ms var(--ease) forwards; }
 
-  @media (max-width: 560px) {
-    .grid.g24 { grid-template-columns: repeat(4, 1fr); }
-    .sq-card { font-size: 18px; border-radius: 12px; }
-    .prop-3d { opacity: 0.52; }
-  }
-</style>
+    @keyframes fxFlashQuick {
+      0%   { opacity: 0; }
+      18%  { opacity: 1; }
+      72%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes fxShakeQuick {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-10px, 6px, 0); }
+      40% { transform: translate3d(10px, -6px, 0); }
+      60% { transform: translate3d(-8px, -4px, 0); }
+      80% { transform: translate3d(8px, 4px, 0); }
+    }
+    @keyframes fxBombBoom {
+      0%   { transform: scale(0.45); opacity: 0; }
+      25%  { transform: scale(1.22); opacity: 1; }
+      52%  { transform: scale(1.65); opacity: 1; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    @keyframes fxCryPop {
+      0%   { transform: translateY(24px) scale(0.65) rotate(-8deg); opacity: 0; }
+      25%  { transform: translateY(-4px) scale(1.12) rotate(5deg); opacity: 1; }
+      55%  { transform: translateY(6px) scale(1.04) rotate(-4deg); opacity: 1; }
+      100% { transform: translateY(20px) scale(0.85) rotate(0deg); opacity: 0; }
+    }
+    @keyframes fxCoolSlide {
+      0%   { transform: translateX(-60px) scale(0.75) rotate(-12deg); opacity: 0; }
+      28%  { transform: translateX(0px) scale(1.16) rotate(4deg); opacity: 1; }
+      70%  { transform: translateX(6px) scale(1.06) rotate(-2deg); opacity: 1; }
+      100% { transform: translateX(48px) scale(0.9) rotate(6deg); opacity: 0; }
+    }
+    @keyframes fxFireSurge {
+      0%   { transform: translateY(34px) scale(0.65); opacity: 0; }
+      28%  { transform: translateY(-8px) scale(1.25); opacity: 1; }
+      68%  { transform: translateY(-14px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.55); opacity: 0; }
+    }
+
+    /* Холст салюта и конфетти поверх окна победителя */
+    .confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
+    .modal-backdrop.open .confetti-canvas { display: block; }
+
+    .modal-num { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .modal-box { min-height: 84px; padding: 18px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
+    .answer-box { margin-top: 12px; padding: 16px 18px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 17px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
+    .answer-box.visible { display: block; }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-actions { margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; }
+    .btn {
+      border: none; border-radius: 14px; padding: 12px 20px; font-size: 15px; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 180ms var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-ok      { background: var(--ok); color: #fff; flex: 1; }
+    .btn-bad     { background: var(--bad); color: #fff; flex: 1; }
+
+    .judge-row { display: none; gap: 10px; width: 100%; }
+    .judge-row.visible { display: flex; animation: fadeStep 220ms var(--ease); }
+
+    .winner-trophy { font-size: 50px; text-align: center; margin-bottom: 10px; opacity: 0; transform: scale(0.55) rotate(-14deg); }
+    .modal-backdrop.open .winner-trophy { animation: trophyPop 520ms var(--ease) 80ms forwards; }
+
+    @keyframes trophyPop {
+      0%   { opacity: 0; transform: scale(0.55) rotate(-14deg); }
+      65%  { opacity: 1; transform: scale(1.14) rotate(6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .winner-title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 16px; opacity: 0; transform: translateY(10px); }
+    .modal-backdrop.open .winner-title { animation: fadeStep 340ms var(--ease) 140ms forwards; }
+
+    .winner-scores { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .winner-row {
+      display: flex; justify-content: space-between; padding: 10px 14px;
+      border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); font-weight: 600;
+      opacity: 0; transform: translateY(10px);
+    }
+    .modal-backdrop.open .winner-row { animation: fadeStep 300ms var(--ease) var(--row-d, 180ms) forwards; }
+    .winner-row.top-winner { background: linear-gradient(90deg, #fef9c3 0%, #eff6ff 100%); border-color: #eab308; box-shadow: 0 6px 16px rgba(234, 179, 8, 0.2); }
+
+    .saved-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 260px; overflow-y: auto; }
+    .saved-empty { color: var(--muted); font-size: 14px; padding: 14px 0; text-align: center; }
+    .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: #f8fafc; }
+    .saved-meta { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-mini { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+
+    @media (max-width: 560px) {
+      .grid.g24 { grid-template-columns: repeat(4, 1fr); }
+      .sq-card { font-size: 18px; border-radius: 12px; }
+      .prop-3d { opacity: 0.52; }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-props" aria-hidden="true">
+    <!-- 3D Колба (изумруд/бирюза) -->
+    <svg class="prop-3d p-flask-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34d399"/>
+          <stop offset="60%" stop-color="#10b981"/>
+          <stop offset="100%" stop-color="#047857"/>
+        </linearGradient>
+      </defs>
+      <rect x="24" y="7" width="16" height="6" rx="3" fill="#059669"/>
+      <path d="M27 13v11L13 48a5 5 0 0 0 4.3 7.5h29.4A5 5 0 0 0 51 48L37 24V13H27z" fill="url(#gFlask1)" stroke="#065f46" stroke-width="2"/>
+      <path d="M19 41h26" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="25" cy="34" rx="3.5" ry="6" transform="rotate(20 25 34)" fill="#ffffff" opacity="0.45"/>
+    </svg>
 
-<div class="bg-props" aria-hidden="true">
-  <!-- 3D Колба (изумруд/бирюза) -->
-  <svg class="prop-3d p-flask-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#34d399"/>
-        <stop offset="60%" stop-color="#10b981"/>
-        <stop offset="100%" stop-color="#047857"/>
-      </linearGradient>
-    </defs>
-    <rect x="24" y="7" width="16" height="6" rx="3" fill="#059669"/>
-    <path d="M27 13v11L13 48a5 5 0 0 0 4.3 7.5h29.4A5 5 0 0 0 51 48L37 24V13H27z" fill="url(#gFlask1)" stroke="#065f46" stroke-width="2"/>
-    <path d="M19 41h26" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="25" cy="34" rx="3.5" ry="6" transform="rotate(20 25 34)" fill="#ffffff" opacity="0.45"/>
-  </svg>
+    <!-- 3D Книжка (синий/индиго) -->
+    <svg class="prop-3d p-book-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#60a5fa"/>
+          <stop offset="100%" stop-color="#2563eb"/>
+        </linearGradient>
+        <linearGradient id="gBookR" x1="32" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#818cf8"/>
+          <stop offset="100%" stop-color="#4f46e5"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 17c-6-5-14-6-22-3v32c8-2 16-1 22 4V17z" fill="url(#gBookL)" stroke="#1d4ed8" stroke-width="2"/>
+      <path d="M32 17c6-5 14-6 22-3v32c-8-2-16-1-22 4V17z" fill="url(#gBookR)" stroke="#3730a3" stroke-width="2"/>
+      <path d="M32 17v33" stroke="#ffffff" stroke-width="2.2" opacity="0.7"/>
+    </svg>
 
-  <!-- 3D Книжка (синий/индиго) -->
-  <svg class="prop-3d p-book-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#60a5fa"/>
-        <stop offset="100%" stop-color="#2563eb"/>
-      </linearGradient>
-      <linearGradient id="gBookR" x1="32" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#818cf8"/>
-        <stop offset="100%" stop-color="#4f46e5"/>
-      </linearGradient>
-    </defs>
-    <path d="M32 17c-6-5-14-6-22-3v32c8-2 16-1 22 4V17z" fill="url(#gBookL)" stroke="#1d4ed8" stroke-width="2"/>
-    <path d="M32 17c6-5 14-6 22-3v32c-8-2-16-1-22 4V17z" fill="url(#gBookR)" stroke="#3730a3" stroke-width="2"/>
-    <path d="M32 17v33" stroke="#ffffff" stroke-width="2.2" opacity="0.7"/>
-  </svg>
+    <!-- 3D Ручка (оранжево-коралловая) -->
+    <svg class="prop-3d p-pen-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fb923c"/>
+          <stop offset="55%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 52l4-13L44 11a4.5 4.5 0 0 1 6.4 6.4L22.4 45.4 12 52z" fill="url(#gPen)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M39 16l9 9" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12 52l7.5-2.2-5.3-5.3L12 52z" fill="#fde68a"/>
+    </svg>
 
-  <!-- 3D Ручка (оранжево-коралловая) -->
-  <svg class="prop-3d p-pen-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fb923c"/>
-        <stop offset="55%" stop-color="#f97316"/>
-        <stop offset="100%" stop-color="#ea580c"/>
-      </linearGradient>
-    </defs>
-    <path d="M12 52l4-13L44 11a4.5 4.5 0 0 1 6.4 6.4L22.4 45.4 12 52z" fill="url(#gPen)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M39 16l9 9" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M12 52l7.5-2.2-5.3-5.3L12 52z" fill="#fde68a"/>
-  </svg>
+    <!-- 3D Колпак / учебная шапочка (фиолетово-золотая) -->
+    <svg class="prop-3d p-cap-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#a855f7"/>
+          <stop offset="100%" stop-color="#6d28d9"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 34v11c0 4 5.4 7 12 7s12-3 12-7V34L32 40 20 34z" fill="#5b21b6" stroke="#4c1d95" stroke-width="1.8"/>
+      <polygon points="32,12 56,24 32,36 8,24" fill="url(#gCap)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M50 27v13" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="50" cy="42" r="3.5" fill="#facc15"/>
+    </svg>
 
-  <!-- 3D Колпак / учебная шапочка (фиолетово-золотая) -->
-  <svg class="prop-3d p-cap-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#a855f7"/>
-        <stop offset="100%" stop-color="#6d28d9"/>
-      </linearGradient>
-    </defs>
-    <path d="M20 34v11c0 4 5.4 7 12 7s12-3 12-7V34L32 40 20 34z" fill="#5b21b6" stroke="#4c1d95" stroke-width="1.8"/>
-    <polygon points="32,12 56,24 32,36 8,24" fill="url(#gCap)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M50 27v13" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="50" cy="42" r="3.5" fill="#facc15"/>
-  </svg>
+    <!-- 3D Звезда-стикер -->
+    <svg class="prop-3d p-star-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="65%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 8l7.4 15 16.6 2.4-12 11.7 2.8 16.5L32 45.8 17.2 53.6 20 37.1 8 25.4 24.6 23 32 8z" fill="url(#gStar)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
 
-  <!-- 3D Звезда-стикер -->
-  <svg class="prop-3d p-star-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fde047"/>
-        <stop offset="65%" stop-color="#f59e0b"/>
-        <stop offset="100%" stop-color="#d97706"/>
-      </linearGradient>
-    </defs>
-    <path d="M32 8l7.4 15 16.6 2.4-12 11.7 2.8 16.5L32 45.8 17.2 53.6 20 37.1 8 25.4 24.6 23 32 8z" fill="url(#gStar)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
-  </svg>
+    <!-- 3D Сердечко-эмоция -->
+    <svg class="prop-3d p-heart-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fb7185"/>
+          <stop offset="60%" stop-color="#f43f5e"/>
+          <stop offset="100%" stop-color="#be123c"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 53S10 39 10 23a11.5 11.5 0 0 1 22-4.8A11.5 11.5 0 0 1 54 23c0 16-22 30-22 30z" fill="url(#gHeart)" stroke="#9f1239" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="21" cy="21" rx="3.2" ry="5" transform="rotate(-25 21 21)" fill="#ffffff" opacity="0.5"/>
+    </svg>
 
-  <!-- 3D Сердечко-эмоция -->
-  <svg class="prop-3d p-heart-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fb7185"/>
-        <stop offset="60%" stop-color="#f43f5e"/>
-        <stop offset="100%" stop-color="#be123c"/>
-      </linearGradient>
-    </defs>
-    <path d="M32 53S10 39 10 23a11.5 11.5 0 0 1 22-4.8A11.5 11.5 0 0 1 54 23c0 16-22 30-22 30z" fill="url(#gHeart)" stroke="#9f1239" stroke-width="2" stroke-linejoin="round"/>
-    <ellipse cx="21" cy="21" rx="3.2" ry="5" transform="rotate(-25 21 21)" fill="#ffffff" opacity="0.5"/>
-  </svg>
+    <!-- 3D Смайл-эмоция -->
+    <svg class="prop-3d p-smile-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="70%" stop-color="#facc15"/>
+          <stop offset="100%" stop-color="#eab308"/>
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="23" fill="url(#gSmile)" stroke="#ca8a04" stroke-width="2"/>
+      <circle cx="24" cy="27" r="3" fill="#422006"/>
+      <circle cx="40" cy="27" r="3" fill="#422006"/>
+      <path d="M21 37c2.5 5 6.5 7.5 11 7.5s8.5-2.5 11-7.5" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
+    </svg>
 
-  <!-- 3D Смайл-эмоция -->
-  <svg class="prop-3d p-smile-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fef08a"/>
-        <stop offset="70%" stop-color="#facc15"/>
-        <stop offset="100%" stop-color="#eab308"/>
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="23" fill="url(#gSmile)" stroke="#ca8a04" stroke-width="2"/>
-    <circle cx="24" cy="27" r="3" fill="#422006"/>
-    <circle cx="40" cy="27" r="3" fill="#422006"/>
-    <path d="M21 37c2.5 5 6.5 7.5 11 7.5s8.5-2.5 11-7.5" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
-  </svg>
+    <!-- 3D Молния / энергия -->
+    <svg class="prop-3d p-bolt-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <polygon points="36,7 14,36 30,36 26,57 50,28 34,28" fill="url(#gBolt)" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
 
-  <!-- 3D Молния / энергия -->
-  <svg class="prop-3d p-bolt-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#38bdf8"/>
-        <stop offset="100%" stop-color="#0284c7"/>
-      </linearGradient>
-    </defs>
-    <polygon points="36,7 14,36 30,36 26,57 50,28 34,28" fill="url(#gBolt)" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
-  </svg>
+    <!-- 3D Блокнот-стикер -->
+    <svg class="prop-3d p-note-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f472b6"/>
+          <stop offset="100%" stop-color="#db2777"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="10" width="36" height="44" rx="7" fill="url(#gNote)" stroke="#9d174d" stroke-width="2"/>
+      <path d="M22 23h20M22 32h20M22 41h13" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+    </svg>
 
-  <!-- 3D Блокнот-стикер -->
-  <svg class="prop-3d p-note-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#f472b6"/>
-        <stop offset="100%" stop-color="#db2777"/>
-      </linearGradient>
-    </defs>
-    <rect x="14" y="10" width="36" height="44" rx="7" fill="url(#gNote)" stroke="#9d174d" stroke-width="2"/>
-    <path d="M22 23h20M22 32h20M22 41h13" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
-  </svg>
+    <!-- 3D Линейка -->
+    <svg class="prop-3d p-ruler-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2dd4bf"/>
+          <stop offset="100%" stop-color="#0d9488"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="22" width="44" height="18" rx="4" transform="rotate(-16 32 31)" fill="url(#gRuler)" stroke="#115e59" stroke-width="2"/>
+      <path d="M21 24l2.5 5M28 22l2 4M35 20l2.5 5M42 18l2 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
 
-  <!-- 3D Линейка -->
-  <svg class="prop-3d p-ruler-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#2dd4bf"/>
-        <stop offset="100%" stop-color="#0d9488"/>
-      </linearGradient>
-    </defs>
-    <rect x="10" y="22" width="44" height="18" rx="4" transform="rotate(-16 32 31)" fill="url(#gRuler)" stroke="#115e59" stroke-width="2"/>
-    <path d="M21 24l2.5 5M28 22l2 4M35 20l2.5 5M42 18l2 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-  </svg>
+    <!-- 3D Колба 2 (фиолетово-розовая) -->
+    <svg class="prop-3d p-flask-2" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c084fc"/>
+          <stop offset="100%" stop-color="#7e22ce"/>
+        </linearGradient>
+      </defs>
+      <rect x="25" y="8" width="14" height="5" rx="2.5" fill="#6b21a8"/>
+      <path d="M27.5 13v10.5L15 47a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L36.5 23.5V13h-9z" fill="url(#gFlask2)" stroke="#581c87" stroke-width="2"/>
+    </svg>
 
-  <!-- 3D Колба 2 (фиолетово-розовая) -->
-  <svg class="prop-3d p-flask-2" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#c084fc"/>
-        <stop offset="100%" stop-color="#7e22ce"/>
-      </linearGradient>
-    </defs>
-    <rect x="25" y="8" width="14" height="5" rx="2.5" fill="#6b21a8"/>
-    <path d="M27.5 13v10.5L15 47a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L36.5 23.5V13h-9z" fill="url(#gFlask2)" stroke="#581c87" stroke-width="2"/>
-  </svg>
-
-  <!-- 3D Крутой смайл -->
-  <svg class="prop-3d p-cool-1" viewBox="0 0 64 64" fill="none">
-    <defs>
-      <linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#fde047"/>
-        <stop offset="100%" stop-color="#f97316"/>
-      </linearGradient>
-    </defs>
-    <circle cx="32" cy="32" r="22" fill="url(#gCool)" stroke="#c2410c" stroke-width="2"/>
-    <rect x="17" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
-    <rect x="35" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
-    <path d="M29 25h6M22 39c3 4 7 5.5 10 5.5s7-1.5 10-5.5" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
-  </svg>
-</div>
-
-<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-<button class="home-btn" id="homeBtn" aria-label="Home">
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 10.5L12 3l9 7.5"/>
-    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
-  </svg>
-</button>
-
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-title" id="langTitle">Язык</div>
-  <div class="lang-group">
-    <button class="lang-opt active" data-lang="ru">RU</button>
-    <button class="lang-opt" data-lang="uz">UZ</button>
-    <button class="lang-opt" data-lang="en">EN</button>
+    <!-- 3D Крутой смайл -->
+    <svg class="prop-3d p-cool-1" viewBox="0 0 64 64" fill="none">
+      <defs>
+        <linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#f97316"/>
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="22" fill="url(#gCool)" stroke="#c2410c" stroke-width="2"/>
+      <rect x="17" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
+      <rect x="35" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
+      <path d="M29 25h6M22 39c3 4 7 5.5 10 5.5s7-1.5 10-5.5" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
   </div>
-  <button class="drawer-item" id="savedBtn">
-    <span id="savedLabel">Сохранённые</span>
-    <span id="savedCount">0</span>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <button class="home-btn" id="homeBtn" aria-label="Home">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5"/>
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+    </svg>
   </button>
-</aside>
 
-<main class="app">
-  <!-- Главный экран -->
-  <section class="screen active" id="homeScreen">
-    <div class="brand">
-      <div class="brand-badge">S</div>
-      <div class="brand-name">SinfBattle</div>
-      <div class="brand-ai">AI</div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-title" id="langTitle">Язык</div>
+    <div class="lang-group">
+      <button class="lang-opt active" data-lang="ru">RU</button>
+      <button class="lang-opt" data-lang="uz">UZ</button>
+      <button class="lang-opt" data-lang="en">EN</button>
     </div>
+    <button class="drawer-item" id="savedBtn">
+      <span id="savedLabel">Сохранённые</span>
+      <span id="savedCount">0</span>
+    </button>
+  </aside>
 
-    <div class="search-box">
-      <input class="search-input" id="topicInput" type="text" autocomplete="off" />
-      <button class="send-btn" id="startBtn" aria-label="Start">↑</button>
-    </div>
+  <div class="fx-overlay" id="fxOverlay" aria-hidden="true">
+    <div class="fx-emoji" id="fxEmoji"></div>
+  </div>
 
-    <div class="controls-row">
-      <div class="seg-group" id="teamsGroup">
-        <button class="seg-btn" data-teams="1">1</button>
-        <button class="seg-btn active" data-teams="2">2</button>
-        <button class="seg-btn" data-teams="3">3</button>
+  <main class="app">
+    <!-- Главный экран -->
+    <section class="screen active" id="homeScreen">
+      <div class="brand">
+        <div class="brand-badge">S</div>
+        <div class="brand-name">SinfBattle</div>
+        <div class="brand-ai">AI</div>
       </div>
 
-      <div class="seg-group" id="cardsGroup">
-        <button class="seg-btn" data-cards="16">16</button>
-        <button class="seg-btn active" data-cards="24">24</button>
+      <div class="search-box">
+        <input class="search-input" id="topicInput" type="text" autocomplete="off" />
+        <button class="send-btn" id="startBtn" aria-label="Start">↑</button>
       </div>
 
-      <div class="seg-group" id="diffGroup">
-        <button class="seg-btn active" id="diffNormalBtn" data-diff="normal">Нормальный</button>
-        <button class="seg-btn" id="diffHardBtn" data-diff="hard">Сложный</button>
-        <button class="seg-btn" id="diffExtremeBtn" data-diff="extreme">Экстрим</button>
+      <div class="controls-row">
+        <div class="seg-group" id="teamsGroup">
+          <button class="seg-btn" data-teams="1">1</button>
+          <button class="seg-btn active" data-teams="2">2</button>
+          <button class="seg-btn" data-teams="3">3</button>
+        </div>
+        <div class="seg-group" id="cardsGroup">
+          <button class="seg-btn" data-cards="16">16</button>
+          <button class="seg-btn active" data-cards="24">24</button>
+        </div>
+        <div class="seg-group" id="diffGroup">
+          <button class="seg-btn active" id="diffNormalBtn" data-diff="normal">Нормальный</button>
+          <button class="seg-btn" id="diffHardBtn" data-diff="hard">Сложный</button>
+          <button class="seg-btn" id="diffExtremeBtn" data-diff="extreme">Экстрим</button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Игровой экран -->
-  <section class="screen game-screen" id="gameScreen">
-    <div class="teams-bar" id="teamsBar"></div>
-    <div class="grid g24" id="cardsGrid"></div>
-  </section>
-</main>
+    <!-- Игровой экран -->
+    <section class="screen game-screen" id="gameScreen">
+      <div class="teams-bar" id="teamsBar"></div>
+      <div class="grid g24" id="cardsGrid"></div>
+    </section>
+  </main>
 
-<!-- Модалка вопроса -->
-<div class="modal-backdrop" id="qModalBackdrop">
-  <div class="modal" id="qModal">
-    <div class="modal-num" id="qNum">#1</div>
-    <div class="modal-box" id="qText"></div>
-    <div class="answer-box" id="aText"></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="nextBtn">Далее</button>
-      <div class="judge-row" id="judgeRow">
-        <button class="btn btn-ok" id="correctBtn">Верно</button>
-        <button class="btn btn-bad" id="wrongBtn">Неверно</button>
+  <!-- Модалка вопроса и спец-клетки -->
+  <div class="modal-backdrop" id="qModalBackdrop">
+    <div class="modal" id="qModal">
+      <div class="modal-num" id="qNum">#1</div>
+      <div class="modal-box" id="qText"></div>
+      <div class="target-pick-row" id="targetPickRow" style="display:none;"></div>
+      <div class="answer-box" id="aText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="nextBtn">Далее</button>
+        <button class="btn btn-primary" id="applySpecialBtn" style="display:none;">Применить</button>
+        <div class="judge-row" id="judgeRow">
+          <button class="btn btn-ok" id="correctBtn">Верно</button>
+          <button class="btn btn-bad" id="wrongBtn">Неверно</button>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- Модалка победителя -->
-<div class="modal-backdrop" id="winModalBackdrop">
-  <canvas class="confetti-canvas" id="winConfettiCanvas"></canvas>
-  <div class="modal" id="winModal">
-    <div class="winner-trophy">🏆</div>
-    <div class="winner-title" id="winnerTitle"></div>
-    <div class="winner-scores" id="winnerScores"></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="toHomeBtn">OK</button>
+  <!-- Модалка победителя -->
+  <div class="modal-backdrop" id="winModalBackdrop">
+    <canvas class="confetti-canvas" id="winConfettiCanvas"></canvas>
+    <div class="modal" id="winModal">
+      <div class="winner-trophy">🏆</div>
+      <div class="winner-title" id="winnerTitle"></div>
+      <div class="winner-scores" id="winnerScores"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="toHomeBtn">OK</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- Модалка сохранённых -->
-<div class="modal-backdrop" id="savedModalBackdrop">
-  <div class="modal" id="savedModal">
-    <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;opacity:1;transform:none;">Сохранённые</div>
-    <div class="saved-list" id="savedList"></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" id="closeSavedBtn">OK</button>
+  <!-- Модалка сохранённых -->
+  <div class="modal-backdrop" id="savedModalBackdrop">
+    <div class="modal" id="savedModal">
+      <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;opacity:1;transform:none;">Сохранённые</div>
+      <div class="saved-list" id="savedList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="closeSavedBtn">OK</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-(() => {
-  const AI_CONFIG = {
-    geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
-    groqApiKey: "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",
-    geminiModel: "gemini-2.5-flash",
-    groqModel: "openai/gpt-oss-120b"
-  };
+  <script>
+    (() => {
+      const AI_CONFIG = {
+        geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
+        groqApiKey: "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",
+        geminiModel: "gemini-2.5-flash",
+        groqModel: "openai/gpt-oss-120b"
+      };
 
-  const DIFFICULTY_RULES = {
-    normal: "Уровень: НОРМАЛЬНЫЙ. Живые, интересные вопросы для обычной игры, но без совсем примитивных детских вопросов ('кто главный герой', 'какого цвета предмет').",
-    hard: "Уровень: СЛОЖНЫЙ. Более трудные вопросы по теме или книге — через детали событий, поступки, связи между эпизодами и неочевидные моменты.",
-    extreme: "Уровень: ЭКСТРИМ. Спрятанные детали из самой темы, книги или сюжета — то, что легко упустить при обычном чтении, но что реально существует. НИКАКОЙ академической душноты и НИКАКИХ выдуманных фактов, дат, книг, отчётов или несуществующих деталей: только то, что реально было в теме/произведении."
-  };
+      const DIFFICULTY_RULES = {
+        normal: "Уровень: НОРМАЛЬНЫЙ. Строй вопросы через высокую узнаваемость факта и ясные практические или сюжетные детали без примитивных вопросов ('кто главный герой', 'какого цвета предмет') и без пустой теории.",
+        hard: "Уровень: СЛОЖНЫЙ. Бери менее очевидные, но реально существующие детали по теме — связи между событиями, причины, редкие подробности или конкретные механики/факты, без выдумок.",
+        extreme: "Уровень: ЭКСТРИМ. Строй вопросы через малозаметные, редкие, но строго достоверные детали из самой темы, произведения или события. НИКАКОЙ академической воды и НИКАКИХ выдуманных фактов, дат, персонажей, книг или механик: если редкого точного факта нет, возьми другой реальный факт по теме."
+      };
 
-  const LANGUAGE_RULES = {
-    ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы сразу естественно на русском языке, без буквального перевода с других языков и без чужих слов без необходимости.",
-    uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni tabiiy, ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma — o'zbek tilining tabiiy gap tuzilishi va qo'shimchalaridan to'g'ri foydalan. Bir xil alifboda yoz (lotin alifbosida o' va g' harflarini to'g'ri ishlat, bitta so'z ichida alifbolarni aralashtirma).",
-    en: "Response language: ENGLISH. Write natural, clear questions and answers directly in English without awkward literal translations."
-  };
+      const LANGUAGE_RULES = {
+        ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы сразу естественно на русском языке, без буквального перевода с других языков и без чужих слов без необходимости.",
+        uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni tabiiy, ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma — o'zbek tilining tabiiy gap tuzilishi va qo'shimchalaridan to'g'ri foydalan. Bir xil alifboda yoz (lotin alifbosida o', g' va tutuq belgisi/apostroflarni to'g'ri ishlat, bitta so'z ichida alifbolarni aralashtirma).",
+        en: "Response language: ENGLISH. Write natural, clear questions and answers directly in English without awkward literal translations."
+      };
 
-  const SYSTEM_PROMPT = [
-    "Ты генератор карточек для квиза SinfBattle AI.",
-    "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N, уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
-    "Правила:",
-    "1. Пойми тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделай интересные вопросы по близкой общей теме.",
-    "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
-    '{"cards":[{"q":"вопрос","a":"ответ"}]}',
-    '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.',
-    "4. Строго запрещено выдумывать несуществующие факты, имена, даты, книги или отчёты, особенно на уровне extreme. Вопросы-пустышки, где ответ повторяет слово из вопроса, запрещены."
-  ].join("\n");
+      const SYSTEM_PROMPT = [
+        "Ты генератор карточек для квиза SinfBattle AI.",
+        "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N, уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
+        "Правила:",
+        "1. Пойми тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделай интересные вопросы по близкой общей теме.",
+        "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
+        '{"cards":[{"q":"вопрос","a":"ответ"}]}',
+        '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.',
+        "4. Строго запрещено выдумывать несуществующие факты, имена, даты, книги, отчёты или механики, особенно на уровне extreme. Вопросы-пустышки, где ответ повторяет слово из вопроса, запрещены."
+      ].join("\n");
 
-  const I18N = {
-    ru: {
-      placeholder: "Тема, класс...",
-      langTitle: "Язык",
-      saved: "Сохранённые",
-      team: "Команда",
-      next: "Далее",
-      correct: "Верно",
-      wrong: "Неверно",
-      winner: "Победитель",
-      draw: "Ничья",
-      pts: "очк.",
-      emptySaved: "Пока пусто",
-      open: "Открыть",
-      diffNormal: "Нормальный",
-      diffHard: "Сложный",
-      diffExtreme: "Экстрим",
-      qPlaceholder: (n) => `№ ${n}`,
-      aPlaceholder: (n) => `№ ${n}`
-    },
-    uz: {
-      placeholder: "Mavzu, sinf...",
-      langTitle: "Til",
-      saved: "Saqlanganlar",
-      team: "Jamoa",
-      next: "Keyingi",
-      correct: "To'g'ri",
-      wrong: "Noto'g'ri",
-      winner: "G'olib",
-      draw: "Durang",
-      pts: "ball",
-      emptySaved: "Hozircha bo'sh",
-      open: "Ochish",
-      diffNormal: "Oddiy",
-      diffHard: "Qiyin",
-      diffExtreme: "Ekstrim",
-      qPlaceholder: (n) => `№ ${n}`,
-      aPlaceholder: (n) => `№ ${n}`
-    },
-    en: {
-      placeholder: "Topic, grade...",
-      langTitle: "Language",
-      saved: "Saved",
-      team: "Team",
-      next: "Next",
-      correct: "Correct",
-      wrong: "Incorrect",
-      winner: "Winner",
-      draw: "Draw",
-      pts: "pts",
-      emptySaved: "Empty",
-      open: "Open",
-      diffNormal: "Normal",
-      diffHard: "Hard",
-      diffExtreme: "Extreme",
-      qPlaceholder: (n) => `#${n}`,
-      aPlaceholder: (n) => `#${n}`
-    }
-  };
-
-  const STORAGE_KEY = "sinfbattle_saved_v1";
-
-  let state = {
-    lang: "ru",
-    teamsCount: 2,
-    cardsCount: 24,
-    difficulty: "normal",
-    topic: "",
-    scores: [0, 0],
-    turn: 0,
-    used: [],
-    activeCard: null,
-    cards: []
-  };
-
-  const el = (id) => document.getElementById(id);
-
-  function t() {
-    return I18N[state.lang] || I18N.ru;
-  }
-
-  function applyTexts() {
-    const tr = t();
-    el("topicInput").placeholder = tr.placeholder;
-    el("langTitle").textContent = tr.langTitle;
-    el("savedLabel").textContent = tr.saved;
-    el("savedModalTitle").textContent = tr.saved;
-    el("nextBtn").textContent = tr.next;
-    el("correctBtn").textContent = tr.correct;
-    el("wrongBtn").textContent = tr.wrong;
-    el("diffNormalBtn").textContent = tr.diffNormal;
-    el("diffHardBtn").textContent = tr.diffHard;
-    el("diffExtremeBtn").textContent = tr.diffExtreme;
-    document.querySelectorAll(".lang-opt").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.lang === state.lang);
-    });
-    renderTeams();
-    updateSavedBadge();
-  }
-
-  function extractPartialCards(rawText) {
-    const text = String(rawText || "").replace(/```json|```/gi, "");
-    const found = [];
-    const objRegex = /\{[^{}]*"q"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"a"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
-    let m;
-    while ((m = objRegex.exec(text)) !== null) {
-      try {
-        const q = JSON.parse(`"${m[1]}"`).trim();
-        const a = JSON.parse(`"${m[2]}"`).trim();
-        if (q && a) found.push({ q, a });
-      } catch {
-        const q = m[1].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
-        const a = m[2].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
-        if (q && a) found.push({ q, a });
-      }
-    }
-    return found;
-  }
-
-  function parseAiCards(rawText, expectedCount) {
-    let cleaned = String(rawText || "")
-      .replace(/```json|```/gi, "")
-      .trim();
-
-    const firstBrace = cleaned.indexOf("{");
-    const lastBrace = cleaned.lastIndexOf("}");
-    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
-    }
-
-    let cards = [];
-    try {
-      const parsed = JSON.parse(cleaned);
-      if (parsed && Array.isArray(parsed.cards)) {
-        cards = parsed.cards
-          .map((item) => ({
-            q: String(item && item.q ? item.q : "").trim(),
-            a: String(item && item.a ? item.a : "").trim()
-          }))
-          .filter((item) => item.q && item.a);
-      }
-    } catch {
-      cards = extractPartialCards(rawText);
-    }
-
-    if (!cards.length) {
-      cards = extractPartialCards(rawText);
-    }
-
-    if (!cards.length) {
-      throw new Error("Неверный формат или пустой список карточек");
-    }
-
-    return expectedCount ? cards.slice(0, expectedCount) : cards;
-  }
-
-  function buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-    const diffRule = DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.normal;
-    const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
-    const lines = [
-      `Тема: "${topic || "общие знания"}"`,
-      `Число карточек N: ${cardsCount}`,
-      `Уровень сложности: ${difficulty}`,
-      `Язык: ${lang}`,
-      diffRule,
-      langRule
-    ];
-    if (avoidQuestions.length) {
-      lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-12).join(" | ")}`);
-    }
-    return lines.join("\n");
-  }
-
-  async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-    if (!AI_CONFIG.geminiApiKey) {
-      throw new Error("Нет ключа Gemini");
-    }
-    const maxTokens = Math.max(1200, cardsCount * 140);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          maxOutputTokens: maxTokens
+      const I18N = {
+        ru: {
+          placeholder: "Тема, класс...",
+          langTitle: "Язык",
+          saved: "Сохранённые",
+          team: "Команда",
+          next: "Далее",
+          apply: "Применить",
+          correct: "Верно",
+          wrong: "Неверно",
+          winner: "Победитель",
+          draw: "Ничья",
+          pts: "очк.",
+          emptySaved: "Пока пусто",
+          open: "Открыть",
+          diffNormal: "Нормальный",
+          diffHard: "Сложный",
+          diffExtreme: "Экстрим",
+          qPlaceholder: (n) => `№ ${n}`,
+          aPlaceholder: (n) => `№ ${n}`,
+          spBadge: "Сюрприз",
+          pickTeamPrompt: "Выбери команду:",
+          spTake10Title: "Забрать 10 баллов",
+          spTake10Desc: (teamName, targetName) => `${teamName} забирает 10 баллов у команды «${targetName}».`,
+          spGive10Title: "Отдать 10 баллов",
+          spGive10Desc: (teamName, targetName) => `${teamName} отдаёт 10 баллов команде «${targetName}».`,
+          spSwapTitle: "Обмен баллами",
+          spSwapDesc: (teamName, targetName) => `${teamName} меняется баллами с командой «${targetName}».`,
+          spFirstTitle: "На 1-е место",
+          spFirstDesc: (teamName, nextScore) => `${teamName} идёт на 1-е место (станет ${nextScore} очк.).`,
+          spLastTitle: "На последнее место",
+          spLastDesc: (teamName, nextScore) => `${teamName} идёт на последнее место (станет ${nextScore} очк.).`
+        },
+        uz: {
+          placeholder: "Mavzu, sinf...",
+          langTitle: "Til",
+          saved: "Saqlanganlar",
+          team: "Jamoa",
+          next: "Keyingi",
+          apply: "Qo'llash",
+          correct: "To'g'ri",
+          wrong: "Noto'g'ri",
+          winner: "G'olib",
+          draw: "Durang",
+          pts: "ball",
+          emptySaved: "Hozircha bo'sh",
+          open: "Ochish",
+          diffNormal: "Oddiy",
+          diffHard: "Qiyin",
+          diffExtreme: "Ekstrim",
+          qPlaceholder: (n) => `№ ${n}`,
+          aPlaceholder: (n) => `№ ${n}`,
+          spBadge: "Kutilmagan holat",
+          pickTeamPrompt: "Jamoani tanlang:",
+          spTake10Title: "10 ball olish",
+          spTake10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasidan 10 ball oladi.`,
+          spGive10Title: "10 ball berish",
+          spGive10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasiga 10 ball beradi.`,
+          spSwapTitle: "Ball almashish",
+          spSwapDesc: (teamName, targetName) => `${teamName} «${targetName}» jamoasi bilan ball almashadi.`,
+          spFirstTitle: "1-o'ringa chiqish",
+          spFirstDesc: (teamName, nextScore) => `${teamName} 1-o'ringa chiqadi (${nextScore} ball bo'ladi).`,
+          spLastTitle: "Oxirgi o'ringa tushish",
+          spLastDesc: (teamName, nextScore) => `${teamName} oxirgi o'ringa tushadi (${nextScore} ball bo'ladi).`
+        },
+        en: {
+          placeholder: "Topic, grade...",
+          langTitle: "Language",
+          saved: "Saved",
+          team: "Team",
+          next: "Next",
+          apply: "Apply",
+          correct: "Correct",
+          wrong: "Incorrect",
+          winner: "Winner",
+          draw: "Draw",
+          pts: "pts",
+          emptySaved: "Empty",
+          open: "Open",
+          diffNormal: "Normal",
+          diffHard: "Hard",
+          diffExtreme: "Extreme",
+          qPlaceholder: (n) => `#${n}`,
+          aPlaceholder: (n) => `#${n}`,
+          spBadge: "Twist",
+          pickTeamPrompt: "Pick a team:",
+          spTake10Title: "Steal 10 points",
+          spTake10Desc: (teamName, targetName) => `${teamName} takes 10 points from "${targetName}".`,
+          spGive10Title: "Give 10 points",
+          spGive10Desc: (teamName, targetName) => `${teamName} gives 10 points to "${targetName}".`,
+          spSwapTitle: "Swap points",
+          spSwapDesc: (teamName, targetName) => `${teamName} swaps points with "${targetName}".`,
+          spFirstTitle: "Go to 1st place",
+          spFirstDesc: (teamName, nextScore) => `${teamName} jumps to 1st place (${nextScore} pts).`,
+          spLastTitle: "Drop to last place",
+          spLastDesc: (teamName, nextScore) => `${teamName} drops to last place (${nextScore} pts).`
         }
-      })
-    });
-    if (!res.ok) {
-      throw new Error(`Gemini HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    return parseAiCards(text, cardsCount);
-  }
+      };
 
-  async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-    if (!AI_CONFIG.groqApiKey) {
-      throw new Error("Нет ключа Groq");
-    }
-    const maxTokens = Math.max(1200, cardsCount * 140);
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${AI_CONFIG.groqApiKey}`
-      },
-      body: JSON.stringify({
-        model: AI_CONFIG.groqModel,
-        max_tokens: maxTokens,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }
-        ]
-      })
-    });
-    if (!res.ok) {
-      throw new Error(`Groq HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    const text = data?.choices?.[0]?.message?.content || "";
-    return parseAiCards(text, cardsCount);
-  }
+      const STORAGE_KEY = "sinfbattle_saved_v1";
+      let state = {
+        lang: "ru",
+        teamsCount: 2,
+        cardsCount: 24,
+        difficulty: "normal",
+        topic: "",
+        scores: [0, 0],
+        turn: 0,
+        used: [],
+        activeCard: null,
+        selectedTarget: null,
+        specials: {},
+        cards: []
+      };
 
-  async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-    try {
-      return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-    } catch (geminiErr) {
-      console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
-      return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-    }
-  }
+      let fxTimer = null;
+      const el = (id) => document.getElementById(id);
+      function t() { return I18N[state.lang] || I18N.ru; }
+      function teamName(idx) { return `${t().team} ${idx + 1}`; }
 
-  async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
-    const collected = [];
-    const seenQ = new Set();
+      function applyTexts() {
+        const tr = t();
+        el("topicInput").placeholder = tr.placeholder;
+        el("langTitle").textContent = tr.langTitle;
+        el("savedLabel").textContent = tr.saved;
+        el("savedModalTitle").textContent = tr.saved;
+        el("nextBtn").textContent = tr.next;
+        el("applySpecialBtn").textContent = tr.apply;
+        el("correctBtn").textContent = tr.correct;
+        el("wrongBtn").textContent = tr.wrong;
+        el("diffNormalBtn").textContent = tr.diffNormal;
+        el("diffHardBtn").textContent = tr.diffHard;
+        el("diffExtremeBtn").textContent = tr.diffExtreme;
+        document.querySelectorAll(".lang-opt").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.lang === state.lang);
+        });
+        renderTeams();
+        updateSavedBadge();
+      }
 
-    const addUnique = (batch) => {
-      for (const item of batch || []) {
-        const key = item.q.toLowerCase();
-        if (!seenQ.has(key) && collected.length < cardsCount) {
-          seenQ.add(key);
-          collected.push(item);
+      /* Спец-клетки / мины: 4 на 16 (2 лёгкие, 2 жёсткие) и 6 на 24 (3 лёгкие, 3 жёсткие) */
+      function buildSpecialsMap(cardsCount, teamsCount) {
+        const totalSpecials = cardsCount === 16 ? 4 : 6;
+        const lightCount = totalSpecials / 2;
+        const heavyCount = totalSpecials / 2;
+
+        const lightPool = teamsCount >= 2
+          ? ["take10", "give10", "take10", "give10"]
+          : ["take10", "give10"];
+        const heavyPool = teamsCount >= 2
+          ? ["first", "last", "swap", "first", "last", "swap"]
+          : ["first", "last", "first", "last"];
+
+        const shuffle = (arr) => {
+          const copy = [...arr];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        };
+
+        const chosen = [
+          ...shuffle(lightPool).slice(0, lightCount),
+          ...shuffle(heavyPool).slice(0, heavyCount)
+        ];
+        const shuffledEffects = shuffle(chosen);
+
+        const numbers = Array.from({ length: cardsCount }, (_, idx) => idx + 1);
+        const pickedNumbers = shuffle(numbers).slice(0, totalSpecials);
+
+        const map = {};
+        pickedNumbers.forEach((cellNum, i) => {
+          map[cellNum] = shuffledEffects[i];
+        });
+        return map;
+      }
+
+      function getOtherTeamIndices(activeIdx) {
+        const others = [];
+        for (let i = 0; i < state.teamsCount; i++) {
+          if (i !== activeIdx) others.push(i);
+        }
+        return others;
+      }
+
+      function previewSpecialScore(effect, activeIdx, targetIdx) {
+        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+        const cur = scores[activeIdx] ?? 0;
+        const others = getOtherTeamIndices(activeIdx);
+        const opp = targetIdx != null ? (scores[targetIdx] ?? 0) : (others.length ? (scores[others[0]] ?? 0) : cur);
+
+        if (effect === "first") {
+          const maxScore = Math.max(...scores);
+          const baseTop = maxScore > cur ? maxScore : cur;
+          return baseTop + 10;
+        }
+        if (effect === "last") {
+          const minScore = Math.min(...scores);
+          const baseLow = minScore < cur ? minScore : cur;
+          return Math.max(0, baseLow - 10);
+        }
+        if (effect === "take10") {
+          return cur + 10;
+        }
+        if (effect === "give10") {
+          return Math.max(0, cur - 10);
+        }
+        if (effect === "swap") {
+          return opp;
+        }
+        return cur;
+      }
+
+      function triggerFullScreenFx(kind) {
+        const overlay = el("fxOverlay");
+        const emojiEl = el("fxEmoji");
+        if (!overlay || !emojiEl) return;
+
+        if (fxTimer) {
+          clearTimeout(fxTimer);
+          fxTimer = null;
+        }
+
+        const map = {
+          bomb: { cls: "fx-bomb", emoji: "💣" },
+          cry:  { cls: "fx-cry",  emoji: "😭" },
+          cool: { cls: "fx-cool", emoji: "😎" },
+          fire: { cls: "fx-fire", emoji: "🔥" }
+        };
+        const cfg = map[kind];
+        if (!cfg) return;
+
+        overlay.className = `fx-overlay ${cfg.cls}`;
+        emojiEl.textContent = cfg.emoji;
+        void overlay.offsetWidth;
+        overlay.classList.add("active");
+
+        fxTimer = setTimeout(() => {
+          overlay.classList.remove("active");
+        }, 960);
+      }
+
+      function decodeJsonStringFragment(rawFrag) {
+        try {
+          return JSON.parse(`"${rawFrag}"`).trim();
+        } catch {
+          return String(rawFrag || "")
+            .replace(/\\"/g, '"')
+            .replace(/\\n/g, " ")
+            .replace(/\\r/g, " ")
+            .replace(/\\t/g, " ")
+            .trim();
         }
       }
-    };
 
-    const firstBatch = await fetchBatchWithFallback(topic, cardsCount, lang, difficulty, []);
-    addUnique(firstBatch);
-
-    // Если пришло меньше карточек, чем нужно — добираем нехватку отдельным запросом
-    let attempts = 0;
-    while (collected.length < cardsCount && attempts < 2) {
-      attempts += 1;
-      const missing = cardsCount - collected.length;
-      try {
-        const extraBatch = await fetchBatchWithFallback(
-          topic,
-          missing,
-          lang,
-          difficulty,
-          collected.map((c) => c.q)
-        );
-        addUnique(extraBatch);
-      } catch (fillErr) {
-        console.warn("Добор карточек не удался:", fillErr);
-      }
-    }
-
-    if (!collected.length) {
-      throw new Error("Не удалось получить ни одной карточки");
-    }
-
-    return collected;
-  }
-
-  function getSaved() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch {
-      return [];
-    }
-  }
-
-  function setSaved(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    updateSavedBadge();
-  }
-
-  function updateSavedBadge() {
-    el("savedCount").textContent = getSaved().length;
-  }
-
-  function saveSnapshot() {
-    if (!state.used.length && state.scores.every(s => s === 0)) return;
-    const list = getSaved();
-    const entry = {
-      id: Date.now(),
-      topic: state.topic || "—",
-      teamsCount: state.teamsCount,
-      cardsCount: state.cardsCount,
-      difficulty: state.difficulty,
-      scores: [...state.scores],
-      turn: state.turn,
-      used: [...state.used],
-      cards: [...state.cards]
-    };
-    const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
-    filtered.unshift(entry);
-    setSaved(filtered.slice(0, 12));
-  }
-
-  function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    el(id).classList.add("active");
-    el("homeBtn").classList.toggle("visible", id === "gameScreen");
-  }
-
-  function getLeaderAndLastIndices(scores) {
-    if (!scores.length || scores.every(s => s === 0)) {
-      return { leaders: new Set(), lasts: new Set() };
-    }
-    const maxScore = Math.max(...scores);
-    const minScore = Math.min(...scores);
-    const leaders = new Set();
-    const lasts = new Set();
-
-    scores.forEach((s, idx) => {
-      if (s === maxScore) leaders.add(idx);
-    });
-
-    if (scores.length >= 2 && minScore < maxScore) {
-      scores.forEach((s, idx) => {
-        if (s === minScore && !leaders.has(idx)) {
-          lasts.add(idx);
+      function extractPartialCards(rawText) {
+        const text = String(rawText || "").replace(/```json|```/gi, "");
+        const found = [];
+        const objRegex = /\{[^{}]*"(?:q|question)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer)"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
+        let m;
+        while ((m = objRegex.exec(text)) !== null) {
+          const q = decodeJsonStringFragment(m[1]);
+          const a = decodeJsonStringFragment(m[2]);
+          if (q && a) found.push({ q, a });
         }
+        return found;
+      }
+
+      function parseAiCards(rawText, expectedCount) {
+        let cleaned = String(rawText || "")
+          .replace(/```json|```/gi, "")
+          .trim();
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+        }
+
+        let cards = [];
+        try {
+          const parsed = JSON.parse(cleaned);
+          const rawList = Array.isArray(parsed?.cards)
+            ? parsed.cards
+            : (Array.isArray(parsed) ? parsed : []);
+          cards = rawList
+            .map((item) => ({
+              q: String(item?.q ?? item?.question ?? "").trim(),
+              a: String(item?.a ?? item?.answer ?? "").trim()
+            }))
+            .filter((item) => item.q && item.a);
+        } catch {
+          cards = extractPartialCards(rawText);
+        }
+
+        if (!cards.length) {
+          cards = extractPartialCards(rawText);
+        }
+        if (!cards.length) {
+          throw new Error("Неверный формат или пустой список карточек");
+        }
+        return expectedCount ? cards.slice(0, expectedCount) : cards;
+      }
+
+      function buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
+        const diffRule = DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.normal;
+        const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
+        const lines = [
+          `Тема: "${topic || "общие знания"}"`,
+          `Число карточек N: ${cardsCount}`,
+          `Уровень сложности: ${difficulty}`,
+          `Язык: ${lang}`,
+          diffRule,
+          langRule
+        ];
+        if (avoidQuestions.length) {
+          lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-14).join(" | ")}`);
+        }
+        return lines.join("\n");
+      }
+
+      async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
+        if (!AI_CONFIG.geminiApiKey) {
+          throw new Error("Нет ключа Gemini");
+        }
+        const maxTokens = Math.max(1400, cardsCount * 150);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              maxOutputTokens: maxTokens
+            }
+          })
+        });
+        if (!res.ok) {
+          throw new Error(`Gemini HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return parseAiCards(text, cardsCount);
+      }
+
+      async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
+        if (!AI_CONFIG.groqApiKey) {
+          throw new Error("Нет ключа Groq");
+        }
+        const maxTokens = Math.max(1400, cardsCount * 150);
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${AI_CONFIG.groqApiKey}`
+          },
+          body: JSON.stringify({
+            model: AI_CONFIG.groqModel,
+            max_tokens: maxTokens,
+            response_format: { type: "json_object" },
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
+              { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }
+            ]
+          })
+        });
+        if (!res.ok) {
+          throw new Error(`Groq HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const text = data?.choices?.[0]?.message?.content || "";
+        return parseAiCards(text, cardsCount);
+      }
+
+      async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
+        try {
+          return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+        } catch (geminiErr) {
+          console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
+          return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+        }
+      }
+
+      async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
+        const collected = [];
+        const seenQ = new Set();
+        const addUnique = (batch) => {
+          for (const item of batch || []) {
+            const key = item.q.toLowerCase();
+            if (!seenQ.has(key) && collected.length < cardsCount) {
+              seenQ.add(key);
+              collected.push(item);
+            }
+          }
+        };
+
+        const firstBatch = await fetchBatchWithFallback(topic, cardsCount, lang, difficulty, []);
+        addUnique(firstBatch);
+
+        let attempts = 0;
+        while (collected.length < cardsCount && attempts < 3) {
+          attempts += 1;
+          const missing = cardsCount - collected.length;
+          try {
+            const extraBatch = await fetchBatchWithFallback(
+              topic,
+              missing,
+              lang,
+              difficulty,
+              collected.map((c) => c.q)
+            );
+            addUnique(extraBatch);
+          } catch (fillErr) {
+            console.warn("Добор карточек не удался:", fillErr);
+          }
+        }
+
+        const tr = t();
+        while (collected.length < cardsCount) {
+          const idx = collected.length + 1;
+          collected.push({
+            q: tr.qPlaceholder(idx),
+            a: tr.aPlaceholder(idx)
+          });
+        }
+
+        return collected;
+      }
+
+      function getSaved() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function setSaved(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        updateSavedBadge();
+      }
+
+      function updateSavedBadge() {
+        el("savedCount").textContent = getSaved().length;
+      }
+
+      function saveSnapshot() {
+        if (!state.used.length && state.scores.every(s => s === 0)) return;
+        const list = getSaved();
+        const entry = {
+          id: Date.now(),
+          topic: state.topic || "—",
+          teamsCount: state.teamsCount,
+          cardsCount: state.cardsCount,
+          difficulty: state.difficulty,
+          scores: [...state.scores],
+          turn: state.turn,
+          used: [...state.used],
+          specials: { ...state.specials },
+          cards: [...state.cards]
+        };
+        const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
+        filtered.unshift(entry);
+        setSaved(filtered.slice(0, 12));
+      }
+
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+        el(id).classList.add("active");
+        el("homeBtn").classList.toggle("visible", id === "gameScreen");
+      }
+
+      function getLeaderAndLastIndices(scores) {
+        if (!scores.length || scores.every(s => s === 0)) {
+          return { leaders: new Set(), lasts: new Set() };
+        }
+        const maxScore = Math.max(...scores);
+        const minScore = Math.min(...scores);
+        const leaders = new Set();
+        const lasts = new Set();
+        scores.forEach((s, idx) => {
+          if (s === maxScore) leaders.add(idx);
+        });
+        if (scores.length >= 2 && minScore < maxScore) {
+          scores.forEach((s, idx) => {
+            if (s === minScore && !leaders.has(idx)) {
+              lasts.add(idx);
+            }
+          });
+        }
+        return { leaders, lasts };
+      }
+
+      function renderTeams(bumpIndex = null) {
+        const tr = t();
+        const bar = el("teamsBar");
+        bar.innerHTML = "";
+        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+        const { leaders, lasts } = getLeaderAndLastIndices(scores);
+
+        for (let i = 0; i < state.teamsCount; i++) {
+          const card = document.createElement("div");
+          const classes = ["team-card"];
+          if (i === state.turn) classes.push("active");
+          if (leaders.has(i)) classes.push("is-leader");
+          if (lasts.has(i)) classes.push("is-last");
+          card.className = classes.join(" ");
+          card.innerHTML = `
+            <span class="leader-crown" aria-hidden="true">👑</span>
+            <span class="last-flame" aria-hidden="true">🔥</span>
+            <div class="team-label">
+              <span class="turn-play" aria-hidden="true"></span>
+              <span>${tr.team} ${i + 1}</span>
+            </div>
+            <div class="team-score${bumpIndex === i ? " bump" : ""}">${scores[i]}</div>
+          `;
+          bar.appendChild(card);
+        }
+
+        if (bumpIndex !== null) {
+          setTimeout(() => {
+            const sc = bar.children[bumpIndex]?.querySelector(".team-score");
+            if (sc) sc.classList.remove("bump");
+          }, 240);
+        }
+      }
+
+      function renderGrid() {
+        const grid = el("cardsGrid");
+        grid.className = "grid " + (state.cardsCount === 16 ? "g16" : "g24");
+        grid.innerHTML = "";
+        for (let i = 1; i <= state.cardsCount; i++) {
+          const btn = document.createElement("button");
+          const isUsed = state.used.includes(i);
+          btn.className = "sq-card" + (isUsed ? " used" : "");
+          btn.style.setProperty("--d", `${(i - 1) * 24}ms`);
+          btn.textContent = i;
+          btn.disabled = isUsed;
+          btn.addEventListener("click", () => openCard(i));
+          grid.appendChild(btn);
+        }
+      }
+
+      async function startGame() {
+        const startBtn = el("startBtn");
+        state.topic = el("topicInput").value.trim();
+        state.scores = Array(state.teamsCount).fill(0);
+        state.turn = 0;
+        state.used = [];
+        state.activeCard = null;
+        state.selectedTarget = null;
+        state.specials = buildSpecialsMap(state.cardsCount, state.teamsCount);
+        state.cards = [];
+
+        startBtn.disabled = true;
+        try {
+          state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
+        } catch (err) {
+          console.warn("AI генерация не выполнена, оставляем номера:", err);
+          const tr = t();
+          state.cards = Array.from({ length: state.cardsCount }, (_, idx) => ({
+            q: tr.qPlaceholder(idx + 1),
+            a: tr.aPlaceholder(idx + 1)
+          }));
+        } finally {
+          startBtn.disabled = false;
+        }
+
+        showScreen("gameScreen");
+        renderTeams();
+        renderGrid();
+      }
+
+      el("homeBtn").addEventListener("click", () => {
+        saveSnapshot();
+        showScreen("homeScreen");
       });
-    }
 
-    return { leaders, lasts };
-  }
+      /* Салют и конфетти на окне победителя */
+      let confettiRaf = null;
+      function startWinnerCelebration() {
+        stopWinnerCelebration();
+        const canvas = el("winConfettiCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const resize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        resize();
 
-  function renderTeams(bumpIndex = null) {
-    const tr = t();
-    const bar = el("teamsBar");
-    bar.innerHTML = "";
-    const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
-    const { leaders, lasts } = getLeaderAndLastIndices(scores);
+        const colors = ["#2563eb", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8"];
+        const particles = [];
 
-    for (let i = 0; i < state.teamsCount; i++) {
-      const card = document.createElement("div");
-      const classes = ["team-card"];
-      if (i === state.turn) classes.push("active");
-      if (leaders.has(i)) classes.push("is-leader");
-      if (lasts.has(i)) classes.push("is-last");
-      card.className = classes.join(" ");
-      card.innerHTML = `
-        <span class="leader-crown" aria-hidden="true">👑</span>
-        <span class="last-flame" aria-hidden="true">🔥</span>
-        <div class="team-label">${tr.team} ${i + 1}</div>
-        <div class="team-score${bumpIndex === i ? " bump" : ""}">${scores[i]}</div>
-      `;
-      bar.appendChild(card);
-    }
-    if (bumpIndex !== null) {
-      setTimeout(() => {
-        const sc = bar.children[bumpIndex]?.querySelector(".team-score");
-        if (sc) sc.classList.remove("bump");
-      }, 240);
-    }
-  }
+        const spawnBurst = (cx, cy, count = 42) => {
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+            const speed = 2.4 + Math.random() * 5.6;
+            particles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 2.2,
+              size: 5 + Math.random() * 6,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.22,
+              life: 1,
+              decay: 0.011 + Math.random() * 0.008,
+              isRect: Math.random() > 0.35
+            });
+          }
+        };
 
-  function renderGrid() {
-    const grid = el("cardsGrid");
-    grid.className = "grid " + (state.cardsCount === 16 ? "g16" : "g24");
-    grid.innerHTML = "";
-    for (let i = 1; i <= state.cardsCount; i++) {
-      const btn = document.createElement("button");
-      const isUsed = state.used.includes(i);
-      btn.className = "sq-card" + (isUsed ? " used" : "");
-      btn.style.setProperty("--d", `${(i - 1) * 24}ms`);
-      btn.textContent = i;
-      btn.disabled = isUsed;
-      btn.addEventListener("click", () => openCard(i));
-      grid.appendChild(btn);
-    }
-  }
+        const w = canvas.width;
+        const h = canvas.height;
+        spawnBurst(w * 0.25, h * 0.32, 46);
+        spawnBurst(w * 0.75, h * 0.32, 46);
+        setTimeout(() => spawnBurst(w * 0.5, h * 0.24, 54), 320);
 
-  async function startGame() {
-    const startBtn = el("startBtn");
-    state.topic = el("topicInput").value.trim();
-    state.scores = Array(state.teamsCount).fill(0);
-    state.turn = 0;
-    state.used = [];
-    state.activeCard = null;
-    state.cards = [];
+        let tick = 0;
+        const step = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          tick += 1;
+          if (tick % 48 === 0 && particles.length < 180) {
+            spawnBurst(
+              canvas.width * (0.18 + Math.random() * 0.64),
+              canvas.height * (0.18 + Math.random() * 0.28),
+              28
+            );
+          }
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.11;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= p.decay;
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.isRect) {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          confettiRaf = requestAnimationFrame(step);
+        };
 
-    startBtn.disabled = true;
-    try {
-      state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
-    } catch (err) {
-      console.warn("AI генерация не выполнена, оставляем заглушки:", err);
-      state.cards = [];
-    } finally {
-      startBtn.disabled = false;
-    }
+        window.addEventListener("resize", resize);
+        canvas._cleanupResize = () => window.removeEventListener("resize", resize);
+        confettiRaf = requestAnimationFrame(step);
+      }
 
-    showScreen("gameScreen");
-    renderTeams();
-    renderGrid();
-  }
+      function stopWinnerCelebration() {
+        if (confettiRaf) {
+          cancelAnimationFrame(confettiRaf);
+          confettiRaf = null;
+        }
+        const canvas = el("winConfettiCanvas");
+        if (canvas) {
+          if (canvas._cleanupResize) {
+            canvas._cleanupResize();
+            canvas._cleanupResize = null;
+          }
+          const ctx = canvas.getContext("2d");
+          ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
 
-  el("homeBtn").addEventListener("click", () => {
-    saveSnapshot();
-    showScreen("homeScreen");
-  });
+      function openModal(backdropId) {
+        const b = el(backdropId);
+        b.classList.add("open");
+        if (backdropId === "winModalBackdrop") {
+          startWinnerCelebration();
+        }
+      }
 
-  /* Салют и конфетти на окне победителя */
-  let confettiRaf = null;
+      function closeModal(backdropId) {
+        const b = el(backdropId);
+        b.classList.remove("open");
+        if (backdropId === "winModalBackdrop") {
+          stopWinnerCelebration();
+        }
+      }
 
-  function startWinnerCelebration() {
-    stopWinnerCelebration();
-    const canvas = el("winConfettiCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
+      function updateSpecialModalText(effect) {
+        const tr = t();
+        const activeIdx = state.turn;
+        const curName = teamName(activeIdx);
+        const others = getOtherTeamIndices(activeIdx);
+        const chosenTarget = state.selectedTarget != null ? state.selectedTarget : (others[0] ?? null);
+        const oppName = chosenTarget != null ? teamName(chosenTarget) : curName;
 
-    const colors = ["#2563eb", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8"];
-    const particles = [];
+        let title = "";
+        let desc = "";
+        if (effect === "take10") {
+          title = tr.spTake10Title;
+          desc = tr.spTake10Desc(curName, oppName);
+        } else if (effect === "give10") {
+          title = tr.spGive10Title;
+          desc = tr.spGive10Desc(curName, oppName);
+        } else if (effect === "swap") {
+          title = tr.spSwapTitle;
+          desc = tr.spSwapDesc(curName, oppName);
+        } else if (effect === "first") {
+          title = tr.spFirstTitle;
+          desc = tr.spFirstDesc(curName, previewSpecialScore("first", activeIdx, chosenTarget));
+        } else if (effect === "last") {
+          title = tr.spLastTitle;
+          desc = tr.spLastDesc(curName, previewSpecialScore("last", activeIdx, chosenTarget));
+        }
+        el("qText").innerHTML = `<div style="font-weight:800;margin-bottom:6px;">${title}</div><div>${desc}</div>`;
+      }
 
-    const spawnBurst = (cx, cy, count = 42) => {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 2.4 + Math.random() * 5.6;
-        particles.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.2,
-          size: 5 + Math.random() * 6,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.22,
-          life: 1,
-          decay: 0.011 + Math.random() * 0.008,
-          isRect: Math.random() > 0.35
+      function renderTargetButtons(effect) {
+        const row = el("targetPickRow");
+        const needsTarget = (effect === "take10" || effect === "give10" || effect === "swap") && state.teamsCount >= 2;
+        const others = getOtherTeamIndices(state.turn);
+
+        if (!needsTarget || !others.length) {
+          state.selectedTarget = null;
+          row.style.display = "none";
+          row.innerHTML = "";
+          return;
+        }
+
+        if (state.selectedTarget == null || !others.includes(state.selectedTarget)) {
+          state.selectedTarget = others[0];
+        }
+
+        row.style.display = "flex";
+        row.innerHTML = "";
+        others.forEach((idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-target" + (state.selectedTarget === idx ? " selected" : "");
+          btn.textContent = `${teamName(idx)} (${state.scores[idx] ?? 0} ${t().pts})`;
+          btn.addEventListener("click", () => {
+            state.selectedTarget = idx;
+            row.querySelectorAll(".btn-target").forEach((b, bIdx) => {
+              b.classList.toggle("selected", others[bIdx] === idx);
+            });
+            updateSpecialModalText(effect);
+          });
+          row.appendChild(btn);
         });
       }
-    };
 
-    const w = canvas.width;
-    const h = canvas.height;
-    spawnBurst(w * 0.25, h * 0.32, 46);
-    spawnBurst(w * 0.75, h * 0.32, 46);
-    setTimeout(() => spawnBurst(w * 0.5, h * 0.24, 54), 320);
+      function openCard(num) {
+        if (state.used.includes(num)) return;
+        const tr = t();
+        state.activeCard = num;
+        el("qNum").textContent = `#${num}`;
+        el("aText").classList.remove("visible");
+        el("judgeRow").classList.remove("visible");
 
-    let tick = 0;
-    const step = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      tick += 1;
-      if (tick % 48 === 0 && particles.length < 180) {
-        spawnBurst(
-          canvas.width * (0.18 + Math.random() * 0.64),
-          canvas.height * (0.18 + Math.random() * 0.28),
-          28
-        );
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.11;
-        p.vx *= 0.99;
-        p.rot += p.vRot;
-        p.life -= p.decay;
-
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
+        const effect = state.specials[num];
+        if (effect) {
+          el("qNum").textContent = `#${num} · ${tr.spBadge}`;
+          el("nextBtn").style.display = "none";
+          el("applySpecialBtn").style.display = "inline-block";
+          renderTargetButtons(effect);
+          updateSpecialModalText(effect);
+          openModal("qModalBackdrop");
+          return;
         }
 
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        if (p.isRect) {
-          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        const cardData = state.cards[num - 1];
+        el("targetPickRow").style.display = "none";
+        el("targetPickRow").innerHTML = "";
+        el("applySpecialBtn").style.display = "none";
+        el("qText").textContent = cardData?.q || tr.qPlaceholder(num);
+        el("aText").textContent = cardData?.a || tr.aPlaceholder(num);
+        el("nextBtn").style.display = "inline-block";
+        openModal("qModalBackdrop");
+      }
+
+      el("nextBtn").addEventListener("click", () => {
+        el("nextBtn").style.display = "none";
+        el("aText").classList.add("visible");
+        el("judgeRow").classList.add("visible");
+      });
+
+      function applySpecialCard() {
+        const num = state.activeCard;
+        if (num == null) return;
+        const effect = state.specials[num];
+        const activeIdx = state.turn;
+        const others = getOtherTeamIndices(activeIdx);
+        const targetIdx = state.selectedTarget != null && others.includes(state.selectedTarget)
+          ? state.selectedTarget
+          : (others[0] ?? null);
+
+        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+        const cur = scores[activeIdx] ?? 0;
+
+        if (effect === "first") {
+          scores[activeIdx] = previewSpecialScore("first", activeIdx, targetIdx);
+          triggerFullScreenFx("cool");
+        } else if (effect === "last") {
+          scores[activeIdx] = previewSpecialScore("last", activeIdx, targetIdx);
+          triggerFullScreenFx("bomb");
+        } else if (effect === "give10") {
+          const loss = Math.min(10, cur);
+          scores[activeIdx] = Math.max(0, cur - 10);
+          if (targetIdx != null) {
+            scores[targetIdx] = (scores[targetIdx] ?? 0) + loss;
+          }
+          triggerFullScreenFx("cry");
+        } else if (effect === "take10") {
+          if (targetIdx != null) {
+            const oppCur = scores[targetIdx] ?? 0;
+            const stolen = Math.min(10, oppCur);
+            scores[targetIdx] = Math.max(0, oppCur - 10);
+            scores[activeIdx] = cur + stolen;
+          } else {
+            scores[activeIdx] = cur + 10;
+          }
+          triggerFullScreenFx("fire");
+        } else if (effect === "swap") {
+          if (targetIdx != null) {
+            const tmp = scores[activeIdx];
+            scores[activeIdx] = scores[targetIdx];
+            scores[targetIdx] = tmp;
+          }
+          triggerFullScreenFx("fire");
+        }
+
+        state.scores = scores;
+        if (!state.used.includes(num)) {
+          state.used.push(num);
+        }
+        state.turn = (state.turn + 1) % state.teamsCount;
+        state.activeCard = null;
+        state.selectedTarget = null;
+
+        closeModal("qModalBackdrop");
+        renderTeams(activeIdx);
+        renderGrid();
+        saveSnapshot();
+
+        if (state.used.length >= state.cardsCount) {
+          setTimeout(showWinner, 280);
+        }
+      }
+
+      el("applySpecialBtn").addEventListener("click", applySpecialCard);
+
+      function finishCard(isCorrect) {
+        const num = state.activeCard;
+        if (num == null) return;
+        const bumpedTeam = isCorrect ? state.turn : null;
+        if (isCorrect) {
+          state.scores[state.turn] = (state.scores[state.turn] || 0) + 10;
+        }
+        if (!state.used.includes(num)) {
+          state.used.push(num);
+        }
+        state.turn = (state.turn + 1) % state.teamsCount;
+        state.activeCard = null;
+        closeModal("qModalBackdrop");
+        renderTeams(bumpedTeam);
+        renderGrid();
+        saveSnapshot();
+        if (state.used.length >= state.cardsCount) {
+          setTimeout(showWinner, 280);
+        }
+      }
+
+      el("correctBtn").addEventListener("click", () => finishCard(true));
+      el("wrongBtn").addEventListener("click", () => finishCard(false));
+
+      function showWinner() {
+        const tr = t();
+        const maxScore = Math.max(...state.scores);
+        const winners = state.scores
+          .map((s, idx) => ({ s, idx }))
+          .filter(x => x.s === maxScore);
+        el("winnerTitle").textContent = winners.length > 1
+          ? tr.draw
+          : `${tr.winner}: ${tr.team} ${winners[0].idx + 1}`;
+
+        const box = el("winnerScores");
+        box.innerHTML = "";
+        state.scores.forEach((s, idx) => {
+          const row = document.createElement("div");
+          const isTop = maxScore > 0 && s === maxScore;
+          row.className = "winner-row" + (isTop ? " top-winner" : "");
+          row.style.setProperty("--row-d", `${180 + idx * 75}ms`);
+          row.innerHTML = `<span>${isTop ? "👑 " : ""}${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
+          box.appendChild(row);
+        });
+        openModal("winModalBackdrop");
+      }
+
+      el("toHomeBtn").addEventListener("click", () => {
+        closeModal("winModalBackdrop");
+        showScreen("homeScreen");
+      });
+
+      /* Меню */
+      function toggleDrawer(force) {
+        const open = typeof force === "boolean" ? force : !el("drawer").classList.contains("open");
+        el("drawer").classList.toggle("open", open);
+        el("drawerBackdrop").classList.toggle("open", open);
+      }
+
+      el("menuBtn").addEventListener("click", () => toggleDrawer());
+      el("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
+
+      document.querySelectorAll(".lang-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          applyTexts();
+        });
+      });
+
+      el("savedBtn").addEventListener("click", () => {
+        toggleDrawer(false);
+        const tr = t();
+        const list = getSaved();
+        const container = el("savedList");
+        container.innerHTML = "";
+        if (!list.length) {
+          container.innerHTML = `<div class="saved-empty">${tr.emptySaved}</div>`;
         } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
-          ctx.fill();
+          list.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "saved-item";
+            div.innerHTML = `
+              <div class="saved-meta">${item.topic} · ${item.teamsCount}T · ${item.cardsCount}</div>
+              <button class="btn btn-primary btn-mini">${tr.open}</button>
+            `;
+            div.querySelector("button").addEventListener("click", () => {
+              state.teamsCount = item.teamsCount;
+              state.cardsCount = item.cardsCount;
+              state.difficulty = item.difficulty || "normal";
+              state.topic = item.topic === "—" ? "" : item.topic;
+              state.scores = [...item.scores];
+              state.turn = item.turn || 0;
+              state.used = [...item.used];
+              state.specials = item.specials && typeof item.specials === "object"
+                ? { ...item.specials }
+                : buildSpecialsMap(state.cardsCount, state.teamsCount);
+              state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
+              state.activeCard = null;
+              state.selectedTarget = null;
+              closeModal("savedModalBackdrop");
+              showScreen("gameScreen");
+              renderTeams();
+              renderGrid();
+            });
+            container.appendChild(div);
+          });
         }
-        ctx.restore();
-      }
-
-      confettiRaf = requestAnimationFrame(step);
-    };
-
-    window.addEventListener("resize", resize);
-    canvas._cleanupResize = () => window.removeEventListener("resize", resize);
-    confettiRaf = requestAnimationFrame(step);
-  }
-
-  function stopWinnerCelebration() {
-    if (confettiRaf) {
-      cancelAnimationFrame(confettiRaf);
-      confettiRaf = null;
-    }
-    const canvas = el("winConfettiCanvas");
-    if (canvas) {
-      if (canvas._cleanupResize) {
-        canvas._cleanupResize();
-        canvas._cleanupResize = null;
-      }
-      const ctx = canvas.getContext("2d");
-      ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-
-  function openModal(backdropId) {
-    const b = el(backdropId);
-    b.classList.add("open");
-    if (backdropId === "winModalBackdrop") {
-      startWinnerCelebration();
-    }
-  }
-
-  function closeModal(backdropId) {
-    const b = el(backdropId);
-    b.classList.remove("open");
-    if (backdropId === "winModalBackdrop") {
-      stopWinnerCelebration();
-    }
-  }
-
-  function openCard(num) {
-    if (state.used.includes(num)) return;
-    const tr = t();
-    const cardData = state.cards[num - 1];
-    state.activeCard = num;
-    el("qNum").textContent = `#${num}`;
-    el("qText").textContent = cardData?.q || tr.qPlaceholder(num);
-    el("aText").textContent = cardData?.a || tr.aPlaceholder(num);
-    el("aText").classList.remove("visible");
-    el("nextBtn").style.display = "inline-block";
-    el("judgeRow").classList.remove("visible");
-    openModal("qModalBackdrop");
-  }
-
-  el("nextBtn").addEventListener("click", () => {
-    el("nextBtn").style.display = "none";
-    el("aText").classList.add("visible");
-    el("judgeRow").classList.add("visible");
-  });
-
-  function finishCard(isCorrect) {
-    const num = state.activeCard;
-    if (num == null) return;
-    const bumpedTeam = isCorrect ? state.turn : null;
-    if (isCorrect) {
-      state.scores[state.turn] = (state.scores[state.turn] || 0) + 10;
-    }
-    if (!state.used.includes(num)) {
-      state.used.push(num);
-    }
-    state.turn = (state.turn + 1) % state.teamsCount;
-    state.activeCard = null;
-    closeModal("qModalBackdrop");
-    renderTeams(bumpedTeam);
-    renderGrid();
-    saveSnapshot();
-
-    if (state.used.length >= state.cardsCount) {
-      setTimeout(showWinner, 280);
-    }
-  }
-
-  el("correctBtn").addEventListener("click", () => finishCard(true));
-  el("wrongBtn").addEventListener("click", () => finishCard(false));
-
-  function showWinner() {
-    const tr = t();
-    const maxScore = Math.max(...state.scores);
-    const winners = state.scores
-      .map((s, idx) => ({ s, idx }))
-      .filter(x => x.s === maxScore);
-
-    el("winnerTitle").textContent = winners.length > 1
-      ? tr.draw
-      : `${tr.winner}: ${tr.team} ${winners[0].idx + 1}`;
-
-    const box = el("winnerScores");
-    box.innerHTML = "";
-    state.scores.forEach((s, idx) => {
-      const row = document.createElement("div");
-      const isTop = maxScore > 0 && s === maxScore;
-      row.className = "winner-row" + (isTop ? " top-winner" : "");
-      row.style.setProperty("--row-d", `${180 + idx * 75}ms`);
-      row.innerHTML = `<span>${isTop ? "👑 " : ""}${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
-      box.appendChild(row);
-    });
-    openModal("winModalBackdrop");
-  }
-
-  el("toHomeBtn").addEventListener("click", () => {
-    closeModal("winModalBackdrop");
-    showScreen("homeScreen");
-  });
-
-  /* Меню */
-  function toggleDrawer(force) {
-    const open = typeof force === "boolean" ? force : !el("drawer").classList.contains("open");
-    el("drawer").classList.toggle("open", open);
-    el("drawerBackdrop").classList.toggle("open", open);
-  }
-
-  el("menuBtn").addEventListener("click", () => toggleDrawer());
-  el("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
-
-  document.querySelectorAll(".lang-opt").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang;
-      applyTexts();
-    });
-  });
-
-  el("savedBtn").addEventListener("click", () => {
-    toggleDrawer(false);
-    const tr = t();
-    const list = getSaved();
-    const container = el("savedList");
-    container.innerHTML = "";
-    if (!list.length) {
-      container.innerHTML = `<div class="saved-empty">${tr.emptySaved}</div>`;
-    } else {
-      list.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "saved-item";
-        div.innerHTML = `
-          <div class="saved-meta">${item.topic} · ${item.teamsCount}T · ${item.cardsCount}</div>
-          <button class="btn btn-primary btn-mini">${tr.open}</button>
-        `;
-        div.querySelector("button").addEventListener("click", () => {
-          state.teamsCount = item.teamsCount;
-          state.cardsCount = item.cardsCount;
-          state.difficulty = item.difficulty || "normal";
-          state.topic = item.topic === "—" ? "" : item.topic;
-          state.scores = [...item.scores];
-          state.turn = item.turn || 0;
-          state.used = [...item.used];
-          state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
-          state.activeCard = null;
-          closeModal("savedModalBackdrop");
-          showScreen("gameScreen");
-          renderTeams();
-          renderGrid();
-        });
-        container.appendChild(div);
+        openModal("savedModalBackdrop");
       });
-    }
-    openModal("savedModalBackdrop");
-  });
 
-  el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
+      el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
 
-  /* Переключатели команд, карточек и сложности */
-  el("teamsGroup").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    state.teamsCount = Number(btn.dataset.teams);
-    el("teamsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-  });
+      /* Переключатели команд, карточек и сложности */
+      el("teamsGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.teamsCount = Number(btn.dataset.teams);
+        el("teamsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
 
-  el("cardsGroup").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    state.cardsCount = Number(btn.dataset.cards);
-    el("cardsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-  });
+      el("cardsGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.cardsCount = Number(btn.dataset.cards);
+        el("cardsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
 
-  el("diffGroup").addEventListener("click", (e) => {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    state.difficulty = btn.dataset.diff || "normal";
-    el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-  });
+      el("diffGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.difficulty = btn.dataset.diff || "normal";
+        el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
 
-  el("startBtn").addEventListener("click", startGame);
-  el("topicInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") startGame();
-  });
+      el("startBtn").addEventListener("click", startGame);
+      el("topicInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") startGame();
+      });
 
-  applyTexts();
-})();
-</script>
+      applyTexts();
+    })();
+  </script>
 </body>
 </html>
