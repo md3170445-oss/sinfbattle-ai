@@ -33,7 +33,7 @@
     position: relative;
   }
 
-  /* Редкие фоновые элементы: колба, книжка, ручка */
+  /* Фоновые стикеры: колба, книжка, ручка, тетрадь, лампочка, линейка */
   .bg-props {
     position: fixed;
     inset: 0;
@@ -44,15 +44,27 @@
 
   .prop {
     position: absolute;
-    color: #94a3b8;
-    opacity: 0.14;
-    filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.06));
-    transition: transform 0.6s var(--ease);
+    color: #64748b;
+    opacity: 0.25;
+    filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.09));
+    animation: stickerDrift var(--dur, 9s) ease-in-out infinite alternate;
+    --rot: 0deg;
   }
 
-  .prop-flask { top: 14%; left: 10%; width: 58px; transform: rotate(-10deg); }
-  .prop-book  { top: 22%; right: 11%; width: 62px; transform: rotate(9deg); }
-  .prop-pen   { bottom: 15%; left: 14%; width: 56px; transform: rotate(-18deg); }
+  @keyframes stickerDrift {
+    0%   { transform: translate3d(0px, 0px, 0) rotate(var(--rot)) scale(1); }
+    100% { transform: translate3d(var(--dx, 6px), var(--dy, -10px), 0) rotate(calc(var(--rot) + var(--drot, 4deg))) scale(1.04); }
+  }
+
+  .prop-flask-1  { top: 10%; left: 7%;  width: 60px; --rot: -10deg; --dx: 7px;  --dy: -9px;  --drot: 4deg;  --dur: 8.5s; }
+  .prop-book-1   { top: 16%; right: 8%; width: 64px; --rot: 9deg;   --dx: -8px; --dy: -10px; --drot: -4deg; --dur: 9.5s; }
+  .prop-pen-1    { bottom: 14%; left: 9%; width: 58px; --rot: -18deg; --dx: 9px;  --dy: -8px;  --drot: 5deg;  --dur: 8s; }
+  .prop-note-1   { bottom: 18%; right: 9%; width: 60px; --rot: 12deg; --dx: -7px; --dy: -9px;  --drot: -3deg; --dur: 10s; }
+  .prop-bulb-1   { top: 46%; left: 4.5%; width: 52px; --rot: -8deg; --dx: 6px;  --dy: -11px; --drot: 3deg;  --dur: 9s; }
+  .prop-ruler-1  { top: 52%; right: 5%; width: 58px; --rot: 16deg;  --dx: -6px; --dy: -8px;  --drot: -5deg; --dur: 10.5s; }
+  .prop-flask-2  { top: 76%; left: 26%; width: 48px; --rot: 11deg;  --dx: 5px;  --dy: -7px;  --drot: 4deg;  --dur: 11s; }
+  .prop-book-2   { top: 8%;  left: 34%; width: 52px; --rot: -7deg;  --dx: -5px; --dy: 8px;   --drot: -3deg; --dur: 9.2s; }
+  .prop-pen-2    { top: 34%; right: 20%; width: 48px; --rot: 14deg; --dx: 6px;  --dy: -6px;  --drot: 4deg;  --dur: 8.8s; }
 
   /* Верхняя левая кнопка меню */
   .menu-btn {
@@ -349,14 +361,14 @@
     transform: none;
   }
 
-  /* Выбор команд (1-3) и карточек (16 / 24) */
+  /* Выбор команд (1-3), карточек (16 / 24) и сложности */
   .controls-row {
     margin-top: 22px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 14px;
   }
 
   .seg-group {
@@ -403,6 +415,7 @@
   }
 
   .team-card {
+    position: relative;
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 18px;
@@ -417,6 +430,63 @@
     background: var(--blue-soft);
     transform: translateY(-4px) scale(1.02);
     box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  /* Анимированная корона у лидера (1-е место) */
+  .team-card.is-leader {
+    border-color: #eab308;
+    box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25);
+  }
+
+  .team-card.is-leader.active {
+    border-color: #ca8a04;
+    background: linear-gradient(180deg, #fefce8 0%, var(--blue-soft) 100%);
+  }
+
+  .leader-crown {
+    display: none;
+    position: absolute;
+    top: -13px;
+    right: 12px;
+    font-size: 20px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(234, 179, 8, 0.55));
+    animation: crownBounce 1.8s ease-in-out infinite;
+  }
+
+  .team-card.is-leader .leader-crown {
+    display: inline-block;
+  }
+
+  @keyframes crownBounce {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    50%      { transform: translateY(-4px) rotate(6deg) scale(1.08); }
+  }
+
+  /* Анимированный огонь у команды на последнем месте */
+  .team-card.is-last {
+    border-color: #f97316;
+    box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22);
+  }
+
+  .last-flame {
+    display: none;
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    font-size: 19px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(239, 68, 68, 0.5));
+    animation: flameFlicker 0.95s ease-in-out infinite alternate;
+  }
+
+  .team-card.is-last .last-flame {
+    display: inline-block;
+  }
+
+  @keyframes flameFlicker {
+    0%   { transform: translateY(0) scale(0.96) rotate(-4deg); }
+    100% { transform: translateY(-3px) scale(1.12) rotate(5deg); }
   }
 
   .team-label {
@@ -696,18 +766,48 @@
 <body>
 
 <div class="bg-props" aria-hidden="true">
-  <!-- Колба -->
-  <svg class="prop prop-flask" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Колба 1 -->
+  <svg class="prop prop-flask-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M25 10h14M28 10v13L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 23V10"/>
     <path d="M19 40h26"/>
   </svg>
-  <!-- Книжка -->
-  <svg class="prop prop-book" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Книжка 1 -->
+  <svg class="prop prop-book-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M32 18c-5-4-13-5-20-3v31c7-2 15-1 20 3 5-4 13-5 20-3V15c-7-2-15-1-20 3z"/>
     <path d="M32 18v31"/>
   </svg>
-  <!-- Ручка -->
-  <svg class="prop prop-pen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ручка 1 -->
+  <svg class="prop prop-pen-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 10l10 10-28 28-13 3 3-13 28-28z"/>
+    <path d="M39 15l10 10"/>
+  </svg>
+  <!-- Тетрадь -->
+  <svg class="prop prop-note-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="16" y="10" width="34" height="44" rx="4"/>
+    <path d="M12 18h8M12 28h8M12 38h8M12 46h8M26 22h16M26 32h14"/>
+  </svg>
+  <!-- Лампочка идеи -->
+  <svg class="prop prop-bulb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 42c-4-4-6-9-6-15a16 16 0 1 1 32 0c0 6-2 11-6 15-2 2-3 5-3 7H25c0-2-1-5-3-7z"/>
+    <path d="M25 54h14M27 59h10"/>
+  </svg>
+  <!-- Линейка -->
+  <svg class="prop prop-ruler-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="22" width="44" height="18" rx="3" transform="rotate(-18 32 31)"/>
+    <path d="M21 25l3 5M28 23l2 4M35 20l3 5M42 18l2 4"/>
+  </svg>
+  <!-- Колба 2 -->
+  <svg class="prop prop-flask-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 10h14M28 10v13L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 23V10"/>
+    <path d="M19 40h26"/>
+  </svg>
+  <!-- Книжка 2 -->
+  <svg class="prop prop-book-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 18c-5-4-13-5-20-3v31c7-2 15-1 20 3 5-4 13-5 20-3V15c-7-2-15-1-20 3z"/>
+    <path d="M32 18v31"/>
+  </svg>
+  <!-- Ручка 2 -->
+  <svg class="prop prop-pen-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M44 10l10 10-28 28-13 3 3-13 28-28z"/>
     <path d="M39 15l10 10"/>
   </svg>
@@ -759,6 +859,12 @@
       <div class="seg-group" id="cardsGroup">
         <button class="seg-btn" data-cards="16">16</button>
         <button class="seg-btn active" data-cards="24">24</button>
+      </div>
+
+      <div class="seg-group" id="diffGroup">
+        <button class="seg-btn active" id="diffNormalBtn" data-diff="normal">Нормальный</button>
+        <button class="seg-btn" id="diffHardBtn" data-diff="hard">Сложный</button>
+        <button class="seg-btn" id="diffExtremeBtn" data-diff="extreme">Экстрим</button>
       </div>
     </div>
   </section>
@@ -812,20 +918,38 @@
 <script>
 (() => {
   const AI_CONFIG = {
-geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
-  groqApiKey: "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",
-  geminiModel: "gemini-2.5-flash",
-  groqModel: "openai/gpt-oss-120b"
+    geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
+    groqApiKey: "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",
+    geminiModel: "gemini-2.5-flash",
+    groqModel: "openai/gpt-oss-120b"
+  };
+
+  const DIFFICULTY_RULES = {
+    normal: "Уровень сложности: НОРМАЛЬНЫЙ. Живые, интересные вопросы для игроков, но без совсем примитивных детских вопросов (запрещены вопросы уровня 'кто главный герой' или 'какого цвета предмет').",
+    hard: "Уровень сложности: СЛОЖНЫЙ. Вопросы через детали сюжета/событий, второстепенных персонажей, причинно-следственные связи, редкие факты и неочевидные моменты.",
+    extreme: "Уровень сложности: ЭКСТРИМ. Хардкор для знатоков: глубокие детали, редкие факты и сложные вопросы. Используй только 100% реальные, проверяемые факты по теме."
+  };
+
+  const LANGUAGE_RULES = {
+    ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы сразу естественно на русском языке, без буквального перевода с других языков и без чужих слов без необходимости.",
+    uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni tabiiy, ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma — o'zbek tilining tabiiy gap tuzilishi va qo'shimchalaridan to'g'ri foydalan. Bir xil alifboda yoz (lotin alifbosida o' va g' harflarini to'g'ri ishlat, bitta so'z ichida alifbolarni aralashtirma).",
+    en: "Response language: ENGLISH. Write natural, clear questions and answers directly in English without awkward literal translations."
   };
 
   const SYSTEM_PROMPT = [
-    "Ты генератор школьных карточек для квиза SinfBattle AI.",
-    "На вход получаешь: тему (могут быть опечатки, сленг или не указан класс), число карточек N (16 или 24) и язык (ru, uz или en).",
-    "Правила:",
-    "1. Если в теме есть опечатка или неполная формулировка — пойми по школьному контексту. Если класс не указан — бери средний школьный уровень. Если запрос бессмысленный или пустой — сделай общие школьные вопросы по близкой теме.",
-    "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
+    "Ты генератор карточек для квиза SinfBattle AI.",
+    "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N (16 или 24), уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
+    "ЧТО ДЕЛАТЬ НАДО:",
+    "1. Понять тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделать интересные вопросы по близкой общей теме.",
+    "2. Вернуть строго валидный JSON без пояснений и markdown-обёрток:",
     '{"cards":[{"q":"вопрос","a":"ответ"}]}',
-    '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.'
+    '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.',
+    "4. Соблюдать выбранный уровень сложности и языковые правила.",
+    "ЧТО ДЕЛАТЬ НЕЛЬЗЯ / ЗАПРЕЩЕНО:",
+    "1. Запрещено выдумывать несуществующие факты (особенно на уровнях hard и extreme).",
+    "2. Запрещены вопросы-пустышки, где ответ буквально повторяет слово или имя из самого вопроса.",
+    "3. Запрещено уводить тему в другую вселенную или мешать разные языки в одном тексте.",
+    "4. Запрещено писать любой текст до или после JSON."
   ].join("\n");
 
   const I18N = {
@@ -842,6 +966,9 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
       pts: "очк.",
       emptySaved: "Пока пусто",
       open: "Открыть",
+      diffNormal: "Нормальный",
+      diffHard: "Сложный",
+      diffExtreme: "Экстрим",
       qPlaceholder: (n) => `№ ${n}`,
       aPlaceholder: (n) => `№ ${n}`
     },
@@ -858,6 +985,9 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
       pts: "ball",
       emptySaved: "Hozircha bo'sh",
       open: "Ochish",
+      diffNormal: "Oddiy",
+      diffHard: "Qiyin",
+      diffExtreme: "Ekstrim",
       qPlaceholder: (n) => `№ ${n}`,
       aPlaceholder: (n) => `№ ${n}`
     },
@@ -874,6 +1004,9 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
       pts: "pts",
       emptySaved: "Empty",
       open: "Open",
+      diffNormal: "Normal",
+      diffHard: "Hard",
+      diffExtreme: "Extreme",
       qPlaceholder: (n) => `#${n}`,
       aPlaceholder: (n) => `#${n}`
     }
@@ -885,6 +1018,7 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
     lang: "ru",
     teamsCount: 2,
     cardsCount: 24,
+    difficulty: "normal",
     topic: "",
     scores: [0, 0],
     turn: 0,
@@ -908,6 +1042,9 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
     el("nextBtn").textContent = tr.next;
     el("correctBtn").textContent = tr.correct;
     el("wrongBtn").textContent = tr.wrong;
+    el("diffNormalBtn").textContent = tr.diffNormal;
+    el("diffHardBtn").textContent = tr.diffHard;
+    el("diffExtremeBtn").textContent = tr.diffExtreme;
     document.querySelectorAll(".lang-opt").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
@@ -915,41 +1052,50 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
     updateSavedBadge();
   }
 
-function parseAiCards(rawText, expectedCount) {
-  let cleaned = String(rawText || "")
-    .replace(/```json|```/gi, "")
-    .trim();
+  function parseAiCards(rawText, expectedCount) {
+    let cleaned = String(rawText || "")
+      .replace(/```json|```/gi, "")
+      .trim();
 
-  const firstBrace = cleaned.indexOf("{");
-  const lastBrace = cleaned.lastIndexOf("}");
-  if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-    cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+    }
+
+    const parsed = JSON.parse(cleaned);
+    if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+      throw new Error("Неверный формат или количество карточек");
+    }
+
+    const cards = parsed.cards
+      .map((item) => ({
+        q: String(item && item.q ? item.q : "").trim(),
+        a: String(item && item.a ? item.a : "").trim()
+      }))
+      .filter((item) => item.q && item.a);
+
+    if (cards.length === 0) {
+      throw new Error("Неверный формат или количество карточек");
+    }
+
+    return expectedCount ? cards.slice(0, expectedCount) : cards;
   }
 
-  const parsed = JSON.parse(cleaned);
-  if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
-    throw new Error("Неверный формат или количество карточек");
+  function buildUserMessage(topic, cardsCount, lang, difficulty) {
+    const diffRule = DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.normal;
+    const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
+    return [
+      `Тема: "${topic || "общие знания"}"`,
+      `Число карточек N: ${cardsCount}`,
+      `Уровень сложности: ${difficulty}`,
+      `Язык: ${lang}`,
+      diffRule,
+      langRule
+    ].join("\n");
   }
 
-  const cards = parsed.cards
-    .map((item) => ({
-      q: String(item && item.q ? item.q : "").trim(),
-      a: String(item && item.a ? item.a : "").trim()
-    }))
-    .filter((item) => item.q && item.a);
-
-  if (cards.length === 0) {
-    throw new Error("Неверный формат или количество карточек");
-  }
-
-  return expectedCount ? cards.slice(0, expectedCount) : cards;
-}
-
-  function buildUserMessage(topic, cardsCount, lang) {
-    return `Тема: "${topic || "общие школьные знания"}"\nЧисло карточек N: ${cardsCount}\nЯзык: ${lang}`;
-  }
-
-  async function requestGeminiCards(topic, cardsCount, lang) {
+  async function requestGeminiCards(topic, cardsCount, lang, difficulty) {
     if (!AI_CONFIG.geminiApiKey) {
       throw new Error("Нет ключа Gemini");
     }
@@ -959,7 +1105,7 @@ function parseAiCards(rawText, expectedCount) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang) }] }],
+        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty) }] }],
         generationConfig: {
           responseMimeType: "application/json"
         }
@@ -973,7 +1119,7 @@ function parseAiCards(rawText, expectedCount) {
     return parseAiCards(text, cardsCount);
   }
 
-  async function requestGroqCards(topic, cardsCount, lang) {
+  async function requestGroqCards(topic, cardsCount, lang, difficulty) {
     if (!AI_CONFIG.groqApiKey) {
       throw new Error("Нет ключа Groq");
     }
@@ -988,7 +1134,7 @@ function parseAiCards(rawText, expectedCount) {
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: buildUserMessage(topic, cardsCount, lang) }
+          { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty) }
         ]
       })
     });
@@ -1000,12 +1146,12 @@ function parseAiCards(rawText, expectedCount) {
     return parseAiCards(text, cardsCount);
   }
 
-  async function fetchCardsWithFallback(topic, cardsCount, lang) {
+  async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
     try {
-      return await requestGeminiCards(topic, cardsCount, lang);
+      return await requestGeminiCards(topic, cardsCount, lang, difficulty);
     } catch (geminiErr) {
       console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
-      return await requestGroqCards(topic, cardsCount, lang);
+      return await requestGroqCards(topic, cardsCount, lang, difficulty);
     }
   }
 
@@ -1034,6 +1180,7 @@ function parseAiCards(rawText, expectedCount) {
       topic: state.topic || "—",
       teamsCount: state.teamsCount,
       cardsCount: state.cardsCount,
+      difficulty: state.difficulty,
       scores: [...state.scores],
       turn: state.turn,
       used: [...state.used],
@@ -1050,16 +1197,50 @@ function parseAiCards(rawText, expectedCount) {
     el("homeBtn").classList.toggle("visible", id === "gameScreen");
   }
 
+  function getLeaderAndLastIndices(scores) {
+    if (!scores.length || scores.every(s => s === 0)) {
+      return { leaders: new Set(), lasts: new Set() };
+    }
+    const maxScore = Math.max(...scores);
+    const minScore = Math.min(...scores);
+    const leaders = new Set();
+    const lasts = new Set();
+
+    scores.forEach((s, idx) => {
+      if (s === maxScore) leaders.add(idx);
+    });
+
+    // Огонь у последнего места работает и при 2, и при 3+ командах, когда есть разница в счёте
+    if (scores.length >= 2 && minScore < maxScore) {
+      scores.forEach((s, idx) => {
+        if (s === minScore && !leaders.has(idx)) {
+          lasts.add(idx);
+        }
+      });
+    }
+
+    return { leaders, lasts };
+  }
+
   function renderTeams(bumpIndex = null) {
     const tr = t();
     const bar = el("teamsBar");
     bar.innerHTML = "";
+    const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+    const { leaders, lasts } = getLeaderAndLastIndices(scores);
+
     for (let i = 0; i < state.teamsCount; i++) {
       const card = document.createElement("div");
-      card.className = "team-card" + (i === state.turn ? " active" : "");
+      const classes = ["team-card"];
+      if (i === state.turn) classes.push("active");
+      if (leaders.has(i)) classes.push("is-leader");
+      if (lasts.has(i)) classes.push("is-last");
+      card.className = classes.join(" ");
       card.innerHTML = `
+        <span class="leader-crown" aria-hidden="true">👑</span>
+        <span class="last-flame" aria-hidden="true">🔥</span>
         <div class="team-label">${tr.team} ${i + 1}</div>
-        <div class="team-score${bumpIndex === i ? " bump" : ""}">${state.scores[i] ?? 0}</div>
+        <div class="team-score${bumpIndex === i ? " bump" : ""}">${scores[i]}</div>
       `;
       bar.appendChild(card);
     }
@@ -1098,7 +1279,7 @@ function parseAiCards(rawText, expectedCount) {
 
     startBtn.disabled = true;
     try {
-      state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang);
+      state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
     } catch (err) {
       console.warn("AI генерация не выполнена, оставляем заглушки:", err);
       state.cards = [];
@@ -1234,6 +1415,7 @@ function parseAiCards(rawText, expectedCount) {
         div.querySelector("button").addEventListener("click", () => {
           state.teamsCount = item.teamsCount;
           state.cardsCount = item.cardsCount;
+          state.difficulty = item.difficulty || "normal";
           state.topic = item.topic === "—" ? "" : item.topic;
           state.scores = [...item.scores];
           state.turn = item.turn || 0;
@@ -1253,7 +1435,7 @@ function parseAiCards(rawText, expectedCount) {
 
   el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
 
-  /* Переключатели команд и карточек */
+  /* Переключатели команд, карточек и сложности */
   el("teamsGroup").addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
@@ -1266,6 +1448,13 @@ function parseAiCards(rawText, expectedCount) {
     if (!btn) return;
     state.cardsCount = Number(btn.dataset.cards);
     el("cardsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+  });
+
+  el("diffGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.difficulty = btn.dataset.diff || "normal";
+    el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
   });
 
   el("startBtn").addEventListener("click", startGame);
