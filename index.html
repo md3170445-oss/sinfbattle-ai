@@ -33,7 +33,6 @@
       position: relative;
     }
 
-    /* Белый фон + цветные 3D-предметы и стикеры/эмоции */
     .bg-props { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .prop-3d {
       position: absolute;
@@ -60,11 +59,10 @@
     .p-smile-1 { top: 72%; left: 21%;  width: 50px; --rot: -6deg;  --dx: 6px;  --dy: -8px;  --drot: 5deg;  --dur: 10.2s; --delay: -1.2s; }
     .p-bolt-1  { top: 11%; left: 29%;  width: 50px; --rot: 14deg;  --dx: 5px;  --dy: -8px;  --drot: -5deg; --dur: 9.1s; --delay: -2.8s; }
     .p-note-1  { top: 27%; right: 18%; width: 54px; --rot: -9deg;  --dx: -6px; --dy: -7px;  --drot: 4deg;  --dur: 10.6s; --delay: -0.9s; }
-    .p-ruler-1 { bottom: 11%; right: 24%; width: 58px; --rot: 15deg; --dx: -7px; --dy: -7px; --drot: -5deg; --dur: 9.6s; --delay: -2s; }
+    .p-ruler-1 { bottom: 11%; right: 24%; width: 58px; --rot: 15deg; --dx: -7px; --dy: -7px;  --drot: -5deg; --dur: 9.6s; --delay: -2s; }
     .p-flask-2 { top: 68%; right: 18%; width: 50px; --rot: 8deg;   --dx: -5px; --dy: -8px;  --drot: 4deg;  --dur: 11s; --delay: -1.5s; }
     .p-cool-1  { top: 24%; left: 19%;  width: 50px; --rot: 7deg;   --dx: 6px;  --dy: -7px;  --drot: -4deg; --dur: 8.7s; --delay: -3.2s; }
 
-    /* Верхняя левая кнопка меню */
     .menu-btn {
       position: fixed; top: 18px; left: 18px; z-index: 30;
       width: 42px; height: 42px; border-radius: 12px;
@@ -76,7 +74,6 @@
     .menu-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .menu-btn:active { transform: translateY(0) scale(0.96); }
 
-    /* Кнопка выхода в главное меню на игровом экране */
     .home-btn {
       position: fixed; top: 18px; right: 18px; z-index: 30;
       width: 42px; height: 42px; border-radius: 12px;
@@ -88,7 +85,6 @@
     .home-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: #f8fafc; }
     .home-btn:active { transform: translateY(0) scale(0.96); }
 
-    /* Всплывающее меню */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.22);
       backdrop-filter: blur(2px); z-index: 40; opacity: 0; pointer-events: none;
@@ -123,7 +119,6 @@
     }
     .drawer-item:hover { background: #f3f4f6; transform: translateX(2px); }
 
-    /* Контейнер экранов */
     .app {
       position: relative; z-index: 1; min-height: 100vh;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -138,7 +133,6 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Логотип SinfBattle AI */
     .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; user-select: none; }
     .brand-badge {
       width: 38px; height: 38px; border-radius: 12px;
@@ -149,7 +143,6 @@
     .brand-name { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
     .brand-ai { font-size: 13px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); border: 1px solid #dbeafe; }
 
-    /* Поисковик со стрелкой вверх */
     .search-box {
       width: 100%; max-width: 620px; display: flex; align-items: center; gap: 10px;
       padding: 8px 8px 8px 20px; border-radius: 999px;
@@ -175,7 +168,6 @@
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
-    /* Выбор команд (1-3), карточек (16 / 24) и сложности */
     .controls-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
     .seg-group {
       display: inline-flex; padding: 4px; border-radius: 14px;
@@ -188,7 +180,6 @@
     }
     .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
-    /* Игровой экран */
     .game-screen { max-width: 860px; }
     .teams-bar { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 24px; }
 
@@ -203,7 +194,6 @@
       box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Анимированная корона у лидера (1-е место) */
     .team-card.is-leader {
       border-color: #eab308;
       box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25);
@@ -225,7 +215,6 @@
       50%      { transform: translateY(-4px) rotate(6deg) scale(1.08); }
     }
 
-    /* Анимированный огонь у команды на последнем месте */
     .team-card.is-last {
       border-color: #f97316;
       box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22);
@@ -249,7 +238,6 @@
     }
     .team-card.active .team-label { color: #1f2937; }
 
-    /* Фиксированный тёмно-серый/чёрный ▶ с волной света в сторону острого носика */
     .turn-play {
       display: none;
       width: 13px;
@@ -285,7 +273,6 @@
     .team-score { font-size: 26px; font-weight: 800; color: var(--text); transition: transform 220ms var(--ease); }
     .team-score.bump { transform: scale(1.18); }
 
-    /* Сетка синих квадратов */
     .grid { width: 100%; display: grid; gap: 12px; }
     .grid.g16 { grid-template-columns: repeat(4, 1fr); max-width: 540px; }
     .grid.g24 { grid-template-columns: repeat(6, 1fr); max-width: 720px; }
@@ -308,7 +295,6 @@
     .sq-card:active:not(.used) { transform: translateY(4px) scale(0.97); box-shadow: 0 3px 0 #1e40af, 0 6px 10px rgba(29, 78, 216, 0.2); }
     .sq-card.used { background: #dbeafe; color: #93c5fd; box-shadow: inset 0 2px 6px rgba(30, 64, 175, 0.12); cursor: default; opacity: 0.72; }
 
-    /* Модальное окно вопроса, спец-клетки и победителя */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.34);
       backdrop-filter: blur(3px); z-index: 60; display: none; align-items: center; justify-content: center;
@@ -345,11 +331,11 @@
       border-color: var(--blue);
     }
 
-    /* Короткие полноэкранные эффекты (~1 сек, без затягивания) */
+    /* Крупные полноэкранные смайлики (~1.45 сек, поверх модалки сразу при открытии спец-клетки) */
     .fx-overlay {
       position: fixed;
       inset: 0;
-      z-index: 90;
+      z-index: 95;
       display: none;
       align-items: center;
       justify-content: center;
@@ -359,64 +345,63 @@
     .fx-overlay.active { display: flex; }
 
     .fx-overlay.fx-bomb {
-      background: radial-gradient(circle, rgba(254, 202, 202, 0.55) 0%, rgba(220, 38, 38, 0.25) 55%, transparent 100%);
-      animation: fxFlashQuick 950ms var(--ease) forwards, fxShakeQuick 520ms ease-in-out;
+      background: radial-gradient(circle, rgba(254, 202, 202, 0.62) 0%, rgba(220, 38, 38, 0.28) 55%, transparent 100%);
+      animation: fxFlash 1450ms var(--ease) forwards, fxShake 680ms ease-in-out;
     }
     .fx-overlay.fx-cry,
     .fx-overlay.fx-cool,
     .fx-overlay.fx-fire {
-      animation: fxFlashQuick 950ms var(--ease) forwards;
+      animation: fxFlash 1450ms var(--ease) forwards;
     }
 
     .fx-emoji {
-      font-size: clamp(96px, 22vw, 180px);
+      font-size: clamp(140px, 28vw, 240px);
       line-height: 1;
-      filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.28));
+      filter: drop-shadow(0 22px 38px rgba(15, 23, 42, 0.32));
     }
-    .fx-overlay.fx-bomb .fx-emoji { animation: fxBombBoom 950ms var(--ease) forwards; }
-    .fx-overlay.fx-cry .fx-emoji  { animation: fxCryPop 950ms var(--ease) forwards; }
-    .fx-overlay.fx-cool .fx-emoji { animation: fxCoolSlide 950ms var(--ease) forwards; }
-    .fx-overlay.fx-fire .fx-emoji { animation: fxFireSurge 950ms var(--ease) forwards; }
+    .fx-overlay.fx-bomb .fx-emoji { animation: fxBombBoom 1450ms var(--ease) forwards; }
+    .fx-overlay.fx-cry .fx-emoji  { animation: fxCryPop 1450ms var(--ease) forwards; }
+    .fx-overlay.fx-cool .fx-emoji { animation: fxCoolSlide 1450ms var(--ease) forwards; }
+    .fx-overlay.fx-fire .fx-emoji { animation: fxFireSurge 1450ms var(--ease) forwards; }
 
-    @keyframes fxFlashQuick {
+    @keyframes fxFlash {
       0%   { opacity: 0; }
-      18%  { opacity: 1; }
-      72%  { opacity: 1; }
+      14%  { opacity: 1; }
+      78%  { opacity: 1; }
       100% { opacity: 0; }
     }
-    @keyframes fxShakeQuick {
+    @keyframes fxShake {
       0%, 100% { transform: translate3d(0, 0, 0); }
-      20% { transform: translate3d(-10px, 6px, 0); }
-      40% { transform: translate3d(10px, -6px, 0); }
-      60% { transform: translate3d(-8px, -4px, 0); }
-      80% { transform: translate3d(8px, 4px, 0); }
+      20% { transform: translate3d(-12px, 7px, 0); }
+      40% { transform: translate3d(12px, -7px, 0); }
+      60% { transform: translate3d(-9px, -5px, 0); }
+      80% { transform: translate3d(9px, 5px, 0); }
     }
     @keyframes fxBombBoom {
-      0%   { transform: scale(0.45); opacity: 0; }
-      25%  { transform: scale(1.22); opacity: 1; }
-      52%  { transform: scale(1.65); opacity: 1; }
-      100% { transform: scale(2.15); opacity: 0; }
+      0%   { transform: scale(0.55); opacity: 0; }
+      22%  { transform: scale(1.22); opacity: 1; }
+      68%  { transform: scale(1.42); opacity: 1; }
+      100% { transform: scale(1.85); opacity: 0; }
     }
     @keyframes fxCryPop {
-      0%   { transform: translateY(24px) scale(0.65) rotate(-8deg); opacity: 0; }
-      25%  { transform: translateY(-4px) scale(1.12) rotate(5deg); opacity: 1; }
-      55%  { transform: translateY(6px) scale(1.04) rotate(-4deg); opacity: 1; }
-      100% { transform: translateY(20px) scale(0.85) rotate(0deg); opacity: 0; }
+      0%   { transform: translateY(28px) scale(0.75) rotate(-8deg); opacity: 0; }
+      22%  { transform: translateY(-4px) scale(1.18) rotate(5deg); opacity: 1; }
+      65%  { transform: translateY(6px) scale(1.14) rotate(-4deg); opacity: 1; }
+      100% { transform: translateY(22px) scale(0.92) rotate(0deg); opacity: 0; }
     }
     @keyframes fxCoolSlide {
-      0%   { transform: translateX(-60px) scale(0.75) rotate(-12deg); opacity: 0; }
-      28%  { transform: translateX(0px) scale(1.16) rotate(4deg); opacity: 1; }
-      70%  { transform: translateX(6px) scale(1.06) rotate(-2deg); opacity: 1; }
-      100% { transform: translateX(48px) scale(0.9) rotate(6deg); opacity: 0; }
+      0%   { transform: translateX(-64px) scale(0.8) rotate(-12deg); opacity: 0; }
+      24%  { transform: translateX(0px) scale(1.22) rotate(4deg); opacity: 1; }
+      72%  { transform: translateX(6px) scale(1.18) rotate(-2deg); opacity: 1; }
+      100% { transform: translateX(48px) scale(0.95) rotate(6deg); opacity: 0; }
     }
     @keyframes fxFireSurge {
-      0%   { transform: translateY(34px) scale(0.65); opacity: 0; }
-      28%  { transform: translateY(-8px) scale(1.25); opacity: 1; }
-      68%  { transform: translateY(-14px) scale(1.15); opacity: 1; }
-      100% { transform: translateY(-28px) scale(1.55); opacity: 0; }
+      0%   { transform: translateY(36px) scale(0.75); opacity: 0; }
+      24%  { transform: translateY(-8px) scale(1.28); opacity: 1; }
+      72%  { transform: translateY(-16px) scale(1.24); opacity: 1; }
+      100% { transform: translateY(-30px) scale(1.52); opacity: 0; }
     }
 
-    /* Холст салюта и конфетти поверх окна победителя */
     .confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
     .modal-backdrop.open .confetti-canvas { display: block; }
 
@@ -481,7 +466,6 @@
 </head>
 <body>
   <div class="bg-props" aria-hidden="true">
-    <!-- 3D Колба (изумруд/бирюза) -->
     <svg class="prop-3d p-flask-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
@@ -496,7 +480,6 @@
       <ellipse cx="25" cy="34" rx="3.5" ry="6" transform="rotate(20 25 34)" fill="#ffffff" opacity="0.45"/>
     </svg>
 
-    <!-- 3D Книжка (синий/индиго) -->
     <svg class="prop-3d p-book-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
@@ -513,7 +496,6 @@
       <path d="M32 17v33" stroke="#ffffff" stroke-width="2.2" opacity="0.7"/>
     </svg>
 
-    <!-- 3D Ручка (оранжево-коралловая) -->
     <svg class="prop-3d p-pen-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse">
@@ -527,7 +509,6 @@
       <path d="M12 52l7.5-2.2-5.3-5.3L12 52z" fill="#fde68a"/>
     </svg>
 
-    <!-- 3D Колпак / учебная шапочка (фиолетово-золотая) -->
     <svg class="prop-3d p-cap-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse">
@@ -541,7 +522,6 @@
       <circle cx="50" cy="42" r="3.5" fill="#facc15"/>
     </svg>
 
-    <!-- 3D Звезда-стикер -->
     <svg class="prop-3d p-star-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
@@ -553,7 +533,6 @@
       <path d="M32 8l7.4 15 16.6 2.4-12 11.7 2.8 16.5L32 45.8 17.2 53.6 20 37.1 8 25.4 24.6 23 32 8z" fill="url(#gStar)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
     </svg>
 
-    <!-- 3D Сердечко-эмоция -->
     <svg class="prop-3d p-heart-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
@@ -566,7 +545,6 @@
       <ellipse cx="21" cy="21" rx="3.2" ry="5" transform="rotate(-25 21 21)" fill="#ffffff" opacity="0.5"/>
     </svg>
 
-    <!-- 3D Смайл-эмоция -->
     <svg class="prop-3d p-smile-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
@@ -581,7 +559,6 @@
       <path d="M21 37c2.5 5 6.5 7.5 11 7.5s8.5-2.5 11-7.5" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
     </svg>
 
-    <!-- 3D Молния / энергия -->
     <svg class="prop-3d p-bolt-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
@@ -592,7 +569,6 @@
       <polygon points="36,7 14,36 30,36 26,57 50,28 34,28" fill="url(#gBolt)" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
     </svg>
 
-    <!-- 3D Блокнот-стикер -->
     <svg class="prop-3d p-note-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
@@ -604,7 +580,6 @@
       <path d="M22 23h20M22 32h20M22 41h13" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
     </svg>
 
-    <!-- 3D Линейка -->
     <svg class="prop-3d p-ruler-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
@@ -616,7 +591,6 @@
       <path d="M21 24l2.5 5M28 22l2 4M35 20l2.5 5M42 18l2 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
 
-    <!-- 3D Колба 2 (фиолетово-розовая) -->
     <svg class="prop-3d p-flask-2" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
@@ -628,7 +602,6 @@
       <path d="M27.5 13v10.5L15 47a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L36.5 23.5V13h-9z" fill="url(#gFlask2)" stroke="#581c87" stroke-width="2"/>
     </svg>
 
-    <!-- 3D Крутой смайл -->
     <svg class="prop-3d p-cool-1" viewBox="0 0 64 64" fill="none">
       <defs>
         <linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
@@ -670,7 +643,6 @@
   </div>
 
   <main class="app">
-    <!-- Главный экран -->
     <section class="screen active" id="homeScreen">
       <div class="brand">
         <div class="brand-badge">S</div>
@@ -701,14 +673,12 @@
       </div>
     </section>
 
-    <!-- Игровой экран -->
     <section class="screen game-screen" id="gameScreen">
       <div class="teams-bar" id="teamsBar"></div>
       <div class="grid g24" id="cardsGrid"></div>
     </section>
   </main>
 
-  <!-- Модалка вопроса и спец-клетки -->
   <div class="modal-backdrop" id="qModalBackdrop">
     <div class="modal" id="qModal">
       <div class="modal-num" id="qNum">#1</div>
@@ -726,7 +696,6 @@
     </div>
   </div>
 
-  <!-- Модалка победителя -->
   <div class="modal-backdrop" id="winModalBackdrop">
     <canvas class="confetti-canvas" id="winConfettiCanvas"></canvas>
     <div class="modal" id="winModal">
@@ -739,7 +708,6 @@
     </div>
   </div>
 
-  <!-- Модалка сохранённых -->
   <div class="modal-backdrop" id="savedModalBackdrop">
     <div class="modal" id="savedModal">
       <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;opacity:1;transform:none;">Сохранённые</div>
@@ -800,10 +768,7 @@
           diffNormal: "Нормальный",
           diffHard: "Сложный",
           diffExtreme: "Экстрим",
-          qPlaceholder: (n) => `№ ${n}`,
-          aPlaceholder: (n) => `№ ${n}`,
-          spBadge: "Сюрприз",
-          pickTeamPrompt: "Выбери команду:",
+          spBadge: "Мина / Сюрприз",
           spTake10Title: "Забрать 10 баллов",
           spTake10Desc: (teamName, targetName) => `${teamName} забирает 10 баллов у команды «${targetName}».`,
           spGive10Title: "Отдать 10 баллов",
@@ -811,9 +776,9 @@
           spSwapTitle: "Обмен баллами",
           spSwapDesc: (teamName, targetName) => `${teamName} меняется баллами с командой «${targetName}».`,
           spFirstTitle: "На 1-е место",
-          spFirstDesc: (teamName, nextScore) => `${teamName} идёт на 1-е место (станет ${nextScore} очк.).`,
+          spFirstDesc: (teamName, nextScore) => `${teamName} выходит на 1-е место и получает ${nextScore} очк.`,
           spLastTitle: "На последнее место",
-          spLastDesc: (teamName, nextScore) => `${teamName} идёт на последнее место (станет ${nextScore} очк.).`
+          spLastDesc: (teamName, nextScore) => `${teamName} падает на последнее место и получает ${nextScore} очк.`
         },
         uz: {
           placeholder: "Mavzu, sinf...",
@@ -832,10 +797,7 @@
           diffNormal: "Oddiy",
           diffHard: "Qiyin",
           diffExtreme: "Ekstrim",
-          qPlaceholder: (n) => `№ ${n}`,
-          aPlaceholder: (n) => `№ ${n}`,
-          spBadge: "Kutilmagan holat",
-          pickTeamPrompt: "Jamoani tanlang:",
+          spBadge: "Mina / Kutilmagan holat",
           spTake10Title: "10 ball olish",
           spTake10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasidan 10 ball oladi.`,
           spGive10Title: "10 ball berish",
@@ -864,10 +826,7 @@
           diffNormal: "Normal",
           diffHard: "Hard",
           diffExtreme: "Extreme",
-          qPlaceholder: (n) => `#${n}`,
-          aPlaceholder: (n) => `#${n}`,
-          spBadge: "Twist",
-          pickTeamPrompt: "Pick a team:",
+          spBadge: "Mine / Twist",
           spTake10Title: "Steal 10 points",
           spTake10Desc: (teamName, targetName) => `${teamName} takes 10 points from "${targetName}".`,
           spGive10Title: "Give 10 points",
@@ -922,7 +881,6 @@
         updateSavedBadge();
       }
 
-      /* Спец-клетки / мины: 4 на 16 (2 лёгкие, 2 жёсткие) и 6 на 24 (3 лёгкие, 3 жёсткие) */
       function buildSpecialsMap(cardsCount, teamsCount) {
         const totalSpecials = cardsCount === 16 ? 4 : 6;
         const lightCount = totalSpecials / 2;
@@ -1022,7 +980,14 @@
 
         fxTimer = setTimeout(() => {
           overlay.classList.remove("active");
-        }, 960);
+        }, 1460);
+      }
+
+      function fxKindForSpecial(effect) {
+        if (effect === "last") return "bomb";
+        if (effect === "give10") return "cry";
+        if (effect === "first") return "cool";
+        return "fire";
       }
 
       function decodeJsonStringFragment(rawFrag) {
@@ -1041,7 +1006,7 @@
       function extractPartialCards(rawText) {
         const text = String(rawText || "").replace(/```json|```/gi, "");
         const found = [];
-        const objRegex = /\{[^{}]*"(?:q|question)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer)"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
+        const objRegex = /\{[^{}]*"(?:q|question|savol)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer|javob)"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
         let m;
         while ((m = objRegex.exec(text)) !== null) {
           const q = decodeJsonStringFragment(m[1]);
@@ -1069,8 +1034,8 @@
             : (Array.isArray(parsed) ? parsed : []);
           cards = rawList
             .map((item) => ({
-              q: String(item?.q ?? item?.question ?? "").trim(),
-              a: String(item?.a ?? item?.answer ?? "").trim()
+              q: String(item?.q ?? item?.question ?? item?.savol ?? "").trim(),
+              a: String(item?.a ?? item?.answer ?? item?.javob ?? "").trim()
             }))
             .filter((item) => item.q && item.a);
         } catch {
@@ -1098,7 +1063,7 @@
           langRule
         ];
         if (avoidQuestions.length) {
-          lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-14).join(" | ")}`);
+          lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-16).join(" | ")}`);
         }
         return lines.join("\n");
       }
@@ -1107,7 +1072,7 @@
         if (!AI_CONFIG.geminiApiKey) {
           throw new Error("Нет ключа Gemini");
         }
-        const maxTokens = Math.max(1400, cardsCount * 150);
+        const maxTokens = Math.max(1800, cardsCount * 170);
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
         const res = await fetch(url, {
           method: "POST",
@@ -1133,7 +1098,7 @@
         if (!AI_CONFIG.groqApiKey) {
           throw new Error("Нет ключа Groq");
         }
-        const maxTokens = Math.max(1400, cardsCount * 150);
+        const maxTokens = Math.max(1800, cardsCount * 170);
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
@@ -1184,13 +1149,14 @@
         addUnique(firstBatch);
 
         let attempts = 0;
-        while (collected.length < cardsCount && attempts < 3) {
+        while (collected.length < cardsCount && attempts < 4) {
           attempts += 1;
           const missing = cardsCount - collected.length;
+          const askCount = Math.min(cardsCount, missing + 4);
           try {
             const extraBatch = await fetchBatchWithFallback(
               topic,
-              missing,
+              askCount,
               lang,
               difficulty,
               collected.map((c) => c.q)
@@ -1201,13 +1167,25 @@
           }
         }
 
-        const tr = t();
+        const effectiveTopic = topic || (lang === "uz" ? "umumiy bilimlar" : lang === "en" ? "general knowledge" : "общие знания");
         while (collected.length < cardsCount) {
-          const idx = collected.length + 1;
-          collected.push({
-            q: tr.qPlaceholder(idx),
-            a: tr.aPlaceholder(idx)
-          });
+          const n = collected.length + 1;
+          if (lang === "uz") {
+            collected.push({
+              q: `"${effectiveTopic}" mavzusiga oid ${n}-savol: ushbu mavzudagi asosiy tushunchani ayting.`,
+              a: `"${effectiveTopic}" mavzusidagi asosiy fakt va tushuncha.`
+            });
+          } else if (lang === "en") {
+            collected.push({
+              q: `Question ${n} on "${effectiveTopic}": name a key real fact or detail about this topic.`,
+              a: `A verified key fact or detail related to "${effectiveTopic}".`
+            });
+          } else {
+            collected.push({
+              q: `Вопрос ${n} по теме «${effectiveTopic}»: назови один конкретный реальный факт по этой теме.`,
+              a: `Достоверный факт по теме «${effectiveTopic}».`
+            });
+          }
         }
 
         return collected;
@@ -1342,12 +1320,8 @@
         try {
           state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
         } catch (err) {
-          console.warn("AI генерация не выполнена, оставляем номера:", err);
-          const tr = t();
-          state.cards = Array.from({ length: state.cardsCount }, (_, idx) => ({
-            q: tr.qPlaceholder(idx + 1),
-            a: tr.aPlaceholder(idx + 1)
-          }));
+          console.warn("AI генерация не выполнена, заполняем резервными вопросами:", err);
+          state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
         } finally {
           startBtn.disabled = false;
         }
@@ -1362,7 +1336,6 @@
         showScreen("homeScreen");
       });
 
-      /* Салют и конфетти на окне победителя */
       let confettiRaf = null;
       function startWinnerCelebration() {
         stopWinnerCelebration();
@@ -1556,10 +1529,12 @@
         if (effect) {
           el("qNum").textContent = `#${num} · ${tr.spBadge}`;
           el("nextBtn").style.display = "none";
+          el("judgeRow").classList.remove("visible");
           el("applySpecialBtn").style.display = "inline-block";
           renderTargetButtons(effect);
           updateSpecialModalText(effect);
           openModal("qModalBackdrop");
+          triggerFullScreenFx(fxKindForSpecial(effect));
           return;
         }
 
@@ -1567,8 +1542,8 @@
         el("targetPickRow").style.display = "none";
         el("targetPickRow").innerHTML = "";
         el("applySpecialBtn").style.display = "none";
-        el("qText").textContent = cardData?.q || tr.qPlaceholder(num);
-        el("aText").textContent = cardData?.a || tr.aPlaceholder(num);
+        el("qText").textContent = cardData?.q || "";
+        el("aText").textContent = cardData?.a || "";
         el("nextBtn").style.display = "inline-block";
         openModal("qModalBackdrop");
       }
@@ -1594,17 +1569,14 @@
 
         if (effect === "first") {
           scores[activeIdx] = previewSpecialScore("first", activeIdx, targetIdx);
-          triggerFullScreenFx("cool");
         } else if (effect === "last") {
           scores[activeIdx] = previewSpecialScore("last", activeIdx, targetIdx);
-          triggerFullScreenFx("bomb");
         } else if (effect === "give10") {
           const loss = Math.min(10, cur);
           scores[activeIdx] = Math.max(0, cur - 10);
           if (targetIdx != null) {
             scores[targetIdx] = (scores[targetIdx] ?? 0) + loss;
           }
-          triggerFullScreenFx("cry");
         } else if (effect === "take10") {
           if (targetIdx != null) {
             const oppCur = scores[targetIdx] ?? 0;
@@ -1614,14 +1586,12 @@
           } else {
             scores[activeIdx] = cur + 10;
           }
-          triggerFullScreenFx("fire");
         } else if (effect === "swap") {
           if (targetIdx != null) {
             const tmp = scores[activeIdx];
             scores[activeIdx] = scores[targetIdx];
             scores[targetIdx] = tmp;
           }
-          triggerFullScreenFx("fire");
         }
 
         state.scores = scores;
@@ -1696,7 +1666,6 @@
         showScreen("homeScreen");
       });
 
-      /* Меню */
       function toggleDrawer(force) {
         const open = typeof force === "boolean" ? force : !el("drawer").classList.contains("open");
         el("drawer").classList.toggle("open", open);
@@ -1756,7 +1725,6 @@
 
       el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
 
-      /* Переключатели команд, карточек и сложности */
       el("teamsGroup").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn");
         if (!btn) return;
