@@ -33,7 +33,7 @@
     position: relative;
   }
 
-  /* Фоновые стикеры: колба, книжка, ручка, тетрадь, лампочка, линейка */
+  /* Белый фон + цветные 3D-предметы и стикеры/эмоции */
   .bg-props {
     position: fixed;
     inset: 0;
@@ -42,29 +42,40 @@
     overflow: hidden;
   }
 
-  .prop {
+  .prop-3d {
     position: absolute;
-    color: #64748b;
-    opacity: 0.25;
-    filter: drop-shadow(0 5px 10px rgba(15, 23, 42, 0.09));
-    animation: stickerDrift var(--dur, 9s) ease-in-out infinite alternate;
+    opacity: 0.78;
+    filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.14)) drop-shadow(0 2px 3px rgba(15, 23, 42, 0.08));
+    animation: float3d var(--dur, 8.5s) var(--ease) infinite alternate;
+    animation-delay: var(--delay, 0s);
+    will-change: transform;
     --rot: 0deg;
   }
 
-  @keyframes stickerDrift {
-    0%   { transform: translate3d(0px, 0px, 0) rotate(var(--rot)) scale(1); }
-    100% { transform: translate3d(var(--dx, 6px), var(--dy, -10px), 0) rotate(calc(var(--rot) + var(--drot, 4deg))) scale(1.04); }
+  @keyframes float3d {
+    0% {
+      transform: translate3d(0px, 0px, 0) rotate(var(--rot)) scale(1);
+    }
+    50% {
+      transform: translate3d(var(--dx, 7px), var(--dy, -9px), 0) rotate(calc(var(--rot) + var(--drot, 5deg))) scale(1.04);
+    }
+    100% {
+      transform: translate3d(calc(var(--dx, 7px) * -0.5), calc(var(--dy, -9px) * -0.6), 0) rotate(calc(var(--rot) - var(--drot, 5deg))) scale(0.98);
+    }
   }
 
-  .prop-flask-1  { top: 10%; left: 7%;  width: 60px; --rot: -10deg; --dx: 7px;  --dy: -9px;  --drot: 4deg;  --dur: 8.5s; }
-  .prop-book-1   { top: 16%; right: 8%; width: 64px; --rot: 9deg;   --dx: -8px; --dy: -10px; --drot: -4deg; --dur: 9.5s; }
-  .prop-pen-1    { bottom: 14%; left: 9%; width: 58px; --rot: -18deg; --dx: 9px;  --dy: -8px;  --drot: 5deg;  --dur: 8s; }
-  .prop-note-1   { bottom: 18%; right: 9%; width: 60px; --rot: 12deg; --dx: -7px; --dy: -9px;  --drot: -3deg; --dur: 10s; }
-  .prop-bulb-1   { top: 46%; left: 4.5%; width: 52px; --rot: -8deg; --dx: 6px;  --dy: -11px; --drot: 3deg;  --dur: 9s; }
-  .prop-ruler-1  { top: 52%; right: 5%; width: 58px; --rot: 16deg;  --dx: -6px; --dy: -8px;  --drot: -5deg; --dur: 10.5s; }
-  .prop-flask-2  { top: 76%; left: 26%; width: 48px; --rot: 11deg;  --dx: 5px;  --dy: -7px;  --drot: 4deg;  --dur: 11s; }
-  .prop-book-2   { top: 8%;  left: 34%; width: 52px; --rot: -7deg;  --dx: -5px; --dy: 8px;   --drot: -3deg; --dur: 9.2s; }
-  .prop-pen-2    { top: 34%; right: 20%; width: 48px; --rot: 14deg; --dx: 6px;  --dy: -6px;  --drot: 4deg;  --dur: 8.8s; }
+  .p-flask-1  { top: 9%;  left: 6%;   width: 62px; --rot: -11deg; --dx: 8px;  --dy: -10px; --drot: 5deg;  --dur: 8.2s; --delay: -1s; }
+  .p-book-1   { top: 14%; right: 7%;  width: 66px; --rot: 10deg;  --dx: -8px; --dy: -9px;  --drot: -5deg; --dur: 9.4s; --delay: -2.2s; }
+  .p-pen-1    { bottom: 13%; left: 7%; width: 60px; --rot: -18deg; --dx: 9px;  --dy: -8px;  --drot: 6deg;  --dur: 7.8s; --delay: -0.6s; }
+  .p-cap-1    { bottom: 15%; right: 7%; width: 64px; --rot: 12deg; --dx: -7px; --dy: -10px; --drot: -4deg; --dur: 9.8s; --delay: -3s; }
+  .p-star-1   { top: 38%; left: 4.5%; width: 52px; --rot: -8deg; --dx: 6px;  --dy: -11px; --drot: 8deg;  --dur: 8.6s; --delay: -1.8s; }
+  .p-heart-1  { top: 43%; right: 4.5%; width: 52px; --rot: 9deg; --dx: -6px; --dy: -9px;  --drot: -6deg; --dur: 8.9s; --delay: -2.6s; }
+  .p-smile-1  { top: 72%; left: 21%;  width: 50px; --rot: -6deg;  --dx: 6px;  --dy: -8px;  --drot: 5deg;  --dur: 10.2s; --delay: -1.2s; }
+  .p-bolt-1   { top: 11%; left: 29%;  width: 50px; --rot: 14deg;  --dx: 5px;  --dy: -8px;  --drot: -5deg; --dur: 9.1s; --delay: -2.8s; }
+  .p-note-1   { top: 27%; right: 18%; width: 54px; --rot: -9deg;  --dx: -6px; --dy: -7px;  --drot: 4deg;  --dur: 10.6s; --delay: -0.9s; }
+  .p-ruler-1  { bottom: 11%; right: 24%; width: 58px; --rot: 15deg; --dx: -7px; --dy: -7px; --drot: -5deg; --dur: 9.6s; --delay: -2s; }
+  .p-flask-2  { top: 68%; right: 18%; width: 50px; --rot: 8deg;   --dx: -5px; --dy: -8px;  --drot: 4deg;  --dur: 11s; --delay: -1.5s; }
+  .p-cool-1   { top: 24%; left: 19%;  width: 50px; --rot: 7deg;   --dx: 6px;  --dy: -7px;  --drot: -4deg; --dur: 8.7s; --delay: -3.2s; }
 
   /* Верхняя левая кнопка меню */
   .menu-btn {
@@ -577,7 +588,7 @@
     justify-content: center;
     padding: 20px;
     opacity: 0;
-    transition: opacity 220ms var(--ease);
+    transition: opacity 240ms var(--ease);
   }
 
   .modal-backdrop.open {
@@ -586,6 +597,8 @@
   }
 
   .modal {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 520px;
     background: var(--surface);
@@ -593,14 +606,29 @@
     border-radius: 24px;
     padding: 28px 26px 24px;
     box-shadow: var(--shadow-lg);
-    transform: translateY(14px) scale(0.95);
+    transform: translateY(20px) scale(0.92);
     opacity: 0;
-    transition: transform 250ms var(--ease), opacity 220ms var(--ease);
+    transition: transform 340ms var(--ease), opacity 260ms var(--ease);
   }
 
   .modal-backdrop.open .modal {
     transform: translateY(0) scale(1);
     opacity: 1;
+  }
+
+  /* Холст салюта и конфетти поверх окна победителя */
+  .confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    display: none;
+  }
+
+  .modal-backdrop.open .confetti-canvas {
+    display: block;
   }
 
   .modal-num {
@@ -686,10 +714,21 @@
   }
 
   .winner-trophy {
-    font-size: 46px;
+    font-size: 50px;
     text-align: center;
     margin-bottom: 10px;
-    animation: fadeStep 260ms var(--ease);
+    opacity: 0;
+    transform: scale(0.55) rotate(-14deg);
+  }
+
+  .modal-backdrop.open .winner-trophy {
+    animation: trophyPop 520ms var(--ease) 80ms forwards;
+  }
+
+  @keyframes trophyPop {
+    0%   { opacity: 0; transform: scale(0.55) rotate(-14deg); }
+    65%  { opacity: 1; transform: scale(1.14) rotate(6deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
 
   .winner-title {
@@ -697,6 +736,12 @@
     font-weight: 800;
     text-align: center;
     margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .modal-backdrop.open .winner-title {
+    animation: fadeStep 340ms var(--ease) 140ms forwards;
   }
 
   .winner-scores {
@@ -714,6 +759,18 @@
     background: #f8fafc;
     border: 1px solid var(--border);
     font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .modal-backdrop.open .winner-row {
+    animation: fadeStep 300ms var(--ease) var(--row-d, 180ms) forwards;
+  }
+
+  .winner-row.top-winner {
+    background: linear-gradient(90deg, #fef9c3 0%, #eff6ff 100%);
+    border-color: #eab308;
+    box-shadow: 0 6px 16px rgba(234, 179, 8, 0.2);
   }
 
   .saved-list {
@@ -760,56 +817,172 @@
   @media (max-width: 560px) {
     .grid.g24 { grid-template-columns: repeat(4, 1fr); }
     .sq-card { font-size: 18px; border-radius: 12px; }
+    .prop-3d { opacity: 0.52; }
   }
 </style>
 </head>
 <body>
 
 <div class="bg-props" aria-hidden="true">
-  <!-- Колба 1 -->
-  <svg class="prop prop-flask-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M25 10h14M28 10v13L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 23V10"/>
-    <path d="M19 40h26"/>
+  <!-- 3D Колба (изумруд/бирюза) -->
+  <svg class="prop-3d p-flask-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#34d399"/>
+        <stop offset="60%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#047857"/>
+      </linearGradient>
+    </defs>
+    <rect x="24" y="7" width="16" height="6" rx="3" fill="#059669"/>
+    <path d="M27 13v11L13 48a5 5 0 0 0 4.3 7.5h29.4A5 5 0 0 0 51 48L37 24V13H27z" fill="url(#gFlask1)" stroke="#065f46" stroke-width="2"/>
+    <path d="M19 41h26" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="25" cy="34" rx="3.5" ry="6" transform="rotate(20 25 34)" fill="#ffffff" opacity="0.45"/>
   </svg>
-  <!-- Книжка 1 -->
-  <svg class="prop prop-book-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 18c-5-4-13-5-20-3v31c7-2 15-1 20 3 5-4 13-5 20-3V15c-7-2-15-1-20 3z"/>
-    <path d="M32 18v31"/>
+
+  <!-- 3D Книжка (синий/индиго) -->
+  <svg class="prop-3d p-book-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#60a5fa"/>
+        <stop offset="100%" stop-color="#2563eb"/>
+      </linearGradient>
+      <linearGradient id="gBookR" x1="32" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#818cf8"/>
+        <stop offset="100%" stop-color="#4f46e5"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 17c-6-5-14-6-22-3v32c8-2 16-1 22 4V17z" fill="url(#gBookL)" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M32 17c6-5 14-6 22-3v32c-8-2-16-1-22 4V17z" fill="url(#gBookR)" stroke="#3730a3" stroke-width="2"/>
+    <path d="M32 17v33" stroke="#ffffff" stroke-width="2.2" opacity="0.7"/>
   </svg>
-  <!-- Ручка 1 -->
-  <svg class="prop prop-pen-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44 10l10 10-28 28-13 3 3-13 28-28z"/>
-    <path d="M39 15l10 10"/>
+
+  <!-- 3D Ручка (оранжево-коралловая) -->
+  <svg class="prop-3d p-pen-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fb923c"/>
+        <stop offset="55%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+    </defs>
+    <path d="M12 52l4-13L44 11a4.5 4.5 0 0 1 6.4 6.4L22.4 45.4 12 52z" fill="url(#gPen)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M39 16l9 9" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M12 52l7.5-2.2-5.3-5.3L12 52z" fill="#fde68a"/>
   </svg>
-  <!-- Тетрадь -->
-  <svg class="prop prop-note-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="16" y="10" width="34" height="44" rx="4"/>
-    <path d="M12 18h8M12 28h8M12 38h8M12 46h8M26 22h16M26 32h14"/>
+
+  <!-- 3D Колпак / учебная шапочка (фиолетово-золотая) -->
+  <svg class="prop-3d p-cap-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#a855f7"/>
+        <stop offset="100%" stop-color="#6d28d9"/>
+      </linearGradient>
+    </defs>
+    <path d="M20 34v11c0 4 5.4 7 12 7s12-3 12-7V34L32 40 20 34z" fill="#5b21b6" stroke="#4c1d95" stroke-width="1.8"/>
+    <polygon points="32,12 56,24 32,36 8,24" fill="url(#gCap)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 27v13" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="50" cy="42" r="3.5" fill="#facc15"/>
   </svg>
-  <!-- Лампочка идеи -->
-  <svg class="prop prop-bulb-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 42c-4-4-6-9-6-15a16 16 0 1 1 32 0c0 6-2 11-6 15-2 2-3 5-3 7H25c0-2-1-5-3-7z"/>
-    <path d="M25 54h14M27 59h10"/>
+
+  <!-- 3D Звезда-стикер -->
+  <svg class="prop-3d p-star-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="65%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 8l7.4 15 16.6 2.4-12 11.7 2.8 16.5L32 45.8 17.2 53.6 20 37.1 8 25.4 24.6 23 32 8z" fill="url(#gStar)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
   </svg>
-  <!-- Линейка -->
-  <svg class="prop prop-ruler-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="10" y="22" width="44" height="18" rx="3" transform="rotate(-18 32 31)"/>
-    <path d="M21 25l3 5M28 23l2 4M35 20l3 5M42 18l2 4"/>
+
+  <!-- 3D Сердечко-эмоция -->
+  <svg class="prop-3d p-heart-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fb7185"/>
+        <stop offset="60%" stop-color="#f43f5e"/>
+        <stop offset="100%" stop-color="#be123c"/>
+      </linearGradient>
+    </defs>
+    <path d="M32 53S10 39 10 23a11.5 11.5 0 0 1 22-4.8A11.5 11.5 0 0 1 54 23c0 16-22 30-22 30z" fill="url(#gHeart)" stroke="#9f1239" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="21" cy="21" rx="3.2" ry="5" transform="rotate(-25 21 21)" fill="#ffffff" opacity="0.5"/>
   </svg>
-  <!-- Колба 2 -->
-  <svg class="prop prop-flask-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M25 10h14M28 10v13L14 48a4 4 0 0 0 3.5 6h29a4 4 0 0 0 3.5-6L36 23V10"/>
-    <path d="M19 40h26"/>
+
+  <!-- 3D Смайл-эмоция -->
+  <svg class="prop-3d p-smile-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="70%" stop-color="#facc15"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="23" fill="url(#gSmile)" stroke="#ca8a04" stroke-width="2"/>
+    <circle cx="24" cy="27" r="3" fill="#422006"/>
+    <circle cx="40" cy="27" r="3" fill="#422006"/>
+    <path d="M21 37c2.5 5 6.5 7.5 11 7.5s8.5-2.5 11-7.5" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
   </svg>
-  <!-- Книжка 2 -->
-  <svg class="prop prop-book-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 18c-5-4-13-5-20-3v31c7-2 15-1 20 3 5-4 13-5 20-3V15c-7-2-15-1-20 3z"/>
-    <path d="M32 18v31"/>
+
+  <!-- 3D Молния / энергия -->
+  <svg class="prop-3d p-bolt-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+    </defs>
+    <polygon points="36,7 14,36 30,36 26,57 50,28 34,28" fill="url(#gBolt)" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
   </svg>
-  <!-- Ручка 2 -->
-  <svg class="prop prop-pen-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44 10l10 10-28 28-13 3 3-13 28-28z"/>
-    <path d="M39 15l10 10"/>
+
+  <!-- 3D Блокнот-стикер -->
+  <svg class="prop-3d p-note-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#f472b6"/>
+        <stop offset="100%" stop-color="#db2777"/>
+      </linearGradient>
+    </defs>
+    <rect x="14" y="10" width="36" height="44" rx="7" fill="url(#gNote)" stroke="#9d174d" stroke-width="2"/>
+    <path d="M22 23h20M22 32h20M22 41h13" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  </svg>
+
+  <!-- 3D Линейка -->
+  <svg class="prop-3d p-ruler-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2dd4bf"/>
+        <stop offset="100%" stop-color="#0d9488"/>
+      </linearGradient>
+    </defs>
+    <rect x="10" y="22" width="44" height="18" rx="4" transform="rotate(-16 32 31)" fill="url(#gRuler)" stroke="#115e59" stroke-width="2"/>
+    <path d="M21 24l2.5 5M28 22l2 4M35 20l2.5 5M42 18l2 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- 3D Колба 2 (фиолетово-розовая) -->
+  <svg class="prop-3d p-flask-2" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#c084fc"/>
+        <stop offset="100%" stop-color="#7e22ce"/>
+      </linearGradient>
+    </defs>
+    <rect x="25" y="8" width="14" height="5" rx="2.5" fill="#6b21a8"/>
+    <path d="M27.5 13v10.5L15 47a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L36.5 23.5V13h-9z" fill="url(#gFlask2)" stroke="#581c87" stroke-width="2"/>
+  </svg>
+
+  <!-- 3D Крутой смайл -->
+  <svg class="prop-3d p-cool-1" viewBox="0 0 64 64" fill="none">
+    <defs>
+      <linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="22" fill="url(#gCool)" stroke="#c2410c" stroke-width="2"/>
+    <rect x="17" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
+    <rect x="35" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
+    <path d="M29 25h6M22 39c3 4 7 5.5 10 5.5s7-1.5 10-5.5" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
   </svg>
 </div>
 
@@ -894,6 +1067,7 @@
 
 <!-- Модалка победителя -->
 <div class="modal-backdrop" id="winModalBackdrop">
+  <canvas class="confetti-canvas" id="winConfettiCanvas"></canvas>
   <div class="modal" id="winModal">
     <div class="winner-trophy">🏆</div>
     <div class="winner-title" id="winnerTitle"></div>
@@ -907,7 +1081,7 @@
 <!-- Модалка сохранённых -->
 <div class="modal-backdrop" id="savedModalBackdrop">
   <div class="modal" id="savedModal">
-    <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;">Сохранённые</div>
+    <div class="winner-title" id="savedModalTitle" style="font-size:20px;margin-bottom:6px;opacity:1;transform:none;">Сохранённые</div>
     <div class="saved-list" id="savedList"></div>
     <div class="modal-actions">
       <button class="btn btn-primary" id="closeSavedBtn">OK</button>
@@ -925,9 +1099,9 @@
   };
 
   const DIFFICULTY_RULES = {
-    normal: "Уровень сложности: НОРМАЛЬНЫЙ. Живые, интересные вопросы для игроков, но без совсем примитивных детских вопросов (запрещены вопросы уровня 'кто главный герой' или 'какого цвета предмет').",
-    hard: "Уровень сложности: СЛОЖНЫЙ. Вопросы через детали сюжета/событий, второстепенных персонажей, причинно-следственные связи, редкие факты и неочевидные моменты.",
-    extreme: "Уровень сложности: ЭКСТРИМ. Хардкор для знатоков: глубокие детали, редкие факты и сложные вопросы. Используй только 100% реальные, проверяемые факты по теме."
+    normal: "Уровень: НОРМАЛЬНЫЙ. Живые, интересные вопросы для обычной игры, но без совсем примитивных детских вопросов ('кто главный герой', 'какого цвета предмет').",
+    hard: "Уровень: СЛОЖНЫЙ. Более трудные вопросы по теме или книге — через детали событий, поступки, связи между эпизодами и неочевидные моменты.",
+    extreme: "Уровень: ЭКСТРИМ. Спрятанные детали из самой темы, книги или сюжета — то, что легко упустить при обычном чтении, но что реально существует. НИКАКОЙ академической душноты и НИКАКИХ выдуманных фактов, дат, книг, отчётов или несуществующих деталей: только то, что реально было в теме/произведении."
   };
 
   const LANGUAGE_RULES = {
@@ -938,18 +1112,13 @@
 
   const SYSTEM_PROMPT = [
     "Ты генератор карточек для квиза SinfBattle AI.",
-    "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N (16 или 24), уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
-    "ЧТО ДЕЛАТЬ НАДО:",
-    "1. Понять тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделать интересные вопросы по близкой общей теме.",
-    "2. Вернуть строго валидный JSON без пояснений и markdown-обёрток:",
+    "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N, уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
+    "Правила:",
+    "1. Пойми тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделай интересные вопросы по близкой общей теме.",
+    "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
     '{"cards":[{"q":"вопрос","a":"ответ"}]}',
     '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.',
-    "4. Соблюдать выбранный уровень сложности и языковые правила.",
-    "ЧТО ДЕЛАТЬ НЕЛЬЗЯ / ЗАПРЕЩЕНО:",
-    "1. Запрещено выдумывать несуществующие факты (особенно на уровнях hard и extreme).",
-    "2. Запрещены вопросы-пустышки, где ответ буквально повторяет слово или имя из самого вопроса.",
-    "3. Запрещено уводить тему в другую вселенную или мешать разные языки в одном тексте.",
-    "4. Запрещено писать любой текст до или после JSON."
+    "4. Строго запрещено выдумывать несуществующие факты, имена, даты, книги или отчёты, особенно на уровне extreme. Вопросы-пустышки, где ответ повторяет слово из вопроса, запрещены."
   ].join("\n");
 
   const I18N = {
@@ -1052,6 +1221,25 @@
     updateSavedBadge();
   }
 
+  function extractPartialCards(rawText) {
+    const text = String(rawText || "").replace(/```json|```/gi, "");
+    const found = [];
+    const objRegex = /\{[^{}]*"q"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"a"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
+    let m;
+    while ((m = objRegex.exec(text)) !== null) {
+      try {
+        const q = JSON.parse(`"${m[1]}"`).trim();
+        const a = JSON.parse(`"${m[2]}"`).trim();
+        if (q && a) found.push({ q, a });
+      } catch {
+        const q = m[1].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
+        const a = m[2].replace(/\\"/g, '"').replace(/\\n/g, " ").trim();
+        if (q && a) found.push({ q, a });
+      }
+    }
+    return found;
+  }
+
   function parseAiCards(rawText, expectedCount) {
     let cleaned = String(rawText || "")
       .replace(/```json|```/gi, "")
@@ -1063,51 +1251,64 @@
       cleaned = cleaned.slice(firstBrace, lastBrace + 1);
     }
 
-    const parsed = JSON.parse(cleaned);
-    if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
-      throw new Error("Неверный формат или количество карточек");
+    let cards = [];
+    try {
+      const parsed = JSON.parse(cleaned);
+      if (parsed && Array.isArray(parsed.cards)) {
+        cards = parsed.cards
+          .map((item) => ({
+            q: String(item && item.q ? item.q : "").trim(),
+            a: String(item && item.a ? item.a : "").trim()
+          }))
+          .filter((item) => item.q && item.a);
+      }
+    } catch {
+      cards = extractPartialCards(rawText);
     }
 
-    const cards = parsed.cards
-      .map((item) => ({
-        q: String(item && item.q ? item.q : "").trim(),
-        a: String(item && item.a ? item.a : "").trim()
-      }))
-      .filter((item) => item.q && item.a);
+    if (!cards.length) {
+      cards = extractPartialCards(rawText);
+    }
 
-    if (cards.length === 0) {
-      throw new Error("Неверный формат или количество карточек");
+    if (!cards.length) {
+      throw new Error("Неверный формат или пустой список карточек");
     }
 
     return expectedCount ? cards.slice(0, expectedCount) : cards;
   }
 
-  function buildUserMessage(topic, cardsCount, lang, difficulty) {
+  function buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
     const diffRule = DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.normal;
     const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
-    return [
+    const lines = [
       `Тема: "${topic || "общие знания"}"`,
       `Число карточек N: ${cardsCount}`,
       `Уровень сложности: ${difficulty}`,
       `Язык: ${lang}`,
       diffRule,
       langRule
-    ].join("\n");
+    ];
+    if (avoidQuestions.length) {
+      lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-12).join(" | ")}`);
+    }
+    return lines.join("\n");
   }
 
-  async function requestGeminiCards(topic, cardsCount, lang, difficulty) {
+  async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
     if (!AI_CONFIG.geminiApiKey) {
       throw new Error("Нет ключа Gemini");
     }
+    const maxTokens = Math.max(1200, cardsCount * 140);
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty) }] }],
+        contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
         generationConfig: {
-          responseMimeType: "application/json"
+          responseMimeType: "application/json",
+          maxOutputTokens: maxTokens
         }
       })
     });
@@ -1119,10 +1320,11 @@
     return parseAiCards(text, cardsCount);
   }
 
-  async function requestGroqCards(topic, cardsCount, lang, difficulty) {
+  async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
     if (!AI_CONFIG.groqApiKey) {
       throw new Error("Нет ключа Groq");
     }
+    const maxTokens = Math.max(1200, cardsCount * 140);
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -1131,10 +1333,11 @@
       },
       body: JSON.stringify({
         model: AI_CONFIG.groqModel,
+        max_tokens: maxTokens,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty) }
+          { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }
         ]
       })
     });
@@ -1146,13 +1349,56 @@
     return parseAiCards(text, cardsCount);
   }
 
-  async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
+  async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
     try {
-      return await requestGeminiCards(topic, cardsCount, lang, difficulty);
+      return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
     } catch (geminiErr) {
       console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
-      return await requestGroqCards(topic, cardsCount, lang, difficulty);
+      return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
     }
+  }
+
+  async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
+    const collected = [];
+    const seenQ = new Set();
+
+    const addUnique = (batch) => {
+      for (const item of batch || []) {
+        const key = item.q.toLowerCase();
+        if (!seenQ.has(key) && collected.length < cardsCount) {
+          seenQ.add(key);
+          collected.push(item);
+        }
+      }
+    };
+
+    const firstBatch = await fetchBatchWithFallback(topic, cardsCount, lang, difficulty, []);
+    addUnique(firstBatch);
+
+    // Если пришло меньше карточек, чем нужно — добираем нехватку отдельным запросом
+    let attempts = 0;
+    while (collected.length < cardsCount && attempts < 2) {
+      attempts += 1;
+      const missing = cardsCount - collected.length;
+      try {
+        const extraBatch = await fetchBatchWithFallback(
+          topic,
+          missing,
+          lang,
+          difficulty,
+          collected.map((c) => c.q)
+        );
+        addUnique(extraBatch);
+      } catch (fillErr) {
+        console.warn("Добор карточек не удался:", fillErr);
+      }
+    }
+
+    if (!collected.length) {
+      throw new Error("Не удалось получить ни одной карточки");
+    }
+
+    return collected;
   }
 
   function getSaved() {
@@ -1210,7 +1456,6 @@
       if (s === maxScore) leaders.add(idx);
     });
 
-    // Огонь у последнего места работает и при 2, и при 3+ командах, когда есть разница в счёте
     if (scores.length >= 2 && minScore < maxScore) {
       scores.forEach((s, idx) => {
         if (s === minScore && !leaders.has(idx)) {
@@ -1297,14 +1542,128 @@
     showScreen("homeScreen");
   });
 
+  /* Салют и конфетти на окне победителя */
+  let confettiRaf = null;
+
+  function startWinnerCelebration() {
+    stopWinnerCelebration();
+    const canvas = el("winConfettiCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+
+    const colors = ["#2563eb", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8"];
+    const particles = [];
+
+    const spawnBurst = (cx, cy, count = 42) => {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 2.4 + Math.random() * 5.6;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.008,
+          isRect: Math.random() > 0.35
+        });
+      }
+    };
+
+    const w = canvas.width;
+    const h = canvas.height;
+    spawnBurst(w * 0.25, h * 0.32, 46);
+    spawnBurst(w * 0.75, h * 0.32, 46);
+    setTimeout(() => spawnBurst(w * 0.5, h * 0.24, 54), 320);
+
+    let tick = 0;
+    const step = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      tick += 1;
+      if (tick % 48 === 0 && particles.length < 180) {
+        spawnBurst(
+          canvas.width * (0.18 + Math.random() * 0.64),
+          canvas.height * (0.18 + Math.random() * 0.28),
+          28
+        );
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.11;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.isRect) {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      confettiRaf = requestAnimationFrame(step);
+    };
+
+    window.addEventListener("resize", resize);
+    canvas._cleanupResize = () => window.removeEventListener("resize", resize);
+    confettiRaf = requestAnimationFrame(step);
+  }
+
+  function stopWinnerCelebration() {
+    if (confettiRaf) {
+      cancelAnimationFrame(confettiRaf);
+      confettiRaf = null;
+    }
+    const canvas = el("winConfettiCanvas");
+    if (canvas) {
+      if (canvas._cleanupResize) {
+        canvas._cleanupResize();
+        canvas._cleanupResize = null;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
   function openModal(backdropId) {
     const b = el(backdropId);
     b.classList.add("open");
+    if (backdropId === "winModalBackdrop") {
+      startWinnerCelebration();
+    }
   }
 
   function closeModal(backdropId) {
     const b = el(backdropId);
     b.classList.remove("open");
+    if (backdropId === "winModalBackdrop") {
+      stopWinnerCelebration();
+    }
   }
 
   function openCard(num) {
@@ -1367,8 +1726,10 @@
     box.innerHTML = "";
     state.scores.forEach((s, idx) => {
       const row = document.createElement("div");
-      row.className = "winner-row";
-      row.innerHTML = `<span>${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
+      const isTop = maxScore > 0 && s === maxScore;
+      row.className = "winner-row" + (isTop ? " top-winner" : "");
+      row.style.setProperty("--row-d", `${180 + idx * 75}ms`);
+      row.innerHTML = `<span>${isTop ? "👑 " : ""}${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
       box.appendChild(row);
     });
     openModal("winModalBackdrop");
