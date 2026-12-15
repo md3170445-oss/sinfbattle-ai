@@ -763,17 +763,26 @@
 
   <script>
     (() => {
-      // Вставь свои перевыпущенные ключи локально или используй серверный прокси (не публикуй рабочие ключи в открытый GitHub)
       const AI_CONFIG = {
-geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
-  groqApiKey: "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",
+        geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
+        groqApiKey: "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",
         geminiModel: "gemini-2.5-flash",
         groqModel: "openai/gpt-oss-120b"
       };
 
       const DIFFICULTY_RULES = {
-        normal: "Уровень: НОРМАЛЬНЫЙ. Строй вопросы через базовые, хорошо узнаваемые факты и ясные детали по теме без примитивных подсказок ('кто главный герой', 'какого цвета предмет') и без лишней сложности.",
-        hard: "Уровень: СЛОЖНЫЙ. Строй вопросы через более глубокие логические, причинно-следственные и тематические связи по теме — редкие, но строго достоверные детали, закономерности или конкретные факты без сухого академического мусора."
+        normal: [
+          "УРОВЕНЬ: НОРМАЛЬНЫЙ.",
+          "Делай вопросы прямыми, понятными и опирающимися на известные, проверяемые факты по теме.",
+          "Никакой угадайки, кривых метафор и выдумок. Если тема — игра/вселенная (например, Warcraft III), бери только точные канонические факты (название кампании, раса, ключевой юнит/персонаж/локация), без смешивания с другими мирами и без выдуманного лора.",
+          "Не делай вопросы примитивно-тупыми ('какого цвета предмет') и не грузи заумными терминами."
+        ].join(" "),
+        hard: [
+          "УРОВЕНЬ: СЛОЖНЫЙ.",
+          "Делай вопросы заметно сложнее нормального уровня за счёт точных деталей, нюансов, связей между фактами, хронологии, правил или редких, но 100% реальных фактов/деталей лора.",
+          "ЗАПРЕЩЁН сухой академический язык, нудные учебниковые определения и термины ради терминов — пиши живо и по делу, чтобы было реально сложно угадать без знания темы.",
+          "Если в факте или детали есть хоть малейшее сомнение — выкидывай и бери другой точный факт. Выдумывать запрещено."
+        ].join(" ")
       };
 
       const LANGUAGE_RULES = {
@@ -785,14 +794,15 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
       const SYSTEM_PROMPT = [
         "Ты строгий генератор карточек для интеллектуального квиза SinfBattle AI.",
         "На вход получаешь: тему (могут быть опечатки, сленг или свободная тема), число карточек N, уровень сложности (normal или hard) и язык (ru, uz или en).",
-        "Жёсткие правила:",
-        "1. Пойми тему даже при опечатках или сленге. Если тема пустая или бессмысленная — сгенерируй сильные вопросы по общей эрудиции.",
-        "2. Отвечай СТРОГО валидным JSON без markdown-обёрток и комментариев в формате:",
-        '{"cards":[{"q":"вопрос","a":"ответ","img":"short English Wikipedia search query or null"}]}',
-        '3. Массив "cards" обязан содержать ровно N уникальных карточек на указанном языке. Вопрос короткий, точный и однозначный; ответ конкретный.',
-        "4. ЗАПРЕЩЕНЫ выдумки, несуществующие факты, даты, имена, книги, пустые карточки, заглушки, расплывчатые формулировки и вопросы-пустышки, где ответ повторяет слово из вопроса.",
-        "5. ЗАПАСНОЙ МЕХАНИЗМ: если ты хоть немного сомневаешься в достоверности конкретного факта — немедленно отбрось его и возьми другой 100% реальный, проверяемый факт по этой же теме. Никогда не оставляй пустоту и не додумывай.",
-        '6. Поле "img": укажи короткий точный поисковый запрос на английском (1–3 слова, например "Isaac Newton" или "Eiffel Tower") ТОЛЬКО если конкретный визуальный образ (портрет, памятник, животное, прибор, планета, карта) уместен и НЕ спойлерит ответ. Во всех остальных случаях или при малейшем сомнении ставь null.'
+        "ЖЁСТКИЙ ЗАПРЕТ НА ВЫДУМКИ:",
+        "1. Тебе КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО придумывать, додумывать, фантазировать или подгонять факты под количество карточек.",
+        "2. Если ты не уверен на 100% в реальности факта, даты, имени, события, механики или детали канона — НЕ ПИШИ эту карточку. Лучше вернуть меньше карточек, чем хотя бы одну выдумку или ошибку.",
+        "3. Не путай реальную историю и вымышленные миры/игры. Если тема не про конкретную игру/сеттинг — не выдумывай игровых сущностей; если тема про игру (например, Warcraft III) — проверяй каждую деталь канона строго.",
+        "4. Пойми тему даже при опечатках или сленге. Если тема пустая или бессмысленная — дай только точные общеизвестные факты по общей эрудиции.",
+        "5. Отвечай СТРОГО валидным JSON без markdown-обёрток и комментариев в формате:",
+        '{"cards":[{"q":"вопрос","a":"ответ","img":"short English entity query or null"}]}',
+        '6. ЗАПРЕЩЕНЫ вопросы-пустышки, где ответ повторяет слово из вопроса, а также расплывчатые формулировки вроде "новый мир цивилизаций".',
+        '7. Поле "img": укажи ТОЛЬКО короткое, точное название конкретной реальной сущности, места, объекта, персонажа или известного символа на английском (1–3 слова, например "Lordaeron", "Roman Empire", "Eiffel Tower", "Isaac Newton"), чтобы по нему можно было найти картинку, и только если это не спойлерит ответ. Если картинка не нужна или есть сомнение — ставь null.'
       ].join("\n");
 
       const I18N = {
@@ -1330,31 +1340,59 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
         return { cards: collected, partialWarning };
       }
 
+      async function searchWikipediaThumb(query) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+          for (const p of pages) {
+            if (p?.thumbnail?.source) return p.thumbnail.source;
+          }
+          return null;
+        } catch {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function searchCommonsThumb(query) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=2&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+          for (const p of pages) {
+            const info = p?.imageinfo?.[0];
+            const src = info?.thumburl || info?.url || null;
+            if (src && /\.(jpe?g|png|webp)(\?|$)/i.test(src)) return src;
+          }
+          return null;
+        } catch {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function resolveWikimediaImage(query) {
         const clean = sanitizeImageQuery(query);
         if (!clean) return null;
         if (imageCache.has(clean)) return imageCache.get(clean);
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
-        try {
-          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(clean)}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) {
-            imageCache.set(clean, null);
-            return null;
-          }
-          const data = await res.json();
-          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-          const src = pages[0]?.thumbnail?.source || null;
-          imageCache.set(clean, src);
-          return src;
-        } catch {
-          imageCache.set(clean, null);
-          return null;
-        } finally {
-          clearTimeout(timer);
+        let src = await searchWikipediaThumb(clean);
+        if (!src) {
+          src = await searchCommonsThumb(clean);
         }
+        imageCache.set(clean, src || null);
+        return src || null;
       }
 
       function hideCardMedia() {
@@ -1509,7 +1547,7 @@ geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
 
       function assignPlayableBoard(cards, desiredCount, teamsCount) {
         const total = Math.min(desiredCount, cards.length);
-        const specialRatio = total <= 16 ? 0.25 : 0.25;
+        const specialRatio = 0.25;
         const maxSpecials = Math.min(total <= 16 ? 4 : 6, Math.floor(total * specialRatio));
         const usableCards = cards.slice(0, total);
         const specials = {};
