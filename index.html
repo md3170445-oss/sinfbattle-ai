@@ -168,6 +168,23 @@
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
+    .status-banner {
+      width: 100%; max-width: 620px; margin-top: 14px;
+      padding: 12px 16px; border-radius: 14px;
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+      font-size: 14px; font-weight: 500; line-height: 1.4;
+      display: none; align-items: flex-start; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeStep 220ms var(--ease);
+    }
+    .status-banner.visible { display: flex; }
+    .status-banner.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .status-close {
+      border: none; background: transparent; color: inherit; font-size: 16px;
+      font-weight: 700; cursor: pointer; opacity: 0.7; line-height: 1; padding: 2px 4px;
+    }
+    .status-close:hover { opacity: 1; }
+
     .controls-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
     .seg-group {
       display: inline-flex; padding: 4px; border-radius: 14px;
@@ -331,7 +348,6 @@
       border-color: var(--blue);
     }
 
-    /* Крупные полноэкранные смайлики (~1.45 сек, поверх модалки сразу при открытии спец-клетки) */
     .fx-overlay {
       position: fixed;
       inset: 0;
@@ -406,6 +422,26 @@
     .modal-backdrop.open .confetti-canvas { display: block; }
 
     .modal-num { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+
+    .card-media {
+      display: none;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      max-height: 210px;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-media.visible { display: flex; animation: fadeStep 240ms var(--ease); }
+    .card-media img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
     .modal-box { min-height: 84px; padding: 18px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
     .answer-box { margin-top: 12px; padding: 16px 18px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 17px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
     .answer-box.visible { display: block; }
@@ -655,6 +691,11 @@
         <button class="send-btn" id="startBtn" aria-label="Start">↑</button>
       </div>
 
+      <div class="status-banner" id="statusBanner" role="alert">
+        <span id="statusText"></span>
+        <button class="status-close" id="statusCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
       <div class="controls-row">
         <div class="seg-group" id="teamsGroup">
           <button class="seg-btn" data-teams="1">1</button>
@@ -668,7 +709,6 @@
         <div class="seg-group" id="diffGroup">
           <button class="seg-btn active" id="diffNormalBtn" data-diff="normal">Нормальный</button>
           <button class="seg-btn" id="diffHardBtn" data-diff="hard">Сложный</button>
-          <button class="seg-btn" id="diffExtremeBtn" data-diff="extreme">Экстрим</button>
         </div>
       </div>
     </section>
@@ -682,6 +722,9 @@
   <div class="modal-backdrop" id="qModalBackdrop">
     <div class="modal" id="qModal">
       <div class="modal-num" id="qNum">#1</div>
+      <div class="card-media" id="qMedia">
+        <img id="qImg" alt="" loading="lazy" />
+      </div>
       <div class="modal-box" id="qText"></div>
       <div class="target-pick-row" id="targetPickRow" style="display:none;"></div>
       <div class="answer-box" id="aText"></div>
@@ -720,17 +763,17 @@
 
   <script>
     (() => {
+      // Вставь свои перевыпущенные ключи локально или используй серверный прокси (не публикуй рабочие ключи в открытый GitHub)
       const AI_CONFIG = {
-        geminiApiKey: "AQ.Ab8RN6LpGuzDOKsXlAozfd-9ulVl4aayCTyU-lJSx6gJ4taw0A",
-        groqApiKey: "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",
+        geminiApiKey: "",
+        groqApiKey: "",
         geminiModel: "gemini-2.5-flash",
         groqModel: "openai/gpt-oss-120b"
       };
 
       const DIFFICULTY_RULES = {
-        normal: "Уровень: НОРМАЛЬНЫЙ. Строй вопросы через высокую узнаваемость факта и ясные практические или сюжетные детали без примитивных вопросов ('кто главный герой', 'какого цвета предмет') и без пустой теории.",
-        hard: "Уровень: СЛОЖНЫЙ. Бери менее очевидные, но реально существующие детали по теме — связи между событиями, причины, редкие подробности или конкретные механики/факты, без выдумок.",
-        extreme: "Уровень: ЭКСТРИМ. Строй вопросы через малозаметные, редкие, но строго достоверные детали из самой темы, произведения или события. НИКАКОЙ академической воды и НИКАКИХ выдуманных фактов, дат, персонажей, книг или механик: если редкого точного факта нет, возьми другой реальный факт по теме."
+        normal: "Уровень: НОРМАЛЬНЫЙ. Строй вопросы через базовые, хорошо узнаваемые факты и ясные детали по теме без примитивных подсказок ('кто главный герой', 'какого цвета предмет') и без лишней сложности.",
+        hard: "Уровень: СЛОЖНЫЙ. Строй вопросы через более глубокие логические, причинно-следственные и тематические связи по теме — редкие, но строго достоверные детали, закономерности или конкретные факты без сухого академического мусора."
       };
 
       const LANGUAGE_RULES = {
@@ -740,14 +783,16 @@
       };
 
       const SYSTEM_PROMPT = [
-        "Ты генератор карточек для квиза SinfBattle AI.",
-        "На вход получаешь: тему (могут быть опечатки, сленг, свободная тема или не указан класс), число карточек N, уровень сложности (normal, hard, extreme) и язык (ru, uz или en).",
-        "Правила:",
-        "1. Пойми тему даже при опечатках или сленге. Если тема пустая или совсем бессмысленная — сделай интересные вопросы по близкой общей теме.",
-        "2. Отвечай строго в формате JSON без пояснений и markdown-обёрток:",
-        '{"cards":[{"q":"вопрос","a":"ответ"}]}',
-        '3. Массив "cards" должен содержать ровно N элементов на указанном языке. Вопросы короткие и понятные, ответы чёткие и точные.',
-        "4. Строго запрещено выдумывать несуществующие факты, имена, даты, книги, отчёты или механики, особенно на уровне extreme. Вопросы-пустышки, где ответ повторяет слово из вопроса, запрещены."
+        "Ты строгий генератор карточек для интеллектуального квиза SinfBattle AI.",
+        "На вход получаешь: тему (могут быть опечатки, сленг или свободная тема), число карточек N, уровень сложности (normal или hard) и язык (ru, uz или en).",
+        "Жёсткие правила:",
+        "1. Пойми тему даже при опечатках или сленге. Если тема пустая или бессмысленная — сгенерируй сильные вопросы по общей эрудиции.",
+        "2. Отвечай СТРОГО валидным JSON без markdown-обёрток и комментариев в формате:",
+        '{"cards":[{"q":"вопрос","a":"ответ","img":"short English Wikipedia search query or null"}]}',
+        '3. Массив "cards" обязан содержать ровно N уникальных карточек на указанном языке. Вопрос короткий, точный и однозначный; ответ конкретный.',
+        "4. ЗАПРЕЩЕНЫ выдумки, несуществующие факты, даты, имена, книги, пустые карточки, заглушки, расплывчатые формулировки и вопросы-пустышки, где ответ повторяет слово из вопроса.",
+        "5. ЗАПАСНОЙ МЕХАНИЗМ: если ты хоть немного сомневаешься в достоверности конкретного факта — немедленно отбрось его и возьми другой 100% реальный, проверяемый факт по этой же теме. Никогда не оставляй пустоту и не додумывай.",
+        '6. Поле "img": укажи короткий точный поисковый запрос на английском (1–3 слова, например "Isaac Newton" или "Eiffel Tower") ТОЛЬКО если конкретный визуальный образ (портрет, памятник, животное, прибор, планета, карта) уместен и НЕ спойлерит ответ. Во всех остальных случаях или при малейшем сомнении ставь null.'
       ].join("\n");
 
       const I18N = {
@@ -767,7 +812,12 @@
           open: "Открыть",
           diffNormal: "Нормальный",
           diffHard: "Сложный",
-          diffExtreme: "Экстрим",
+          errNoKeys: "Не указаны API-ключи (Gemini / Groq) в настройках игры.",
+          errOffline: "Нет подключения к интернету. Проверь сеть и попробуй снова.",
+          errRateLimit: "Лимит запросов к ИИ исчерпан (ошибка 429). Подожди минуту и повтори попытку.",
+          errAuth: "Ошибка авторизации API-ключа. Проверь актуальность ключей.",
+          errGeneric: "Не удалось сгенерировать карточки: сервер ИИ временно недоступен. Попробуй ещё раз.",
+          warnPartial: "Часть карточек не удалось догрузить из-за ограничений API — игра запущена с доступным набором.",
           spBadge: "Мина / Сюрприз",
           spTake10Title: "Забрать 10 баллов",
           spTake10Desc: (teamName, targetName) => `${teamName} забирает 10 баллов у команды «${targetName}».`,
@@ -796,7 +846,12 @@
           open: "Ochish",
           diffNormal: "Oddiy",
           diffHard: "Qiyin",
-          diffExtreme: "Ekstrim",
+          errNoKeys: "O'yin sozlamalarida API kalitlari (Gemini / Groq) kiritilmagan.",
+          errOffline: "Internet aloqasi yo'q. Tarmoqni tekshirib qayta urinib ko'ring.",
+          errRateLimit: "AI so'rovlar limiti tugadi (429 xatosi). Bir daqiqa kutib qayta urinib ko'ring.",
+          errAuth: "API kaliti noto'g'ri yoki eskirgan. Kalitlarni tekshiring.",
+          errGeneric: "Kartochkalarni yaratib bo'lmadi: AI serveri vaqtincha javob bermayapti.",
+          warnPartial: "API cheklovi sababli kartochkalarning bir qismi yuklandi — mavjud to'plam bilan boshlandi.",
           spBadge: "Mina / Kutilmagan holat",
           spTake10Title: "10 ball olish",
           spTake10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasidan 10 ball oladi.`,
@@ -825,7 +880,12 @@
           open: "Open",
           diffNormal: "Normal",
           diffHard: "Hard",
-          diffExtreme: "Extreme",
+          errNoKeys: "API keys (Gemini / Groq) are missing in AI_CONFIG.",
+          errOffline: "No internet connection. Check your network and try again.",
+          errRateLimit: "AI rate limit reached (HTTP 429). Wait a minute and try again.",
+          errAuth: "Invalid or expired API key. Please check your credentials.",
+          errGeneric: "Could not generate cards: AI service is temporarily unavailable. Try again.",
+          warnPartial: "Some cards could not be fetched due to API limits — started with available cards.",
           spBadge: "Mine / Twist",
           spTake10Title: "Steal 10 points",
           spTake10Desc: (teamName, targetName) => `${teamName} takes 10 points from "${targetName}".`,
@@ -840,7 +900,10 @@
         }
       };
 
-      const STORAGE_KEY = "sinfbattle_saved_v1";
+      const STORAGE_KEY = "sinfbattle_saved_v2";
+      const imageCache = new Map();
+      let activeImageToken = 0;
+
       let state = {
         lang: "ru",
         teamsCount: 2,
@@ -861,6 +924,39 @@
       function t() { return I18N[state.lang] || I18N.ru; }
       function teamName(idx) { return `${t().team} ${idx + 1}`; }
 
+      function showStatus(message, type = "error") {
+        const banner = el("statusBanner");
+        const textEl = el("statusText");
+        if (!banner || !textEl) return;
+        textEl.textContent = message;
+        banner.className = "status-banner visible" + (type === "warn" ? " warn" : "");
+      }
+
+      function hideStatus() {
+        const banner = el("statusBanner");
+        if (banner) banner.classList.remove("visible");
+      }
+
+      function formatAiError(err) {
+        const tr = t();
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          return tr.errOffline;
+        }
+        const status = err?.status || 0;
+        const msg = String(err?.message || "");
+        if (err?.code === "NO_KEYS") return tr.errNoKeys;
+        if (status === 429 || /\b429\b|rate.?limit|quota|too many requests/i.test(msg)) {
+          return tr.errRateLimit;
+        }
+        if (status === 401 || status === 403 || /\b(401|403)\b|api.?key|unauthorized|forbidden/i.test(msg)) {
+          return tr.errAuth;
+        }
+        if (err?.name === "TypeError" || /failed to fetch|network|load failed/i.test(msg)) {
+          return tr.errOffline;
+        }
+        return tr.errGeneric;
+      }
+
       function applyTexts() {
         const tr = t();
         el("topicInput").placeholder = tr.placeholder;
@@ -873,7 +969,6 @@
         el("wrongBtn").textContent = tr.wrong;
         el("diffNormalBtn").textContent = tr.diffNormal;
         el("diffHardBtn").textContent = tr.diffHard;
-        el("diffExtremeBtn").textContent = tr.diffExtreme;
         document.querySelectorAll(".lang-opt").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.lang === state.lang);
         });
@@ -990,6 +1085,31 @@
         return "fire";
       }
 
+      function sanitizeImageQuery(rawImg) {
+        if (rawImg === null || rawImg === undefined) return null;
+        const str = String(rawImg).trim();
+        if (!str || /^(null|none|n\/a|undefined|-)$/i.test(str)) return null;
+        if (str.length < 2 || str.length > 60) return null;
+        return str;
+      }
+
+      function isValidCardPair(q, a) {
+        if (!q || !a) return false;
+        if (q.length < 8 || a.length < 1) return false;
+        if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(q)) return false;
+        if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(a)) return false;
+        if (q.toLowerCase() === a.toLowerCase()) return false;
+        return true;
+      }
+
+      function normalizeCardItem(item) {
+        const q = String(item?.q ?? item?.question ?? item?.savol ?? "").trim();
+        const a = String(item?.a ?? item?.answer ?? item?.javob ?? "").trim();
+        const img = sanitizeImageQuery(item?.img ?? item?.image ?? null);
+        if (!isValidCardPair(q, a)) return null;
+        return { q, a, img };
+      }
+
       function decodeJsonStringFragment(rawFrag) {
         try {
           return JSON.parse(`"${rawFrag}"`).trim();
@@ -1006,12 +1126,15 @@
       function extractPartialCards(rawText) {
         const text = String(rawText || "").replace(/```json|```/gi, "");
         const found = [];
-        const objRegex = /\{[^{}]*"(?:q|question|savol)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer|javob)"\s*:\s*"((?:\\.|[^"\\])*)"[^{}]*\}/gs;
+        const objRegex = /\{[^{}]*"(?:q|question|savol)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer|javob)"\s*:\s*"((?:\\.|[^"\\])*)"(?:[^{}]*"(?:img|image)"\s*:\s*(?:"((?:\\.|[^"\\])*)"|null))?[^{}]*\}/gs;
         let m;
         while ((m = objRegex.exec(text)) !== null) {
           const q = decodeJsonStringFragment(m[1]);
           const a = decodeJsonStringFragment(m[2]);
-          if (q && a) found.push({ q, a });
+          const img = m[3] ? sanitizeImageQuery(decodeJsonStringFragment(m[3])) : null;
+          if (isValidCardPair(q, a)) {
+            found.push({ q, a, img });
+          }
         }
         return found;
       }
@@ -1032,12 +1155,7 @@
           const rawList = Array.isArray(parsed?.cards)
             ? parsed.cards
             : (Array.isArray(parsed) ? parsed : []);
-          cards = rawList
-            .map((item) => ({
-              q: String(item?.q ?? item?.question ?? item?.savol ?? "").trim(),
-              a: String(item?.a ?? item?.answer ?? item?.javob ?? "").trim()
-            }))
-            .filter((item) => item.q && item.a);
+          cards = rawList.map(normalizeCardItem).filter(Boolean);
         } catch {
           cards = extractPartialCards(rawText);
         }
@@ -1046,18 +1164,19 @@
           cards = extractPartialCards(rawText);
         }
         if (!cards.length) {
-          throw new Error("Неверный формат или пустой список карточек");
+          throw new Error("Пустой или некорректный JSON-ответ от модели");
         }
         return expectedCount ? cards.slice(0, expectedCount) : cards;
       }
 
       function buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        const diffRule = DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.normal;
+        const safeDiff = difficulty === "hard" ? "hard" : "normal";
+        const diffRule = DIFFICULTY_RULES[safeDiff];
         const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
         const lines = [
-          `Тема: "${topic || "общие знания"}"`,
+          `Тема: "${topic || "общие знания и эрудиция"}"`,
           `Число карточек N: ${cardsCount}`,
-          `Уровень сложности: ${difficulty}`,
+          `Уровень сложности: ${safeDiff}`,
           `Язык: ${lang}`,
           diffRule,
           langRule
@@ -1070,9 +1189,11 @@
 
       async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
         if (!AI_CONFIG.geminiApiKey) {
-          throw new Error("Нет ключа Gemini");
+          const err = new Error("Нет ключа Gemini");
+          err.code = "NO_KEYS";
+          throw err;
         }
-        const maxTokens = Math.max(1800, cardsCount * 170);
+        const maxTokens = Math.max(2000, cardsCount * 190);
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
         const res = await fetch(url, {
           method: "POST",
@@ -1082,12 +1203,15 @@
             contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
             generationConfig: {
               responseMimeType: "application/json",
+              temperature: 0.4,
               maxOutputTokens: maxTokens
             }
           })
         });
         if (!res.ok) {
-          throw new Error(`Gemini HTTP ${res.status}`);
+          const err = new Error(`Gemini HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
         }
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
@@ -1096,9 +1220,11 @@
 
       async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
         if (!AI_CONFIG.groqApiKey) {
-          throw new Error("Нет ключа Groq");
+          const err = new Error("Нет ключа Groq");
+          err.code = "NO_KEYS";
+          throw err;
         }
-        const maxTokens = Math.max(1800, cardsCount * 170);
+        const maxTokens = Math.max(2000, cardsCount * 190);
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
@@ -1107,6 +1233,7 @@
           },
           body: JSON.stringify({
             model: AI_CONFIG.groqModel,
+            temperature: 0.4,
             max_tokens: maxTokens,
             response_format: { type: "json_object" },
             messages: [
@@ -1116,7 +1243,9 @@
           })
         });
         if (!res.ok) {
-          throw new Error(`Groq HTTP ${res.status}`);
+          const err = new Error(`Groq HTTP ${res.status}`);
+          err.status = res.status;
+          throw err;
         }
         const data = await res.json();
         const text = data?.choices?.[0]?.message?.content || "";
@@ -1124,12 +1253,36 @@
       }
 
       async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        try {
-          return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-        } catch (geminiErr) {
-          console.warn("Gemini не ответил, пробуем Groq:", geminiErr);
-          return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+        if (!AI_CONFIG.geminiApiKey && !AI_CONFIG.groqApiKey) {
+          const err = new Error("API keys missing");
+          err.code = "NO_KEYS";
+          throw err;
         }
+
+        let geminiErr = null;
+        if (AI_CONFIG.geminiApiKey) {
+          try {
+            return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+          } catch (err) {
+            geminiErr = err;
+            console.warn("Gemini не ответил, пробуем Groq:", err);
+          }
+        }
+
+        if (AI_CONFIG.groqApiKey) {
+          try {
+            return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+          } catch (groqErr) {
+            if (groqErr?.status === 429 || geminiErr?.status === 429) {
+              const rateErr = new Error("HTTP 429");
+              rateErr.status = 429;
+              throw rateErr;
+            }
+            throw groqErr;
+          }
+        }
+
+        throw geminiErr;
       }
 
       async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
@@ -1149,10 +1302,11 @@
         addUnique(firstBatch);
 
         let attempts = 0;
-        while (collected.length < cardsCount && attempts < 4) {
+        let partialWarning = false;
+        while (collected.length < cardsCount && attempts < 2) {
           attempts += 1;
           const missing = cardsCount - collected.length;
-          const askCount = Math.min(cardsCount, missing + 4);
+          const askCount = Math.min(cardsCount, missing + 3);
           try {
             const extraBatch = await fetchBatchWithFallback(
               topic,
@@ -1163,32 +1317,80 @@
             );
             addUnique(extraBatch);
           } catch (fillErr) {
-            console.warn("Добор карточек не удался:", fillErr);
+            console.warn("Добор карточек остановлен:", fillErr);
+            partialWarning = true;
+            break;
           }
         }
 
-        const effectiveTopic = topic || (lang === "uz" ? "umumiy bilimlar" : lang === "en" ? "general knowledge" : "общие знания");
-        while (collected.length < cardsCount) {
-          const n = collected.length + 1;
-          if (lang === "uz") {
-            collected.push({
-              q: `"${effectiveTopic}" mavzusiga oid ${n}-savol: ushbu mavzudagi asosiy tushunchani ayting.`,
-              a: `"${effectiveTopic}" mavzusidagi asosiy fakt va tushuncha.`
-            });
-          } else if (lang === "en") {
-            collected.push({
-              q: `Question ${n} on "${effectiveTopic}": name a key real fact or detail about this topic.`,
-              a: `A verified key fact or detail related to "${effectiveTopic}".`
-            });
-          } else {
-            collected.push({
-              q: `Вопрос ${n} по теме «${effectiveTopic}»: назови один конкретный реальный факт по этой теме.`,
-              a: `Достоверный факт по теме «${effectiveTopic}».`
-            });
-          }
+        if (!collected.length) {
+          throw new Error("Не удалось получить ни одной карточки");
         }
 
-        return collected;
+        return { cards: collected, partialWarning };
+      }
+
+      async function resolveWikimediaImage(query) {
+        const clean = sanitizeImageQuery(query);
+        if (!clean) return null;
+        if (imageCache.has(clean)) return imageCache.get(clean);
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(clean)}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) {
+            imageCache.set(clean, null);
+            return null;
+          }
+          const data = await res.json();
+          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+          const src = pages[0]?.thumbnail?.source || null;
+          imageCache.set(clean, src);
+          return src;
+        } catch {
+          imageCache.set(clean, null);
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function hideCardMedia() {
+        const media = el("qMedia");
+        const img = el("qImg");
+        if (!media || !img) return;
+        media.classList.remove("visible");
+        img.removeAttribute("src");
+        img.alt = "";
+      }
+
+      async function loadCardMedia(query) {
+        const token = ++activeImageToken;
+        hideCardMedia();
+        const clean = sanitizeImageQuery(query);
+        if (!clean) return;
+
+        const src = await resolveWikimediaImage(clean);
+        if (token !== activeImageToken || !src) return;
+
+        const media = el("qMedia");
+        const img = el("qImg");
+        if (!media || !img) return;
+
+        img.onload = () => {
+          if (token === activeImageToken) {
+            media.classList.add("visible");
+          }
+        };
+        img.onerror = () => {
+          if (token === activeImageToken) {
+            hideCardMedia();
+          }
+        };
+        img.alt = clean;
+        img.src = src;
       }
 
       function getSaved() {
@@ -1216,7 +1418,7 @@
           topic: state.topic || "—",
           teamsCount: state.teamsCount,
           cardsCount: state.cardsCount,
-          difficulty: state.difficulty,
+          difficulty: state.difficulty === "hard" ? "hard" : "normal",
           scores: [...state.scores],
           turn: state.turn,
           used: [...state.used],
@@ -1305,30 +1507,79 @@
         }
       }
 
+      function assignPlayableBoard(cards, desiredCount, teamsCount) {
+        const total = Math.min(desiredCount, cards.length);
+        const specialRatio = total <= 16 ? 0.25 : 0.25;
+        const maxSpecials = Math.min(total <= 16 ? 4 : 6, Math.floor(total * specialRatio));
+        const usableCards = cards.slice(0, total);
+        const specials = {};
+
+        if (maxSpecials >= 2) {
+          const lightCount = Math.floor(maxSpecials / 2);
+          const heavyCount = maxSpecials - lightCount;
+          const lightPool = teamsCount >= 2 ? ["take10", "give10", "take10", "give10"] : ["take10", "give10"];
+          const heavyPool = teamsCount >= 2 ? ["first", "last", "swap", "first", "last", "swap"] : ["first", "last", "first", "last"];
+
+          const shuffle = (arr) => {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+          };
+
+          const effects = shuffle([
+            ...shuffle(lightPool).slice(0, lightCount),
+            ...shuffle(heavyPool).slice(0, heavyCount)
+          ]);
+          const nums = shuffle(Array.from({ length: total }, (_, idx) => idx + 1)).slice(0, effects.length);
+          nums.forEach((cellNum, i) => {
+            specials[cellNum] = effects[i];
+          });
+        }
+
+        return { total, cards: usableCards, specials };
+      }
+
       async function startGame() {
         const startBtn = el("startBtn");
+        hideStatus();
         state.topic = el("topicInput").value.trim();
         state.scores = Array(state.teamsCount).fill(0);
         state.turn = 0;
         state.used = [];
         state.activeCard = null;
         state.selectedTarget = null;
-        state.specials = buildSpecialsMap(state.cardsCount, state.teamsCount);
+        state.specials = {};
         state.cards = [];
 
         startBtn.disabled = true;
         try {
-          state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
+          const { cards, partialWarning } = await fetchCardsWithFallback(
+            state.topic,
+            state.cardsCount,
+            state.lang,
+            state.difficulty
+          );
+          const board = assignPlayableBoard(cards, state.cardsCount, state.teamsCount);
+          state.cardsCount = board.total;
+          state.cards = board.cards;
+          state.specials = board.specials;
+
+          if (partialWarning) {
+            showStatus(t().warnPartial, "warn");
+          }
+
+          showScreen("gameScreen");
+          renderTeams();
+          renderGrid();
         } catch (err) {
-          console.warn("AI генерация не выполнена, заполняем резервными вопросами:", err);
-          state.cards = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
+          console.error("Ошибка запуска игры:", err);
+          showStatus(formatAiError(err), "error");
         } finally {
           startBtn.disabled = false;
         }
-
-        showScreen("gameScreen");
-        renderTeams();
-        renderGrid();
       }
 
       el("homeBtn").addEventListener("click", () => {
@@ -1449,6 +1700,10 @@
       function closeModal(backdropId) {
         const b = el(backdropId);
         b.classList.remove("open");
+        if (backdropId === "qModalBackdrop") {
+          activeImageToken += 1;
+          hideCardMedia();
+        }
         if (backdropId === "winModalBackdrop") {
           stopWinnerCelebration();
         }
@@ -1524,6 +1779,7 @@
         el("qNum").textContent = `#${num}`;
         el("aText").classList.remove("visible");
         el("judgeRow").classList.remove("visible");
+        hideCardMedia();
 
         const effect = state.specials[num];
         if (effect) {
@@ -1546,6 +1802,9 @@
         el("aText").textContent = cardData?.a || "";
         el("nextBtn").style.display = "inline-block";
         openModal("qModalBackdrop");
+        if (cardData?.img) {
+          loadCardMedia(cardData.img);
+        }
       }
 
       el("nextBtn").addEventListener("click", () => {
@@ -1701,7 +1960,7 @@
             div.querySelector("button").addEventListener("click", () => {
               state.teamsCount = item.teamsCount;
               state.cardsCount = item.cardsCount;
-              state.difficulty = item.difficulty || "normal";
+              state.difficulty = item.difficulty === "hard" || item.difficulty === "extreme" ? "hard" : "normal";
               state.topic = item.topic === "—" ? "" : item.topic;
               state.scores = [...item.scores];
               state.turn = item.turn || 0;
@@ -1712,6 +1971,9 @@
               state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
               state.activeCard = null;
               state.selectedTarget = null;
+              el("diffGroup").querySelectorAll(".seg-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.diff === state.difficulty);
+              });
               closeModal("savedModalBackdrop");
               showScreen("gameScreen");
               renderTeams();
@@ -1724,6 +1986,7 @@
       });
 
       el("closeSavedBtn").addEventListener("click", () => closeModal("savedModalBackdrop"));
+      el("statusCloseBtn").addEventListener("click", hideStatus);
 
       el("teamsGroup").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn");
@@ -1742,7 +2005,7 @@
       el("diffGroup").addEventListener("click", (e) => {
         const btn = e.target.closest(".seg-btn");
         if (!btn) return;
-        state.difficulty = btn.dataset.diff || "normal";
+        state.difficulty = btn.dataset.diff === "hard" ? "hard" : "normal";
         el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
 
