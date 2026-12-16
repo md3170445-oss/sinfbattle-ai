@@ -764,8 +764,7 @@
   <script>
     (() => {
       const AI_CONFIG = {
-        geminiApiKey: "",
-        groqApiKey: "",
+        proxyUrl: "https://sinf-battle-ai.md3170445.workers.dev",
         geminiModel: "gemini-3.5-flash-lite",
         groqModel: "openai/gpt-oss-120b"
       };
@@ -819,10 +818,10 @@
           open: "Открыть",
           diffNormal: "Нормальный",
           diffHard: "Сложный",
-          errNoKeys: "Не указаны API-ключи (Gemini / Groq) в настройках игры.",
+          errNoKeys: "Не настроены секреты API-ключей (GEMINI_API_KEY / GROQ_API_KEY) в Cloudflare Worker.",
           errOffline: "Нет подключения к интернету. Проверь сеть и попробуй снова.",
           errRateLimit: "Лимит запросов к ИИ исчерпан (ошибка 429). Подожди минуту и повтори попытку.",
-          errAuth: "Ошибка авторизации API-ключа. Проверь актуальность ключей.",
+          errAuth: "Ошибка авторизации API-ключа на сервере. Проверь ключи в настройках Worker.",
           errGeneric: "Не удалось сгенерировать карточки: сервер ИИ временно недоступен. Попробуй ещё раз.",
           warnPartial: "Часть карточек не удалось догрузить из-за ограничений API — игра запущена с доступным набором.",
           spBadge: "Мина / Сюрприз",
@@ -853,10 +852,10 @@
           open: "Ochish",
           diffNormal: "Oddiy",
           diffHard: "Qiyin",
-          errNoKeys: "O'yin sozlamalarida API kalitlari (Gemini / Groq) kiritilmagan.",
+          errNoKeys: "Cloudflare Worker sozlamalarida API kalitlari (GEMINI_API_KEY / GROQ_API_KEY) kiritilmagan.",
           errOffline: "Internet aloqasi yo'q. Tarmoqni tekshirib qayta urinib ko'ring.",
           errRateLimit: "AI so'rovlar limiti tugadi (429 xatosi). Bir daqiqa kutib qayta urinib ko'ring.",
-          errAuth: "API kaliti noto'g'ri yoki eskirgan. Kalitlarni tekshiring.",
+          errAuth: "Serverdagi API kaliti noto'g'ri yoki eskirgan. Worker sozlamalarini tekshiring.",
           errGeneric: "Kartochkalarni yaratib bo'lmadi: AI serveri vaqtincha javob bermayapti.",
           warnPartial: "API cheklovi sababli kartochkalarning bir qismi yuklandi — mavjud to'plam bilan boshlandi.",
           spBadge: "Mina / Kutilmagan holat",
@@ -887,10 +886,10 @@
           open: "Open",
           diffNormal: "Normal",
           diffHard: "Hard",
-          errNoKeys: "API keys (Gemini / Groq) are missing in AI_CONFIG.",
+          errNoKeys: "API secrets (GEMINI_API_KEY / GROQ_API_KEY) are missing in Cloudflare Worker.",
           errOffline: "No internet connection. Check your network and try again.",
           errRateLimit: "AI rate limit reached (HTTP 429). Wait a minute and try again.",
-          errAuth: "Invalid or expired API key. Please check your credentials.",
+          errAuth: "Invalid or expired API key on the server. Check your Worker secrets.",
           errGeneric: "Could not generate cards: AI service is temporarily unavailable. Try again.",
           warnPartial: "Some cards could not be fetched due to API limits — started with available cards.",
           spBadge: "Mine / Twist",
@@ -1197,19 +1196,20 @@
       }
 
       async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        if (!AI_CONFIG.geminiApiKey) {
-          const err = new Error("Нет ключа Gemini");
+        if (!AI_CONFIG.proxyUrl) {
+          const err = new Error("Missing proxyUrl");
           err.code = "NO_KEYS";
           throw err;
         }
         const maxTokens = Math.max(2600, cardsCount * 220);
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
-        const res = await fetch(url, {
+        const res = await fetch(AI_CONFIG.proxyUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-            contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
+            provider: "gemini",
+            model: AI_CONFIG.geminiModel,
+            systemInstruction: SYSTEM_PROMPT,
+            prompt: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions),
             generationConfig: {
               responseMimeType: "application/json",
               temperature: 0.45,
@@ -1217,30 +1217,28 @@
             }
           })
         });
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const err = new Error(`Gemini HTTP ${res.status}`);
+          const err = new Error(data?.error || `Gemini HTTP ${res.status}`);
           err.status = res.status;
           throw err;
         }
-        const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         return parseAiCards(text, cardsCount);
       }
 
       async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        if (!AI_CONFIG.groqApiKey) {
-          const err = new Error("Нет ключа Groq");
+        if (!AI_CONFIG.proxyUrl) {
+          const err = new Error("Missing proxyUrl");
           err.code = "NO_KEYS";
           throw err;
         }
         const maxTokens = Math.max(2600, cardsCount * 220);
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        const res = await fetch(AI_CONFIG.proxyUrl, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${AI_CONFIG.groqApiKey}`
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            provider: "groq",
             model: AI_CONFIG.groqModel,
             temperature: 0.45,
             max_tokens: maxTokens,
@@ -1251,47 +1249,35 @@
             ]
           })
         });
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const err = new Error(`Groq HTTP ${res.status}`);
+          const err = new Error(data?.error || `Groq HTTP ${res.status}`);
           err.status = res.status;
           throw err;
         }
-        const data = await res.json();
         const text = data?.choices?.[0]?.message?.content || "";
         return parseAiCards(text, cardsCount);
       }
 
       async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        if (!AI_CONFIG.geminiApiKey && !AI_CONFIG.groqApiKey) {
-          const err = new Error("API keys missing");
-          err.code = "NO_KEYS";
-          throw err;
-        }
-
         let geminiErr = null;
-        if (AI_CONFIG.geminiApiKey) {
-          try {
-            return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-          } catch (err) {
-            geminiErr = err;
-            console.warn("Gemini не ответил, пробуем Groq:", err);
-          }
+        try {
+          return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+        } catch (err) {
+          geminiErr = err;
+          console.warn("Gemini через Worker не ответил, пробуем Groq:", err);
         }
 
-        if (AI_CONFIG.groqApiKey) {
-          try {
-            return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-          } catch (groqErr) {
-            if (groqErr?.status === 429 || geminiErr?.status === 429) {
-              const rateErr = new Error("HTTP 429");
-              rateErr.status = 429;
-              throw rateErr;
-            }
-            throw groqErr;
+        try {
+          return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
+        } catch (groqErr) {
+          if (groqErr?.status === 429 || geminiErr?.status === 429) {
+            const rateErr = new Error("HTTP 429");
+            rateErr.status = 429;
+            throw rateErr;
           }
+          throw groqErr;
         }
-
-        throw geminiErr;
       }
 
       async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
