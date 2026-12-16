@@ -772,33 +772,34 @@
 
       const DIFFICULTY_RULES = {
         normal: [
-          "УРОВЕНЬ: НОРМАЛЬНЫЙ ('normal').",
-          "Давай прямые, понятные и хорошо известные факты по теме — такие, которые легко узнать, без угадайки и без примитива вроде 'какого цвета предмет'.",
-          "Если тема про игру, фильм или вселенную — бери только точные канонические факты без смешивания с другими играми и без выдуманного лора."
+          "Уровень: 'normal' (обычные школьные знания).",
+          "Бери понятные базовые вещи из школьного уровня по теме — без сложной теории и без перегруза.",
+          "Избегай слишком детских вопросов-угадаек и вопросов, где ответ уже лежит в самом тексте вопроса.",
+          "Опирайся на привычные, проверенные факты и не смешивай разные сущности или миры в одном вопросе."
         ].join(" "),
         hard: [
-          "УРОВЕНЬ: СЛОЖНЫЙ ('hard').",
-          "Делай вопросы заметно сложнее нормального уровня за счёт точных деталей, конкретных фактов, связей внутри темы, хронологии или нюансов — чтобы без знания темы было сложно угадать.",
-          "ВАЖНО: НЕ пытайся придумать запредельно сложную дичь, редчайший мусор из ниоткуда или сухой академический язык. Сложность должна быть честной, живой и строго по 100% реальным/каноничным фактам."
+          "Уровень: 'hard' (чуть более продвинутые школьные знания).",
+          "Бери школьную базу чуть глубже обычного — точные детали, причинно-следственные связи или конкретные факты по теме, но без запредельной вузовской сложности и без выдуманных деталей.",
+          "Если в каком-то сложном вопросе есть хоть малейшая неуверенность в точности факта, спокойнее и надёжнее задать более простой и проверенный школьный вопрос, чем рисковать и ошибиться."
         ].join(" ")
       };
 
       const LANGUAGE_RULES = {
-        ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы сразу естественно на русском языке, без буквального перевода с других языков и без чужих слов без необходимости.",
-        uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni tabiiy, ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma — o'zbek tilining tabiiy gap tuzilishi va qo'shimchalaridan to'g'ri foydalan. Bir xil alifboda yoz (lotin alifbosida o', g' va tutuq belgisi/apostroflarni to'g'ri ishlat, bitta so'z ichida alifbolarni aralashtirma).",
-        en: "Response language: ENGLISH. Write natural, clear questions and answers directly in English without awkward literal translations."
+        ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы естественно на русском языке, без буквального калькирования с других языков.",
+        uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma, bir xil alifboda yoz.",
+        en: "Response language: ENGLISH. Write clear, natural questions and answers in English."
       };
 
       const SYSTEM_PROMPT = [
-        "Ты — строгий составитель вопросов для викторины SinfBattle AI.",
-        "На вход получаешь тему, число карточек N, уровень сложности (normal или hard) и язык (ru, uz или en).",
-        "ЖЁСТКИЕ ПРАВИЛА:",
-        "1. ТОЛЬКО ПРОВЕРЕННЫЕ, РЕАЛЬНЫЕ ФАКТЫ. Категорически запрещено выдумывать, додумывать, фантазировать, путать события/персонажей/миры или придумывать несуществующие факты ради количества карточек.",
-        "2. НИКАКИХ ПУСТЫХ КАРТОЧЕК И ЗАГЛУШЕК. У каждой карточки обязаны быть заполненные, осмысленные вопрос ('q') и точный ответ ('a'), не повторяющий вопрос и не содержащий спойлер ответа внутри вопроса.",
-        "3. Чётко различай 'normal' и 'hard', но не уходи в академическую заумь и не выдумывай сверхсложную дичь.",
-        "4. Отвечай СТРОГО валидным JSON без markdown-обёрток и комментариев:",
+        "Ты помогаешь составлять вопросы для школьной викторины SinfBattle AI.",
+        "На вход даются тема, число карточек N, уровень сложности ('normal' или 'hard') и язык ('ru', 'uz' или 'en').",
+        "Как лучше составлять карточки:",
+        "- Используй только реальные, проверенные факты. Если по сложному факту нет полной уверенности, лучше выбрать более простой проверенный факт по теме.",
+        "- Не придумывай факты из воздуха и не склеивай разные факты/авторов/понятия в один вопрос.",
+        "- Для каждой карточки заполни понятный вопрос ('q') и точный короткий ответ ('a'), чтобы ответ не повторял вопрос и не содержал спойлера внутри вопроса.",
+        "- Верни ровно N карточек в формате JSON без markdown-обёрток:",
         '{"cards":[{"q":"вопрос","a":"ответ","img":"короткий запрос на английском 1-3 слова или null"}]}',
-        '5. Поле "img": укажи короткий точный запрос на английском (1–3 слова, например "Lordaeron", "Roman Empire", "Eiffel Tower") только если конкретный образ уместен и не спойлерит ответ; иначе ставь null.'
+        "- Поле 'img': короткий запрос на английском (1–3 слова) только если конкретный визуальный образ уместен и не спойлерит ответ; иначе null."
       ].join("\n");
 
       const I18N = {
@@ -825,10 +826,10 @@
           errGeneric: "Не удалось сгенерировать карточки: сервер ИИ временно недоступен. Попробуй ещё раз.",
           warnPartial: "Часть карточек не удалось догрузить из-за ограничений API — игра запущена с доступным набором.",
           spBadge: "Мина / Сюрприз",
-          spTake10Title: "Забрать 10 баллов",
-          spTake10Desc: (teamName, targetName) => `${teamName} забирает 10 баллов у команды «${targetName}».`,
+          spTake10Title: "Забрать баллы",
+          spTake10Desc: (teamName, targetName, amount) => `${teamName} забирает ${amount} очк. у команды «${targetName}».`,
           spGive10Title: "Отдать 10 баллов",
-          spGive10Desc: (teamName, targetName) => `${teamName} отдаёт 10 баллов команде «${targetName}».`,
+          spGive10Desc: (teamName, targetName) => `${teamName} отдаёт до 10 баллов команде «${targetName}».`,
           spSwapTitle: "Обмен баллами",
           spSwapDesc: (teamName, targetName) => `${teamName} меняется баллами с командой «${targetName}».`,
           spFirstTitle: "На 1-е место",
@@ -859,10 +860,10 @@
           errGeneric: "Kartochkalarni yaratib bo'lmadi: AI serveri vaqtincha javob bermayapti.",
           warnPartial: "API cheklovi sababli kartochkalarning bir qismi yuklandi — mavjud to'plam bilan boshlandi.",
           spBadge: "Mina / Kutilmagan holat",
-          spTake10Title: "10 ball olish",
-          spTake10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasidan 10 ball oladi.`,
+          spTake10Title: "Ball olish",
+          spTake10Desc: (teamName, targetName, amount) => `${teamName} «${targetName}» jamoasidan ${amount} ball oladi.`,
           spGive10Title: "10 ball berish",
-          spGive10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasiga 10 ball beradi.`,
+          spGive10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasiga 10 ballgacha beradi.`,
           spSwapTitle: "Ball almashish",
           spSwapDesc: (teamName, targetName) => `${teamName} «${targetName}» jamoasi bilan ball almashadi.`,
           spFirstTitle: "1-o'ringa chiqish",
@@ -893,10 +894,10 @@
           errGeneric: "Could not generate cards: AI service is temporarily unavailable. Try again.",
           warnPartial: "Some cards could not be fetched due to API limits — started with available cards.",
           spBadge: "Mine / Twist",
-          spTake10Title: "Steal 10 points",
-          spTake10Desc: (teamName, targetName) => `${teamName} takes 10 points from "${targetName}".`,
+          spTake10Title: "Steal points",
+          spTake10Desc: (teamName, targetName, amount) => `${teamName} takes ${amount} pts from "${targetName}".`,
           spGive10Title: "Give 10 points",
-          spGive10Desc: (teamName, targetName) => `${teamName} gives 10 points to "${targetName}".`,
+          spGive10Desc: (teamName, targetName) => `${teamName} gives up to 10 points to "${targetName}".`,
           spSwapTitle: "Swap points",
           spSwapDesc: (teamName, targetName) => `${teamName} swaps points with "${targetName}".`,
           spFirstTitle: "Go to 1st place",
@@ -1044,7 +1045,7 @@
           return Math.max(0, baseLow - 10);
         }
         if (effect === "take10") {
-          return cur + 10;
+          return targetIdx != null ? cur + Math.min(10, opp) : cur + 10;
         }
         if (effect === "give10") {
           return Math.max(0, cur - 10);
@@ -1103,7 +1104,7 @@
         if (!q || !a) return false;
         const cleanQ = String(q).replace(/\s+/g, " ").trim();
         const cleanA = String(a).replace(/\s+/g, " ").trim();
-        if (cleanQ.length < 10 || cleanA.length < 1) return false;
+        if (cleanQ.length < 8 || cleanA.length < 1) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanQ)) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanA)) return false;
         if (cleanQ.toLowerCase() === cleanA.toLowerCase()) return false;
@@ -1182,15 +1183,15 @@
         const diffRule = DIFFICULTY_RULES[safeDiff];
         const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
         const lines = [
-          `Тема: "${topic || "общие знания и эрудиция"}"`,
-          `Число карточек N: ${cardsCount} (верни ровно ${cardsCount} уникальных карточек)`,
+          `Тема: "${topic || "общие школьные знания"}"`,
+          `Нужно карточек: ${cardsCount}`,
           `Уровень сложности: ${safeDiff}`,
           `Язык: ${lang}`,
           diffRule,
           langRule
         ];
         if (avoidQuestions.length) {
-          lines.push(`Не повторяй эти вопросы: ${avoidQuestions.slice(-24).join(" | ")}`);
+          lines.push(`Уже есть такие вопросы, сделай другие по той же теме: ${avoidQuestions.slice(-28).join(" | ")}`);
         }
         return lines.join("\n");
       }
@@ -1201,7 +1202,7 @@
           err.code = "NO_KEYS";
           throw err;
         }
-        const maxTokens = Math.max(2400, cardsCount * 210);
+        const maxTokens = Math.max(2600, cardsCount * 220);
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AI_CONFIG.geminiModel)}:generateContent?key=${encodeURIComponent(AI_CONFIG.geminiApiKey)}`;
         const res = await fetch(url, {
           method: "POST",
@@ -1211,7 +1212,7 @@
             contents: [{ role: "user", parts: [{ text: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }] }],
             generationConfig: {
               responseMimeType: "application/json",
-              temperature: 0.35,
+              temperature: 0.45,
               maxOutputTokens: maxTokens
             }
           })
@@ -1232,7 +1233,7 @@
           err.code = "NO_KEYS";
           throw err;
         }
-        const maxTokens = Math.max(2400, cardsCount * 210);
+        const maxTokens = Math.max(2600, cardsCount * 220);
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
@@ -1241,7 +1242,7 @@
           },
           body: JSON.stringify({
             model: AI_CONFIG.groqModel,
-            temperature: 0.35,
+            temperature: 0.45,
             max_tokens: maxTokens,
             response_format: { type: "json_object" },
             messages: [
@@ -1306,15 +1307,29 @@
           }
         };
 
-        const firstBatch = await fetchBatchWithFallback(topic, cardsCount, lang, difficulty, []);
-        addUnique(firstBatch);
+        const initialAsk = cardsCount >= 24 ? 12 : Math.min(cardsCount, 12);
+        try {
+          const firstBatch = await fetchBatchWithFallback(topic, initialAsk, lang, difficulty, []);
+          addUnique(firstBatch);
+        } catch (firstErr) {
+          if (cardsCount >= 24) {
+            try {
+              const smallBatch = await fetchBatchWithFallback(topic, 8, lang, difficulty, []);
+              addUnique(smallBatch);
+            } catch {
+              throw firstErr;
+            }
+          } else {
+            throw firstErr;
+          }
+        }
 
         let attempts = 0;
         let partialWarning = false;
-        while (collected.length < cardsCount && attempts < 4) {
+        while (collected.length < cardsCount && attempts < 7) {
           attempts += 1;
           const missing = cardsCount - collected.length;
-          const askCount = Math.min(cardsCount, missing + 6);
+          const askCount = Math.min(12, missing + 4);
           try {
             const extraBatch = await fetchBatchWithFallback(
               topic,
@@ -1760,12 +1775,14 @@
         const others = getOtherTeamIndices(activeIdx);
         const chosenTarget = state.selectedTarget != null ? state.selectedTarget : (others[0] ?? null);
         const oppName = chosenTarget != null ? teamName(chosenTarget) : curName;
+        const oppScore = chosenTarget != null ? (state.scores[chosenTarget] ?? 0) : 10;
+        const stealAmount = Math.min(10, oppScore);
 
         let title = "";
         let desc = "";
         if (effect === "take10") {
           title = tr.spTake10Title;
-          desc = tr.spTake10Desc(curName, oppName);
+          desc = tr.spTake10Desc(curName, oppName, stealAmount);
         } else if (effect === "give10") {
           title = tr.spGive10Title;
           desc = tr.spGive10Desc(curName, oppName);
@@ -1840,19 +1857,24 @@
 
         const cardData = state.cards[num - 1];
         if (!isValidCardPair(cardData?.q, cardData?.a)) {
-          state.used.push(num);
-          renderGrid();
-          return;
+          const fallbackCard = state.cards.find(c => isValidCardPair(c?.q, c?.a));
+          if (!fallbackCard) {
+            state.used.push(num);
+            renderGrid();
+            return;
+          }
+          state.cards[num - 1] = { ...fallbackCard };
         }
+        const safeCard = state.cards[num - 1];
         el("targetPickRow").style.display = "none";
         el("targetPickRow").innerHTML = "";
         el("applySpecialBtn").style.display = "none";
-        el("qText").textContent = cardData.q;
-        el("aText").textContent = cardData.a;
+        el("qText").textContent = safeCard.q;
+        el("aText").textContent = safeCard.a;
         el("nextBtn").style.display = "inline-block";
         openModal("qModalBackdrop");
-        if (cardData.img) {
-          loadCardMedia(cardData.img);
+        if (safeCard.img) {
+          loadCardMedia(safeCard.img);
         }
       }
 
