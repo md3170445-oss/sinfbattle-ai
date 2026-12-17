@@ -168,11 +168,10 @@
     .send-btn:active { transform: scale(0.95); }
     .send-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
-    /* Fixed-height calm loader slot so layout below never jumps */
     .loader-slot {
       width: 100%;
       max-width: 620px;
-      min-height: 44px;
+      min-height: 46px;
       margin-top: 12px;
       display: flex;
       align-items: center;
@@ -188,6 +187,7 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       box-shadow: var(--shadow-sm);
+      max-width: 100%;
     }
     .loader-pill.active {
       display: inline-flex;
@@ -196,7 +196,7 @@
 
     .morph-stage {
       position: relative;
-      width: 58px;
+      width: 64px;
       height: 24px;
       flex-shrink: 0;
     }
@@ -211,9 +211,9 @@
       background: var(--blue);
       transform: translate(-50%, -50%);
       transition:
-        width 360ms var(--ease),
-        height 360ms var(--ease),
-        border-radius 360ms var(--ease),
+        width 340ms var(--ease),
+        height 340ms var(--ease),
+        border-radius 340ms var(--ease),
         background-color 300ms var(--ease),
         opacity 240ms var(--ease);
     }
@@ -221,7 +221,7 @@
       animation: dotTapBounce 420ms var(--ease);
     }
     .morph-dot.is-bar {
-      width: 12px;
+      width: 11px;
       height: 5px;
       border-radius: 999px;
       background: var(--blue-dark);
@@ -238,7 +238,7 @@
       font-weight: 500;
       color: var(--muted);
       letter-spacing: -0.01em;
-      white-space: nowrap;
+      line-height: 1.3;
     }
 
     .status-banner {
@@ -1147,13 +1147,12 @@
       let fxTimer = null;
       let audioCtx = null;
 
-      /* ---------- 4-Dot Morphing Loader (circle -> row + tap-tap-tap -> bar -> circle) ---------- */
       let loaderRaf = null;
       let loaderHopTimer = null;
       let loaderPhaseTimer = null;
       let loaderActive = false;
       let loaderStartTime = 0;
-      let loaderMode = "circle"; // "circle" | "row" | "bar"
+      let loaderMode = "circle";
 
       const el = (id) => document.getElementById(id);
       function t() { return I18N[state.lang] || I18N.ru; }
@@ -1192,7 +1191,7 @@
           const rowX = (idx - 1.5) * 14;
           const rowY = 0;
 
-          const barX = (idx - 1.5) * 14;
+          const barX = (idx - 1.5) * 9.5;
           const barY = 0;
 
           let x = circleX;
@@ -1280,7 +1279,6 @@
         });
       }
 
-      /* ---------- Web Audio API (короткие небесячие звуки) ---------- */
       function getAudioContext() {
         if (!state.soundEnabled) return null;
         const Ctx = window.AudioContext || window.webkitAudioContext;
