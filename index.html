@@ -883,7 +883,7 @@
         "- Один из элементов 'opts' должен соответствовать ответу 'a', а остальные три — правдоподобные дистракторы той же тематики.",
         "- Верни ровно N карточек в формате JSON без markdown-обёрток:",
         '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"короткий запрос на английском 1-3 слова или null"}]}',
-        "- Поле 'img': короткий запрос на английском (1–3 слова) только если конкретный визуальный образ уместен и не спойлерит ответ; иначе null."
+        "- Поле 'img': короткий запрос на английском (1–3 слова) по конкретному объекту, месту, прибору или явлению, если иллюстрация уместна для школьного вопроса и не спойлерит ответ; если вопрос чисто абстрактный или нет уверенности в точном совпадении — ставь null."
       ].join("\n");
 
       const I18N = {
@@ -1074,7 +1074,7 @@
         return audioCtx;
       }
 
-      function playTone(freq, duration, type = "sine", delay = 0, peakGain = 0.06, endFreq = null) {
+      function playTone(freq, duration, type = "sine", delay = 0, peakGain = 0.11, endFreq = null) {
         const ctx = getAudioContext();
         if (!ctx) return;
         const now = ctx.currentTime + delay;
@@ -1095,23 +1095,27 @@
       }
 
       function sfxOpenCard() {
-        playTone(420, 0.085, "sine", 0, 0.045, 540);
+        playTone(420, 0.085, "sine", 0, 0.08, 540);
+      }
+
+      function sfxShowOptions() {
+        playTone(480, 0.075, "triangle", 0, 0.08, 600);
       }
 
       function sfxCorrect() {
-        playTone(523.25, 0.11, "triangle", 0, 0.065);
-        playTone(659.25, 0.16, "triangle", 0.085, 0.07);
+        playTone(523.25, 0.11, "triangle", 0, 0.11);
+        playTone(659.25, 0.16, "triangle", 0.085, 0.12);
       }
 
       function sfxWrong() {
-        playTone(230, 0.14, "sine", 0, 0.06, 175);
+        playTone(230, 0.15, "sine", 0, 0.11, 170);
       }
 
       function sfxWinner() {
         const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((n, idx) => {
           const isLast = idx === notes.length - 1;
-          playTone(n, isLast ? 0.32 : 0.12, "triangle", idx * 0.09, isLast ? 0.075 : 0.055);
+          playTone(n, isLast ? 0.32 : 0.12, "triangle", idx * 0.09, isLast ? 0.13 : 0.09);
         });
       }
 
@@ -1292,8 +1296,11 @@
 
       function sanitizeImageQuery(rawImg) {
         if (rawImg === null || rawImg === undefined) return null;
-        const str = String(rawImg).trim();
-        if (!str || /^(null|none|n\/a|undefined|-)$/i.test(str)) return null;
+        const str = String(rawImg)
+          .replace(/[^\w\s-]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!str || /^(null|none|n\/a|undefined|-|image|photo|picture)$/i.test(str)) return null;
         if (str.length < 2 || str.length > 60) return null;
         return str;
       }
@@ -1632,7 +1639,7 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 3500);
         try {
-          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) return null;
           const data = await res.json();
@@ -1652,7 +1659,7 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 3500);
         try {
-          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=2&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) return null;
           const data = await res.json();
@@ -1670,17 +1677,35 @@
         }
       }
 
+      function buildFallbackImageQueries(query) {
+        const queries = [query];
+        const words = query.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          queries.push(words.slice(0, 2).join(" "));
+          queries.push(words[0]);
+        }
+        return [...new Set(queries)];
+      }
+
       async function resolveWikimediaImage(query) {
         const clean = sanitizeImageQuery(query);
         if (!clean) return null;
         if (imageCache.has(clean)) return imageCache.get(clean);
 
-        let src = await searchWikipediaThumb(clean);
-        if (!src) {
-          src = await searchCommonsThumb(clean);
+        const candidates = buildFallbackImageQueries(clean);
+        for (const candidate of candidates) {
+          let src = await searchWikipediaThumb(candidate);
+          if (!src) {
+            src = await searchCommonsThumb(candidate);
+          }
+          if (src) {
+            imageCache.set(clean, src);
+            return src;
+          }
         }
-        imageCache.set(clean, src || null);
-        return src || null;
+
+        imageCache.set(clean, null);
+        return null;
       }
 
       function hideCardMedia() {
@@ -2161,6 +2186,7 @@
       el("showOptsBtn").addEventListener("click", () => {
         const card = state.cards[(state.activeCard ?? 1) - 1];
         if (!card) return;
+        sfxShowOptions();
         const letters = ["A", "B", "C", "D"];
         const box = el("optionsBox");
         box.innerHTML = "";
@@ -2209,12 +2235,6 @@
         const ansEl = el("aText");
         ansEl.className = "answer-box visible " + (isRight ? "verdict-ok" : "verdict-bad");
         ansEl.textContent = `${isRight ? tr.verdictRight : tr.verdictWrong} ${tr.rightAnswerPrefix} ${card.a}`;
-
-        if (isRight) {
-          sfxCorrect();
-        } else {
-          sfxWrong();
-        }
 
         el("checkOptBtn").style.display = "none";
         el("judgeRow").classList.add("visible");
@@ -2297,10 +2317,8 @@
 
         if (isCorrect) {
           state.scores[state.turn] = (state.scores[state.turn] || 0) + 10;
-          if (state.optionsMode === "open") {
-            sfxCorrect();
-          }
-        } else if (state.optionsMode === "open") {
+          sfxCorrect();
+        } else {
           sfxWrong();
         }
 
