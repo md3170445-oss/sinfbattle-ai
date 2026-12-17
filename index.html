@@ -185,7 +185,7 @@
     }
     .status-close:hover { opacity: 1; }
 
-    .controls-row { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+    .controls-row { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 720px; }
     .seg-group {
       display: inline-flex; padding: 4px; border-radius: 14px;
       background: #f8fafc; border: 1px solid var(--border); box-shadow: var(--shadow-sm); gap: 4px;
@@ -320,13 +320,76 @@
     .modal-backdrop.open { display: flex; opacity: 1; }
 
     .modal {
-      position: relative; z-index: 2; width: 100%; max-width: 520px;
+      position: relative; z-index: 2; width: 100%; max-width: 540px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 28px 26px 24px; box-shadow: var(--shadow-lg);
+      padding: 24px 24px 22px; box-shadow: var(--shadow-lg);
       transform: translateY(20px) scale(0.92); opacity: 0;
       transition: transform 340ms var(--ease), opacity 260ms var(--ease);
     }
     .modal-backdrop.open .modal { transform: translateY(0) scale(1); opacity: 1; }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-back-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .btn-back-card:hover { background: #eef2f7; transform: translateY(-1px); }
+
+    .options-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      animation: fadeStep 220ms var(--ease);
+    }
+    .options-box.visible { display: flex; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 160ms var(--ease);
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: var(--blue-soft);
+    }
+    .opt-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+    }
+    .opt-btn.opt-right {
+      border-color: var(--ok);
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .opt-btn.opt-wrong {
+      border-color: var(--bad);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
 
     .target-pick-row {
       margin-top: 14px;
@@ -421,7 +484,7 @@
     .confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
     .modal-backdrop.open .confetti-canvas { display: block; }
 
-    .modal-num { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .modal-num { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; }
 
     .card-media {
       display: none;
@@ -430,35 +493,38 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: #f8fafc;
-      max-height: 210px;
+      max-height: 200px;
       align-items: center;
       justify-content: center;
     }
     .card-media.visible { display: flex; animation: fadeStep 240ms var(--ease); }
     .card-media img {
       width: 100%;
-      max-height: 210px;
+      max-height: 200px;
       object-fit: cover;
       display: block;
     }
 
-    .modal-box { min-height: 84px; padding: 18px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
-    .answer-box { margin-top: 12px; padding: 16px 18px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 17px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
+    .modal-box { min-height: 76px; padding: 16px 18px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
+    .answer-box { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 16px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
     .answer-box.visible { display: block; }
+    .answer-box.verdict-ok { background: #dcfce7; border-color: #86efac; color: #14532d; }
+    .answer-box.verdict-bad { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
 
     @keyframes fadeStep {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .modal-actions { margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions { margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
     .btn {
       border: none; border-radius: 14px; padding: 12px 20px; font-size: 15px; font-weight: 600;
       cursor: pointer; box-shadow: var(--shadow-sm);
       transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 180ms var(--ease);
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-ok      { background: var(--ok); color: #fff; flex: 1; }
     .btn-bad     { background: var(--bad); color: #fff; flex: 1; }
@@ -710,6 +776,18 @@
           <button class="seg-btn active" id="diffNormalBtn" data-diff="normal">Нормальный</button>
           <button class="seg-btn" id="diffHardBtn" data-diff="hard">Сложный</button>
         </div>
+        <div class="seg-group" id="optionsModeGroup">
+          <button class="seg-btn active" id="modeMcqBtn" data-optmode="mcq">С вариантами</button>
+          <button class="seg-btn" id="modeOpenBtn" data-optmode="open">Без вариантов</button>
+        </div>
+        <div class="seg-group" id="minesGroup">
+          <button class="seg-btn active" id="minesOnBtn" data-mines="on">Мины: Вкл</button>
+          <button class="seg-btn" id="minesOffBtn" data-mines="off">Мины: Выкл</button>
+        </div>
+        <div class="seg-group" id="soundGroup">
+          <button class="seg-btn active" id="soundOnBtn" data-sound="on">Звук: Вкл</button>
+          <button class="seg-btn" id="soundOffBtn" data-sound="off">Звук: Выкл</button>
+        </div>
       </div>
     </section>
 
@@ -721,14 +799,20 @@
 
   <div class="modal-backdrop" id="qModalBackdrop">
     <div class="modal" id="qModal">
-      <div class="modal-num" id="qNum">#1</div>
+      <div class="modal-top">
+        <div class="modal-num" id="qNum">#1</div>
+        <button class="btn-back-card" id="backCardBtn" type="button">← Назад</button>
+      </div>
       <div class="card-media" id="qMedia">
         <img id="qImg" alt="" loading="lazy" />
       </div>
       <div class="modal-box" id="qText"></div>
+      <div class="options-box" id="optionsBox"></div>
       <div class="target-pick-row" id="targetPickRow" style="display:none;"></div>
       <div class="answer-box" id="aText"></div>
       <div class="modal-actions">
+        <button class="btn btn-primary" id="showOptsBtn" style="display:none;">Показать варианты</button>
+        <button class="btn btn-primary" id="checkOptBtn" style="display:none;" disabled>Проверить</button>
         <button class="btn btn-primary" id="nextBtn">Далее</button>
         <button class="btn btn-primary" id="applySpecialBtn" style="display:none;">Применить</button>
         <div class="judge-row" id="judgeRow">
@@ -784,9 +868,9 @@
       };
 
       const LANGUAGE_RULES = {
-        ru: "Язык ответа: РУССКИЙ. Пиши вопросы и ответы естественно на русском языке, без буквального калькирования с других языков.",
-        uz: "Javob tili: O'ZBEK TILI. Savol va javoblarni ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma, bir xil alifboda yoz.",
-        en: "Response language: ENGLISH. Write clear, natural questions and answers in English."
+        ru: "Язык ответа: РУССКИЙ. Пиши вопросы, варианты и ответы естественно на русском языке, без буквального калькирования с других языков.",
+        uz: "Javob tili: O'ZBEK TILI. Savol, variant va javoblarni ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma, bir xil alifboda yoz.",
+        en: "Response language: ENGLISH. Write clear, natural questions, options, and answers in English."
       };
 
       const SYSTEM_PROMPT = [
@@ -795,9 +879,10 @@
         "Как лучше составлять карточки:",
         "- Используй только реальные, проверенные факты. Если по сложному факту нет полной уверенности, лучше выбрать более простой проверенный факт по теме.",
         "- Не придумывай факты из воздуха и не склеивай разные факты/авторов/понятия в один вопрос.",
-        "- Для каждой карточки заполни понятный вопрос ('q') и точный короткий ответ ('a'), чтобы ответ не повторял вопрос и не содержал спойлера внутри вопроса.",
+        "- Для каждой карточки заполни понятный вопрос ('q'), точный короткий ответ ('a'), массив ровно из 4 неповторяющихся вариантов ответа ('opts') и индекс правильного варианта ('correct': 0, 1, 2 или 3).",
+        "- Один из элементов 'opts' должен соответствовать ответу 'a', а остальные три — правдоподобные дистракторы той же тематики.",
         "- Верни ровно N карточек в формате JSON без markdown-обёрток:",
-        '{"cards":[{"q":"вопрос","a":"ответ","img":"короткий запрос на английском 1-3 слова или null"}]}',
+        '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"короткий запрос на английском 1-3 слова или null"}]}',
         "- Поле 'img': короткий запрос на английском (1–3 слова) только если конкретный визуальный образ уместен и не спойлерит ответ; иначе null."
       ].join("\n");
 
@@ -808,9 +893,15 @@
           saved: "Сохранённые",
           team: "Команда",
           next: "Далее",
+          showOpts: "Показать варианты",
+          checkOpt: "Проверить",
+          backCard: "← Назад",
           apply: "Применить",
           correct: "Верно",
           wrong: "Неверно",
+          verdictRight: "Верно!",
+          verdictWrong: "Неверно!",
+          rightAnswerPrefix: "Правильный ответ:",
           winner: "Победитель",
           draw: "Ничья",
           pts: "очк.",
@@ -818,12 +909,19 @@
           open: "Открыть",
           diffNormal: "Нормальный",
           diffHard: "Сложный",
+          modeMcq: "С вариантами",
+          modeOpen: "Без вариантов",
+          minesOn: "Мины: Вкл",
+          minesOff: "Мины: Выкл",
+          soundOn: "Звук: Вкл",
+          soundOff: "Звук: Выкл",
           errNoKeys: "Не настроены секреты API-ключей (GEMINI_API_KEY / GROQ_API_KEY) в Cloudflare Worker.",
           errOffline: "Нет подключения к интернету. Проверь сеть и попробуй снова.",
-          errRateLimit: "Лимит запросов к ИИ исчерпан (ошибка 429). Подожди минуту и повтори попытку.",
-          errAuth: "Ошибка авторизации API-ключа на сервере. Проверь ключи в настройках Worker.",
-          errGeneric: "Не удалось сгенерировать карточки: сервер ИИ временно недоступен. Попробуй ещё раз.",
-          warnPartial: "Часть карточек не удалось догрузить из-за ограничений API — игра запущена с доступным набором.",
+          errRateLimit: "Превышен лимит запросов к ИИ (HTTP 429). Подожди немного и попробуй снова.",
+          errAuth: "Ошибка авторизации API-ключа на сервере (401/403). Проверь ключи в настройках Worker.",
+          errWorker: "Ошибка прокси/сервера ИИ. Проверь работу Cloudflare Worker и доступность моделей.",
+          errGeneric: "Не удалось сгенерировать карточки: ответ ИИ не прошёл проверку или сервер недоступен.",
+          warnPartial: "Часть карточек не удалось догрузить — игра запущена с доступным набором.",
           spBadge: "Мина / Сюрприз",
           spTake10Title: "Забрать баллы",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} забирает ${amount} очк. у команды «${targetName}».`,
@@ -842,9 +940,15 @@
           saved: "Saqlanganlar",
           team: "Jamoa",
           next: "Keyingi",
+          showOpts: "Variantlarni ko'rsatish",
+          checkOpt: "Tekshirish",
+          backCard: "← Ortga",
           apply: "Qo'llash",
           correct: "To'g'ri",
           wrong: "Noto'g'ri",
+          verdictRight: "To'g'ri!",
+          verdictWrong: "Noto'g'ri!",
+          rightAnswerPrefix: "To'g'ri javob:",
           winner: "G'olib",
           draw: "Durang",
           pts: "ball",
@@ -852,12 +956,19 @@
           open: "Ochish",
           diffNormal: "Oddiy",
           diffHard: "Qiyin",
-          errNoKeys: "Cloudflare Worker sozlamalarida API kalitlari (GEMINI_API_KEY / GROQ_API_KEY) kiritilmagan.",
+          modeMcq: "Variantli",
+          modeOpen: "Variantsiz",
+          minesOn: "Minalar: Yoniq",
+          minesOff: "Minalar: O'chiq",
+          soundOn: "Ovoz: Yoniq",
+          soundOff: "Ovoz: O'chiq",
+          errNoKeys: "Cloudflare Worker sozlamalarida API kalitlari kiritilmagan.",
           errOffline: "Internet aloqasi yo'q. Tarmoqni tekshirib qayta urinib ko'ring.",
-          errRateLimit: "AI so'rovlar limiti tugadi (429 xatosi). Bir daqiqa kutib qayta urinib ko'ring.",
-          errAuth: "Serverdagi API kaliti noto'g'ri yoki eskirgan. Worker sozlamalarini tekshiring.",
-          errGeneric: "Kartochkalarni yaratib bo'lmadi: AI serveri vaqtincha javob bermayapti.",
-          warnPartial: "API cheklovi sababli kartochkalarning bir qismi yuklandi — mavjud to'plam bilan boshlandi.",
+          errRateLimit: "AI so'rovlar limiti tugadi (429). Biroz kutib qayta urinib ko'ring.",
+          errAuth: "Serverdagi API kaliti xatosi (401/403). Worker sozlamalarini tekshiring.",
+          errWorker: "AI proksi/server xatosi. Cloudflare Worker holatini tekshiring.",
+          errGeneric: "Kartochkalarni yaratib bo'lmadi: AI javobi noto'g'ri yoki xizmat vaqtincha ishlamayapti.",
+          warnPartial: "Ba'zi kartochkalar yuklanmadi — mavjud to'plam bilan boshlandi.",
           spBadge: "Mina / Kutilmagan holat",
           spTake10Title: "Ball olish",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} «${targetName}» jamoasidan ${amount} ball oladi.`,
@@ -876,9 +987,15 @@
           saved: "Saved",
           team: "Team",
           next: "Next",
+          showOpts: "Show options",
+          checkOpt: "Check",
+          backCard: "← Back",
           apply: "Apply",
           correct: "Correct",
           wrong: "Incorrect",
+          verdictRight: "Correct!",
+          verdictWrong: "Incorrect!",
+          rightAnswerPrefix: "Correct answer:",
           winner: "Winner",
           draw: "Draw",
           pts: "pts",
@@ -886,12 +1003,19 @@
           open: "Open",
           diffNormal: "Normal",
           diffHard: "Hard",
+          modeMcq: "With options",
+          modeOpen: "No options",
+          minesOn: "Mines: On",
+          minesOff: "Mines: Off",
+          soundOn: "Sound: On",
+          soundOff: "Sound: Off",
           errNoKeys: "API secrets (GEMINI_API_KEY / GROQ_API_KEY) are missing in Cloudflare Worker.",
           errOffline: "No internet connection. Check your network and try again.",
-          errRateLimit: "AI rate limit reached (HTTP 429). Wait a minute and try again.",
-          errAuth: "Invalid or expired API key on the server. Check your Worker secrets.",
-          errGeneric: "Could not generate cards: AI service is temporarily unavailable. Try again.",
-          warnPartial: "Some cards could not be fetched due to API limits — started with available cards.",
+          errRateLimit: "AI rate limit reached (HTTP 429). Wait a moment and try again.",
+          errAuth: "Server API key authorization failed (401/403). Check Worker secrets.",
+          errWorker: "AI proxy/server error. Check Cloudflare Worker response and models.",
+          errGeneric: "Could not generate cards: AI output was invalid or service is temporarily unavailable.",
+          warnPartial: "Some cards could not be fetched — started with the available set.",
           spBadge: "Mine / Twist",
           spTake10Title: "Steal points",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} takes ${amount} pts from "${targetName}".`,
@@ -906,7 +1030,7 @@
         }
       };
 
-      const STORAGE_KEY = "sinfbattle_saved_v2";
+      const STORAGE_KEY = "sinfbattle_saved_v3";
       const imageCache = new Map();
       let activeImageToken = 0;
 
@@ -915,20 +1039,81 @@
         teamsCount: 2,
         cardsCount: 24,
         difficulty: "normal",
+        optionsMode: "mcq",
+        minesEnabled: true,
+        soundEnabled: true,
         topic: "",
         scores: [0, 0],
         turn: 0,
         used: [],
         activeCard: null,
         selectedTarget: null,
+        selectedOptionIdx: null,
         specials: {},
         cards: []
       };
 
       let fxTimer = null;
+      let audioCtx = null;
+
       const el = (id) => document.getElementById(id);
       function t() { return I18N[state.lang] || I18N.ru; }
       function teamName(idx) { return `${t().team} ${idx + 1}`; }
+
+      /* ---------- Web Audio API (короткие небесячие звуки) ---------- */
+      function getAudioContext() {
+        if (!state.soundEnabled) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = "sine", delay = 0, peakGain = 0.06, endFreq = null) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function sfxOpenCard() {
+        playTone(420, 0.085, "sine", 0, 0.045, 540);
+      }
+
+      function sfxCorrect() {
+        playTone(523.25, 0.11, "triangle", 0, 0.065);
+        playTone(659.25, 0.16, "triangle", 0.085, 0.07);
+      }
+
+      function sfxWrong() {
+        playTone(230, 0.14, "sine", 0, 0.06, 175);
+      }
+
+      function sfxWinner() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          const isLast = idx === notes.length - 1;
+          playTone(n, isLast ? 0.32 : 0.12, "triangle", idx * 0.09, isLast ? 0.075 : 0.055);
+        });
+      }
 
       function showStatus(message, type = "error") {
         const banner = el("statusBanner");
@@ -948,14 +1133,17 @@
         if (typeof navigator !== "undefined" && navigator.onLine === false) {
           return tr.errOffline;
         }
-        const status = err?.status || 0;
+        const status = Number(err?.status || 0);
         const msg = String(err?.message || "");
         if (err?.code === "NO_KEYS") return tr.errNoKeys;
-        if (status === 429 || /\b429\b|rate.?limit|quota|too many requests/i.test(msg)) {
+        if (status === 429 || /\b429\b|rate.?limit|quota|too many requests|resource_exhausted/i.test(msg)) {
           return tr.errRateLimit;
         }
-        if (status === 401 || status === 403 || /\b(401|403)\b|api.?key|unauthorized|forbidden/i.test(msg)) {
+        if (status === 401 || status === 403 || /\b(401|403)\b|api.?key|unauthorized|forbidden|invalid.*key/i.test(msg)) {
           return tr.errAuth;
+        }
+        if (status >= 500 || /worker|proxy|upstream|bad gateway|gateway timeout/i.test(msg)) {
+          return tr.errWorker;
         }
         if (err?.name === "TypeError" || /failed to fetch|network|load failed/i.test(msg)) {
           return tr.errOffline;
@@ -970,11 +1158,21 @@
         el("savedLabel").textContent = tr.saved;
         el("savedModalTitle").textContent = tr.saved;
         el("nextBtn").textContent = tr.next;
+        el("showOptsBtn").textContent = tr.showOpts;
+        el("checkOptBtn").textContent = tr.checkOpt;
+        el("backCardBtn").textContent = tr.backCard;
         el("applySpecialBtn").textContent = tr.apply;
         el("correctBtn").textContent = tr.correct;
         el("wrongBtn").textContent = tr.wrong;
         el("diffNormalBtn").textContent = tr.diffNormal;
         el("diffHardBtn").textContent = tr.diffHard;
+        el("modeMcqBtn").textContent = tr.modeMcq;
+        el("modeOpenBtn").textContent = tr.modeOpen;
+        el("minesOnBtn").textContent = tr.minesOn;
+        el("minesOffBtn").textContent = tr.minesOff;
+        el("soundOnBtn").textContent = tr.soundOn;
+        el("soundOffBtn").textContent = tr.soundOff;
+
         document.querySelectorAll(".lang-opt").forEach(btn => {
           btn.classList.toggle("active", btn.dataset.lang === state.lang);
         });
@@ -982,7 +1180,8 @@
         updateSavedBadge();
       }
 
-      function buildSpecialsMap(cardsCount, teamsCount) {
+      function buildSpecialsMap(cardsCount, teamsCount, minesEnabled = true) {
+        if (!minesEnabled) return {};
         const totalSpecials = cardsCount === 16 ? 4 : 6;
         const lightCount = totalSpecials / 2;
         const heavyCount = totalSpecials / 2;
@@ -1103,19 +1302,97 @@
         if (!q || !a) return false;
         const cleanQ = String(q).replace(/\s+/g, " ").trim();
         const cleanA = String(a).replace(/\s+/g, " ").trim();
-        if (cleanQ.length < 8 || cleanA.length < 1) return false;
+        if (cleanQ.length < 6 || cleanA.length < 1) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanQ)) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanA)) return false;
         if (cleanQ.toLowerCase() === cleanA.toLowerCase()) return false;
         return true;
       }
 
-      function normalizeCardItem(item) {
+      function buildFallbackOptions(answer, topic) {
+        const cleanAns = String(answer || "").trim();
+        const baseTopic = String(topic || "вариант").trim();
+        const distractors = [
+          `${baseTopic} — альтернатива А`,
+          `${baseTopic} — альтернатива Б`,
+          `${baseTopic} — альтернатива В`
+        ].filter(d => d.toLowerCase() !== cleanAns.toLowerCase());
+        const opts = [cleanAns, ...distractors.slice(0, 3)];
+        while (opts.length < 4) {
+          opts.push(`Вариант ${opts.length + 1}`);
+        }
+        return { opts, correct: 0 };
+      }
+
+      function normalizeOptions(rawOpts, rawCorrect, answer, topic) {
+        const cleanAns = String(answer || "").trim();
+        let list = Array.isArray(rawOpts)
+          ? rawOpts.map(x => String(x ?? "").replace(/\s+/g, " ").trim()).filter(Boolean)
+          : [];
+
+        const unique = [];
+        const seen = new Set();
+        for (const item of list) {
+          const key = item.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(item);
+          }
+        }
+
+        let correctIdx = Number.isInteger(rawCorrect) && rawCorrect >= 0 && rawCorrect < unique.length
+          ? rawCorrect
+          : -1;
+
+        if (correctIdx === -1 && cleanAns) {
+          const foundIdx = unique.findIndex(x => x.toLowerCase() === cleanAns.toLowerCase());
+          if (foundIdx !== -1) {
+            correctIdx = foundIdx;
+          } else {
+            unique.unshift(cleanAns);
+            correctIdx = 0;
+          }
+        }
+
+        if (unique.length < 4) {
+          const fb = buildFallbackOptions(cleanAns, topic);
+          for (const candidate of fb.opts) {
+            const key = candidate.toLowerCase();
+            if (!seen.has(key) && unique.length < 4) {
+              seen.add(key);
+              unique.push(candidate);
+            }
+          }
+          if (correctIdx === -1) correctIdx = 0;
+        }
+
+        if (unique.length > 4) {
+          const rightVal = unique[correctIdx] ?? cleanAns;
+          const sliced = unique.slice(0, 4);
+          if (!sliced.includes(rightVal)) {
+            sliced[0] = rightVal;
+            correctIdx = 0;
+          } else {
+            correctIdx = sliced.indexOf(rightVal);
+          }
+          return { opts: sliced, correct: Math.max(0, correctIdx) };
+        }
+
+        return { opts: unique, correct: Math.max(0, Math.min(3, correctIdx)) };
+      }
+
+      function normalizeCardItem(item, topic = "") {
         const q = String(item?.q ?? item?.question ?? item?.savol ?? "").replace(/\s+/g, " ").trim();
         const a = String(item?.a ?? item?.answer ?? item?.javob ?? "").replace(/\s+/g, " ").trim();
         const img = sanitizeImageQuery(item?.img ?? item?.image ?? null);
         if (!isValidCardPair(q, a)) return null;
-        return { q, a, img };
+        const { opts, correct } = normalizeOptions(
+          item?.opts ?? item?.options ?? null,
+          item?.correct ?? item?.correctIndex ?? null,
+          a,
+          topic
+        );
+        return { q, a, opts, correct, img };
       }
 
       function decodeJsonStringFragment(rawFrag) {
@@ -1131,7 +1408,7 @@
         }
       }
 
-      function extractPartialCards(rawText) {
+      function extractPartialCards(rawText, topic = "") {
         const text = String(rawText || "").replace(/```json|```/gi, "");
         const found = [];
         const objRegex = /\{[^{}]*"(?:q|question|savol)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer|javob)"\s*:\s*"((?:\\.|[^"\\])*)"(?:[^{}]*"(?:img|image)"\s*:\s*(?:"((?:\\.|[^"\\])*)"|null))?[^{}]*\}/gs;
@@ -1141,13 +1418,14 @@
           const a = decodeJsonStringFragment(m[2]);
           const img = m[3] ? sanitizeImageQuery(decodeJsonStringFragment(m[3])) : null;
           if (isValidCardPair(q, a)) {
-            found.push({ q, a, img });
+            const { opts, correct } = normalizeOptions(null, null, a, topic);
+            found.push({ q, a, opts, correct, img });
           }
         }
         return found;
       }
 
-      function parseAiCards(rawText, expectedCount) {
+      function parseAiCards(rawText, expectedCount, topic = "") {
         let cleaned = String(rawText || "")
           .replace(/```json|```/gi, "")
           .trim();
@@ -1163,13 +1441,13 @@
           const rawList = Array.isArray(parsed?.cards)
             ? parsed.cards
             : (Array.isArray(parsed) ? parsed : []);
-          cards = rawList.map(normalizeCardItem).filter(Boolean);
+          cards = rawList.map(item => normalizeCardItem(item, topic)).filter(Boolean);
         } catch {
-          cards = extractPartialCards(rawText);
+          cards = extractPartialCards(rawText, topic);
         }
 
         if (!cards.length) {
-          cards = extractPartialCards(rawText);
+          cards = extractPartialCards(rawText, topic);
         }
         if (!cards.length) {
           throw new Error("Пустой или некорректный JSON-ответ от модели");
@@ -1201,7 +1479,7 @@
           err.code = "NO_KEYS";
           throw err;
         }
-        const maxTokens = Math.max(2600, cardsCount * 220);
+        const maxTokens = Math.max(3600, cardsCount * 280);
         const res = await fetch(AI_CONFIG.proxyUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1224,7 +1502,7 @@
           throw err;
         }
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        return parseAiCards(text, cardsCount);
+        return parseAiCards(text, cardsCount, topic);
       }
 
       async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
@@ -1233,7 +1511,7 @@
           err.code = "NO_KEYS";
           throw err;
         }
-        const maxTokens = Math.max(2600, cardsCount * 220);
+        const maxTokens = Math.max(3600, cardsCount * 280);
         const res = await fetch(AI_CONFIG.proxyUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1256,7 +1534,7 @@
           throw err;
         }
         const text = data?.choices?.[0]?.message?.content || "";
-        return parseAiCards(text, cardsCount);
+        return parseAiCards(text, cardsCount, topic);
       }
 
       async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
@@ -1276,7 +1554,12 @@
             rateErr.status = 429;
             throw rateErr;
           }
-          throw groqErr;
+          if (groqErr?.status === 401 || groqErr?.status === 403 || geminiErr?.status === 401 || geminiErr?.status === 403) {
+            const authErr = new Error("HTTP 403");
+            authErr.status = 403;
+            throw authErr;
+          }
+          throw groqErr || geminiErr;
         }
       }
 
@@ -1312,7 +1595,7 @@
 
         let attempts = 0;
         let partialWarning = false;
-        while (collected.length < cardsCount && attempts < 7) {
+        while (collected.length < cardsCount && attempts < 10) {
           attempts += 1;
           const missing = cardsCount - collected.length;
           const askCount = Math.min(12, missing + 4);
@@ -1326,10 +1609,12 @@
             );
             addUnique(extraBatch);
           } catch (fillErr) {
-            console.warn("Добор карточек остановлен:", fillErr);
+            console.warn("Добор карточек столкнулся с ошибкой:", fillErr);
             if (!collected.length) throw fillErr;
-            partialWarning = true;
-            break;
+            if (attempts >= 5) {
+              partialWarning = true;
+              break;
+            }
           }
         }
 
@@ -1460,6 +1745,9 @@
           teamsCount: state.teamsCount,
           cardsCount: state.cardsCount,
           difficulty: state.difficulty === "hard" ? "hard" : "normal",
+          optionsMode: state.optionsMode === "open" ? "open" : "mcq",
+          minesEnabled: Boolean(state.minesEnabled),
+          soundEnabled: Boolean(state.soundEnabled),
           scores: [...state.scores],
           turn: state.turn,
           used: [...state.used],
@@ -1548,39 +1836,11 @@
         }
       }
 
-      function assignPlayableBoard(cards, desiredCount, teamsCount) {
+      function assignPlayableBoard(cards, desiredCount, teamsCount, minesEnabled = true) {
         const cleanCards = (cards || []).filter(c => isValidCardPair(c?.q, c?.a));
         const total = Math.min(desiredCount, cleanCards.length);
-        const specialRatio = 0.25;
-        const maxSpecials = Math.min(total <= 16 ? 4 : 6, Math.floor(total * specialRatio));
         const usableCards = cleanCards.slice(0, total);
-        const specials = {};
-
-        if (maxSpecials >= 2) {
-          const lightCount = Math.floor(maxSpecials / 2);
-          const heavyCount = maxSpecials - lightCount;
-          const lightPool = teamsCount >= 2 ? ["take10", "give10", "take10", "give10"] : ["take10", "give10"];
-          const heavyPool = teamsCount >= 2 ? ["first", "last", "swap", "first", "last", "swap"] : ["first", "last", "first", "last"];
-
-          const shuffle = (arr) => {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-          };
-
-          const effects = shuffle([
-            ...shuffle(lightPool).slice(0, lightCount),
-            ...shuffle(heavyPool).slice(0, heavyCount)
-          ]);
-          const nums = shuffle(Array.from({ length: total }, (_, idx) => idx + 1)).slice(0, effects.length);
-          nums.forEach((cellNum, i) => {
-            specials[cellNum] = effects[i];
-          });
-        }
-
+        const specials = buildSpecialsMap(total, teamsCount, minesEnabled);
         return { total, cards: usableCards, specials };
       }
 
@@ -1593,6 +1853,7 @@
         state.used = [];
         state.activeCard = null;
         state.selectedTarget = null;
+        state.selectedOptionIdx = null;
         state.specials = {};
         state.cards = [];
 
@@ -1604,7 +1865,7 @@
             state.lang,
             state.difficulty
           );
-          const board = assignPlayableBoard(cards, state.cardsCount, state.teamsCount);
+          const board = assignPlayableBoard(cards, state.cardsCount, state.teamsCount, state.minesEnabled);
           if (!board.total) {
             throw new Error("Не удалось получить ни одной валидной карточки");
           }
@@ -1738,6 +1999,7 @@
         const b = el(backdropId);
         b.classList.add("open");
         if (backdropId === "winModalBackdrop") {
+          sfxWinner();
           startWinnerCelebration();
         }
       }
@@ -1752,6 +2014,25 @@
         if (backdropId === "winModalBackdrop") {
           stopWinnerCelebration();
         }
+      }
+
+      function resetQuestionModalControls() {
+        state.selectedOptionIdx = null;
+        const ans = el("aText");
+        ans.className = "answer-box";
+        ans.textContent = "";
+
+        const optBox = el("optionsBox");
+        optBox.className = "options-box";
+        optBox.innerHTML = "";
+
+        el("showOptsBtn").style.display = "none";
+        el("checkOptBtn").style.display = "none";
+        el("checkOptBtn").disabled = true;
+        el("nextBtn").style.display = "none";
+        el("applySpecialBtn").style.display = "none";
+        el("judgeRow").classList.remove("visible");
+        el("backCardBtn").style.display = "inline-block";
       }
 
       function updateSpecialModalText(effect) {
@@ -1823,16 +2104,14 @@
         if (state.used.includes(num)) return;
         const tr = t();
         state.activeCard = num;
+        resetQuestionModalControls();
         el("qNum").textContent = `#${num}`;
-        el("aText").classList.remove("visible");
-        el("judgeRow").classList.remove("visible");
         hideCardMedia();
+        sfxOpenCard();
 
         const effect = state.specials[num];
         if (effect) {
           el("qNum").textContent = `#${num} · ${tr.spBadge}`;
-          el("nextBtn").style.display = "none";
-          el("judgeRow").classList.remove("visible");
           el("applySpecialBtn").style.display = "inline-block";
           renderTargetButtons(effect);
           updateSpecialModalText(effect);
@@ -1852,21 +2131,102 @@
           state.cards[num - 1] = { ...fallbackCard };
         }
         const safeCard = state.cards[num - 1];
+        const normOpts = normalizeOptions(safeCard.opts, safeCard.correct, safeCard.a, state.topic);
+        safeCard.opts = normOpts.opts;
+        safeCard.correct = normOpts.correct;
+
         el("targetPickRow").style.display = "none";
         el("targetPickRow").innerHTML = "";
-        el("applySpecialBtn").style.display = "none";
         el("qText").textContent = safeCard.q;
-        el("aText").textContent = safeCard.a;
-        el("nextBtn").style.display = "inline-block";
+
+        if (state.optionsMode === "mcq") {
+          el("showOptsBtn").style.display = "inline-block";
+        } else {
+          el("nextBtn").style.display = "inline-block";
+        }
+
         openModal("qModalBackdrop");
         if (safeCard.img) {
           loadCardMedia(safeCard.img);
         }
       }
 
+      el("backCardBtn").addEventListener("click", () => {
+        state.activeCard = null;
+        state.selectedTarget = null;
+        state.selectedOptionIdx = null;
+        closeModal("qModalBackdrop");
+      });
+
+      el("showOptsBtn").addEventListener("click", () => {
+        const card = state.cards[(state.activeCard ?? 1) - 1];
+        if (!card) return;
+        const letters = ["A", "B", "C", "D"];
+        const box = el("optionsBox");
+        box.innerHTML = "";
+        state.selectedOptionIdx = null;
+        el("checkOptBtn").disabled = true;
+
+        card.opts.slice(0, 4).forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = `${letters[idx] || idx + 1}. ${optText}`;
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            state.selectedOptionIdx = idx;
+            box.querySelectorAll(".opt-btn").forEach((b, bIdx) => {
+              b.classList.toggle("selected", bIdx === idx);
+            });
+            el("checkOptBtn").disabled = false;
+          });
+          box.appendChild(btn);
+        });
+
+        box.classList.add("visible");
+        el("showOptsBtn").style.display = "none";
+        el("checkOptBtn").style.display = "inline-block";
+      });
+
+      el("checkOptBtn").addEventListener("click", () => {
+        const card = state.cards[(state.activeCard ?? 1) - 1];
+        if (!card || state.selectedOptionIdx == null) return;
+        const tr = t();
+        const isRight = state.selectedOptionIdx === card.correct;
+        const box = el("optionsBox");
+        const btns = box.querySelectorAll(".opt-btn");
+
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+          if (idx === card.correct) {
+            btn.classList.add("opt-right");
+          } else if (idx === state.selectedOptionIdx && !isRight) {
+            btn.classList.add("opt-wrong");
+          }
+        });
+
+        const ansEl = el("aText");
+        ansEl.className = "answer-box visible " + (isRight ? "verdict-ok" : "verdict-bad");
+        ansEl.textContent = `${isRight ? tr.verdictRight : tr.verdictWrong} ${tr.rightAnswerPrefix} ${card.a}`;
+
+        if (isRight) {
+          sfxCorrect();
+        } else {
+          sfxWrong();
+        }
+
+        el("checkOptBtn").style.display = "none";
+        el("judgeRow").classList.add("visible");
+      });
+
       el("nextBtn").addEventListener("click", () => {
+        const card = state.cards[(state.activeCard ?? 1) - 1];
+        const tr = t();
         el("nextBtn").style.display = "none";
-        el("aText").classList.add("visible");
+        const ansEl = el("aText");
+        ansEl.className = "answer-box visible";
+        ansEl.textContent = card ? `${tr.rightAnswerPrefix} ${card.a}` : "";
         el("judgeRow").classList.add("visible");
       });
 
@@ -1934,14 +2294,22 @@
         const num = state.activeCard;
         if (num == null) return;
         const bumpedTeam = isCorrect ? state.turn : null;
+
         if (isCorrect) {
           state.scores[state.turn] = (state.scores[state.turn] || 0) + 10;
+          if (state.optionsMode === "open") {
+            sfxCorrect();
+          }
+        } else if (state.optionsMode === "open") {
+          sfxWrong();
         }
+
         if (!state.used.includes(num)) {
           state.used.push(num);
         }
         state.turn = (state.turn + 1) % state.teamsCount;
         state.activeCard = null;
+        state.selectedOptionIdx = null;
         closeModal("qModalBackdrop");
         renderTeams(bumpedTeam);
         renderGrid();
@@ -1998,6 +2366,21 @@
         });
       });
 
+      function syncHomeButtonsToState() {
+        el("diffGroup").querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.diff === state.difficulty);
+        });
+        el("optionsModeGroup").querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.optmode === state.optionsMode);
+        });
+        el("minesGroup").querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", (b.dataset.mines === "on") === state.minesEnabled);
+        });
+        el("soundGroup").querySelectorAll(".seg-btn").forEach(b => {
+          b.classList.toggle("active", (b.dataset.sound === "on") === state.soundEnabled);
+        });
+      }
+
       el("savedBtn").addEventListener("click", () => {
         toggleDrawer(false);
         const tr = t();
@@ -2018,19 +2401,23 @@
               state.teamsCount = item.teamsCount;
               state.cardsCount = item.cardsCount;
               state.difficulty = item.difficulty === "hard" || item.difficulty === "extreme" ? "hard" : "normal";
+              state.optionsMode = item.optionsMode === "open" ? "open" : "mcq";
+              state.minesEnabled = item.minesEnabled !== false;
+              state.soundEnabled = item.soundEnabled !== false;
               state.topic = item.topic === "—" ? "" : item.topic;
               state.scores = [...item.scores];
               state.turn = item.turn || 0;
               state.used = [...item.used];
-              state.specials = item.specials && typeof item.specials === "object"
-                ? { ...item.specials }
-                : buildSpecialsMap(state.cardsCount, state.teamsCount);
+              state.specials = state.minesEnabled
+                ? (item.specials && typeof item.specials === "object"
+                    ? { ...item.specials }
+                    : buildSpecialsMap(state.cardsCount, state.teamsCount, true))
+                : {};
               state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
               state.activeCard = null;
               state.selectedTarget = null;
-              el("diffGroup").querySelectorAll(".seg-btn").forEach(b => {
-                b.classList.toggle("active", b.dataset.diff === state.difficulty);
-              });
+              state.selectedOptionIdx = null;
+              syncHomeButtonsToState();
               closeModal("savedModalBackdrop");
               showScreen("gameScreen");
               renderTeams();
@@ -2066,12 +2453,37 @@
         el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
 
+      el("optionsModeGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.optionsMode = btn.dataset.optmode === "open" ? "open" : "mcq";
+        el("optionsModeGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
+
+      el("minesGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.minesEnabled = btn.dataset.mines === "on";
+        el("minesGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      });
+
+      el("soundGroup").addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        state.soundEnabled = btn.dataset.sound === "on";
+        el("soundGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        if (state.soundEnabled) {
+          sfxOpenCard();
+        }
+      });
+
       el("startBtn").addEventListener("click", startGame);
       el("topicInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") startGame();
       });
 
       applyTexts();
+      syncHomeButtonsToState();
     })();
   </script>
 </body>
