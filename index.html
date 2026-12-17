@@ -967,8 +967,8 @@
         "- Для каждой карточки заполни понятный вопрос ('q'), точный короткий ответ ('a'), массив ровно из 4 неповторяющихся вариантов ответа ('opts') и индекс правильного варианта ('correct': 0, 1, 2 или 3).",
         "- Один из элементов 'opts' должен соответствовать ответу 'a', а остальные три — правдоподобные дистракторы той же тематики.",
         "- Верни ровно N карточек в формате JSON без markdown-обёрток:",
-        '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"короткий запрос на английском 1-3 слова или null"}]}',
-        "- Поле 'img': короткий запрос на английском (1–3 слова) по конкретному объекту, месту, прибору или явлению, если иллюстрация уместна для школьного вопроса и не спойлерит ответ; если вопрос чисто абстрактный или нет уверенности в точном совпадении — ставь null."
+        '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"короткий запрос на английском 1-3 слова"}]}',
+        "- Поле 'img': ВСЕГДА заполняй короткий конкретный запрос на английском (1–3 слова) по объекту, месту, символу, явлению или ключевому слову вопроса/темы, который поможет подобрать иллюстрацию и не выдаёт ответ напрямую."
       ].join("\n");
 
       const I18N = {
@@ -1518,13 +1518,149 @@
 
       function sanitizeImageQuery(rawImg) {
         if (rawImg === null || rawImg === undefined) return null;
-        const str = String(rawImg)
-          .replace(/[^\w\s-]/g, " ")
+        const words = String(rawImg)
+          .replace(/[^a-zA-Z0-9\s-]/g, " ")
           .replace(/\s+/g, " ")
-          .trim();
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 3);
+        const str = words.join(" ").trim();
         if (!str || /^(null|none|n\/a|undefined|-|image|photo|picture)$/i.test(str)) return null;
-        if (str.length < 2 || str.length > 60) return null;
+        if (str.length < 2 || str.length > 50) return null;
         return str;
+      }
+
+      function buildFastImageQueries(card, topic) {
+        const list = [];
+        const aiImg = sanitizeImageQuery(card?.img);
+        if (aiImg) list.push(aiImg);
+
+        const qWords = String(card?.q || "")
+          .replace(/[^a-zA-Z0-9\s-]/g, " ")
+          .split(/\s+/)
+          .filter(w => w.length >= 3)
+          .slice(0, 2)
+          .join(" ")
+          .trim();
+        if (qWords.length >= 2) list.push(qWords);
+
+        const topicClean = sanitizeImageQuery(topic);
+        if (topicClean) list.push(topicClean);
+
+        const topicLower = String(topic || "").toLowerCase();
+        if (/истор|history|tarix/i.test(topicLower)) {
+          list.push("ancient monument", "history");
+        } else if (/географ|geography|geografiya/i.test(topicLower)) {
+          list.push("world map", "landscape");
+        } else if (/биол|biology|biologiya/i.test(topicLower)) {
+          list.push("nature cell", "science");
+        } else if (/физ|physics|fizika|хим|chemistry|kimyo/i.test(topicLower)) {
+          list.push("laboratory science", "physics");
+        } else {
+          list.push("knowledge book", "classroom");
+        }
+
+        return [...new Set(list)].slice(0, 3);
+      }
+
+      async function fetchWithQuickTimeout(url, timeoutMs = 2200) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function searchWikipediaThumb(query) {
+        const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
+        const data = await fetchWithQuickTimeout(url, 2200);
+        const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+        for (const p of pages) {
+          if (p?.thumbnail?.source) return p.thumbnail.source;
+        }
+        return null;
+      }
+
+      async function searchCommonsThumb(query) {
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
+        const data = await fetchWithQuickTimeout(url, 2200);
+        const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+        for (const p of pages) {
+          const info = p?.imageinfo?.[0];
+          const src = info?.thumburl || info?.url || null;
+          if (src && !/\.svg(\?|$)/i.test(src)) return src;
+        }
+        return null;
+      }
+
+      async function resolveCardImageFast(card, topic) {
+        const candidates = buildFastImageQueries(card, topic);
+        const cacheKey = candidates.join("|").toLowerCase();
+        if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
+
+        for (const candidate of candidates) {
+          let src = await searchWikipediaThumb(candidate);
+          if (!src) {
+            src = await searchCommonsThumb(candidate);
+          }
+          if (src) {
+            imageCache.set(cacheKey, src);
+            return src;
+          }
+        }
+
+        imageCache.set(cacheKey, null);
+        return null;
+      }
+
+      function hideCardMedia() {
+        const media = el("qMedia");
+        const img = el("qImg");
+        if (!media || !img) return;
+        media.classList.remove("visible");
+        img.removeAttribute("src");
+        img.alt = "";
+      }
+
+      async function loadCardMedia(card) {
+        const token = ++activeImageToken;
+        hideCardMedia();
+        if (!card) return;
+
+        const src = await resolveCardImageFast(card, state.topic);
+        if (token !== activeImageToken || !src) return;
+
+        const media = el("qMedia");
+        const img = el("qImg");
+        if (!media || !img) return;
+
+        const revealTimer = setTimeout(() => {
+          if (token === activeImageToken && img.src) {
+            media.classList.add("visible");
+          }
+        }, 900);
+
+        img.onload = () => {
+          clearTimeout(revealTimer);
+          if (token === activeImageToken) {
+            media.classList.add("visible");
+          }
+        };
+        img.onerror = () => {
+          clearTimeout(revealTimer);
+          if (token === activeImageToken) {
+            hideCardMedia();
+          }
+        };
+        img.alt = sanitizeImageQuery(card.img) || state.topic || "illustration";
+        img.src = src;
       }
 
       function isValidCardPair(q, a) {
@@ -1856,115 +1992,6 @@
         }
 
         return { cards: collected, partialWarning };
-      }
-
-      async function searchWikipediaThumb(query) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
-        try {
-          const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) return null;
-          const data = await res.json();
-          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-          for (const p of pages) {
-            if (p?.thumbnail?.source) return p.thumbnail.source;
-          }
-          return null;
-        } catch {
-          return null;
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      async function searchCommonsThumb(query) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 3500);
-        try {
-          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
-          const res = await fetch(url, { signal: controller.signal });
-          if (!res.ok) return null;
-          const data = await res.json();
-          const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
-          for (const p of pages) {
-            const info = p?.imageinfo?.[0];
-            const src = info?.thumburl || info?.url || null;
-            if (src && /\.(jpe?g|png|webp)(\?|$)/i.test(src)) return src;
-          }
-          return null;
-        } catch {
-          return null;
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      function buildFallbackImageQueries(query) {
-        const queries = [query];
-        const words = query.split(/\s+/).filter(Boolean);
-        if (words.length >= 2) {
-          queries.push(words.slice(0, 2).join(" "));
-          queries.push(words[0]);
-        }
-        return [...new Set(queries)];
-      }
-
-      async function resolveWikimediaImage(query) {
-        const clean = sanitizeImageQuery(query);
-        if (!clean) return null;
-        if (imageCache.has(clean)) return imageCache.get(clean);
-
-        const candidates = buildFallbackImageQueries(clean);
-        for (const candidate of candidates) {
-          let src = await searchWikipediaThumb(candidate);
-          if (!src) {
-            src = await searchCommonsThumb(candidate);
-          }
-          if (src) {
-            imageCache.set(clean, src);
-            return src;
-          }
-        }
-
-        imageCache.set(clean, null);
-        return null;
-      }
-
-      function hideCardMedia() {
-        const media = el("qMedia");
-        const img = el("qImg");
-        if (!media || !img) return;
-        media.classList.remove("visible");
-        img.removeAttribute("src");
-        img.alt = "";
-      }
-
-      async function loadCardMedia(query) {
-        const token = ++activeImageToken;
-        hideCardMedia();
-        const clean = sanitizeImageQuery(query);
-        if (!clean) return;
-
-        const src = await resolveWikimediaImage(clean);
-        if (token !== activeImageToken || !src) return;
-
-        const media = el("qMedia");
-        const img = el("qImg");
-        if (!media || !img) return;
-
-        img.onload = () => {
-          if (token === activeImageToken) {
-            media.classList.add("visible");
-          }
-        };
-        img.onerror = () => {
-          if (token === activeImageToken) {
-            hideCardMedia();
-          }
-        };
-        img.alt = clean;
-        img.src = src;
       }
 
       function getSaved() {
@@ -2397,9 +2424,7 @@
         }
 
         openModal("qModalBackdrop");
-        if (safeCard.img) {
-          loadCardMedia(safeCard.img);
-        }
+        loadCardMedia(safeCard);
       }
 
       el("backCardBtn").addEventListener("click", () => {
