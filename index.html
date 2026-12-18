@@ -169,63 +169,25 @@
     .send-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
     .loader-slot {
-      width: 100%;
-      max-width: 620px;
-      min-height: 46px;
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%; max-width: 620px; min-height: 46px; margin-top: 12px;
+      display: flex; align-items: center; justify-content: center;
     }
 
     .loader-pill {
-      display: none;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      box-shadow: var(--shadow-sm);
-      max-width: 100%;
+      display: none; align-items: center; gap: 12px; padding: 8px 16px;
+      border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm); max-width: 100%;
     }
-    .loader-pill.active {
-      display: inline-flex;
-      animation: fadeStep 200ms var(--ease);
-    }
+    .loader-pill.active { display: inline-flex; animation: fadeStep 200ms var(--ease); }
 
-    .morph-stage {
-      position: relative;
-      width: 64px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-
+    .morph-stage { position: relative; width: 64px; height: 24px; flex-shrink: 0; }
     .morph-dot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--blue);
-      transform: translate(-50%, -50%);
-      transition:
-        width 340ms var(--ease),
-        height 340ms var(--ease),
-        border-radius 340ms var(--ease),
-        background-color 300ms var(--ease),
-        opacity 240ms var(--ease);
+      position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 999px;
+      background: var(--blue); transform: translate(-50%, -50%);
+      transition: width 340ms var(--ease), height 340ms var(--ease), border-radius 340ms var(--ease), background-color 300ms var(--ease), opacity 240ms var(--ease);
     }
-    .morph-dot.hop {
-      animation: dotTapBounce 420ms var(--ease);
-    }
-    .morph-dot.is-bar {
-      width: 11px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--blue-dark);
-    }
+    .morph-dot.hop { animation: dotTapBounce 420ms var(--ease); }
+    .morph-dot.is-bar { width: 11px; height: 5px; border-radius: 999px; background: var(--blue-dark); }
 
     @keyframes dotTapBounce {
       0%   { margin-top: 0px; }
@@ -233,13 +195,7 @@
       100% { margin-top: 0px; }
     }
 
-    .loader-label {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
+    .loader-label { font-size: 13.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; line-height: 1.3; }
 
     .status-banner {
       width: 100%; max-width: 620px; margin-top: 8px;
@@ -247,27 +203,16 @@
       background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
       font-size: 14px; font-weight: 500; line-height: 1.4;
       display: none; align-items: flex-start; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow-sm);
-      animation: fadeStep 220ms var(--ease);
+      box-shadow: var(--shadow-sm); animation: fadeStep 220ms var(--ease);
     }
     .status-banner.visible { display: flex; }
     .status-banner.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
-    .status-close {
-      border: none; background: transparent; color: inherit; font-size: 16px;
-      font-weight: 700; cursor: pointer; opacity: 0.7; line-height: 1; padding: 2px 4px;
-    }
+    .status-close { border: none; background: transparent; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; opacity: 0.7; line-height: 1; padding: 2px 4px; }
     .status-close:hover { opacity: 1; }
 
     .controls-row { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; max-width: 720px; }
-    .seg-group {
-      display: inline-flex; padding: 4px; border-radius: 14px;
-      background: #f8fafc; border: 1px solid var(--border); box-shadow: var(--shadow-sm); gap: 4px;
-    }
-    .seg-btn {
-      min-width: 42px; height: 34px; padding: 0 12px; border-radius: 10px; border: none;
-      background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer;
-      transition: all 180ms var(--ease);
-    }
+    .seg-group { display: inline-flex; padding: 4px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--border); box-shadow: var(--shadow-sm); gap: 4px; }
+    .seg-btn { min-width: 42px; height: 34px; padding: 0 12px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 180ms var(--ease); }
     .seg-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
     .game-screen { max-width: 860px; }
@@ -283,21 +228,9 @@
       transform: translateY(-4px) scale(1.02);
       box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.25), 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-
-    .team-card.is-leader {
-      border-color: #eab308;
-      box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25);
-    }
-    .team-card.is-leader.active {
-      border-color: #ca8a04;
-      background: linear-gradient(180deg, #fefce8 0%, var(--blue-soft) 100%);
-    }
-    .leader-crown {
-      display: none; position: absolute; top: -13px; right: 12px;
-      font-size: 20px; line-height: 1;
-      filter: drop-shadow(0 3px 6px rgba(234, 179, 8, 0.55));
-      animation: crownBounce 1.8s ease-in-out infinite;
-    }
+    .team-card.is-leader { border-color: #eab308; box-shadow: 0 10px 24px -6px rgba(234, 179, 8, 0.34), 0 0 0 2px rgba(250, 204, 21, 0.25); }
+    .team-card.is-leader.active { border-color: #ca8a04; background: linear-gradient(180deg, #fefce8 0%, var(--blue-soft) 100%); }
+    .leader-crown { display: none; position: absolute; top: -13px; right: 12px; font-size: 20px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(234, 179, 8, 0.55)); animation: crownBounce 1.8s ease-in-out infinite; }
     .team-card.is-leader .leader-crown { display: inline-block; }
 
     @keyframes crownBounce {
@@ -305,16 +238,8 @@
       50%      { transform: translateY(-4px) rotate(6deg) scale(1.08); }
     }
 
-    .team-card.is-last {
-      border-color: #f97316;
-      box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22);
-    }
-    .last-flame {
-      display: none; position: absolute; top: -12px; left: 12px;
-      font-size: 19px; line-height: 1;
-      filter: drop-shadow(0 3px 6px rgba(239, 68, 68, 0.5));
-      animation: flameFlicker 0.95s ease-in-out infinite alternate;
-    }
+    .team-card.is-last { border-color: #f97316; box-shadow: 0 10px 22px -6px rgba(249, 115, 22, 0.28), 0 0 0 2px rgba(251, 146, 60, 0.22); }
+    .last-flame { display: none; position: absolute; top: -12px; left: 12px; font-size: 19px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(239, 68, 68, 0.5)); animation: flameFlicker 0.95s ease-in-out infinite alternate; }
     .team-card.is-last .last-flame { display: inline-block; }
 
     @keyframes flameFlicker {
@@ -322,35 +247,14 @@
       100% { transform: translateY(-3px) scale(1.12) rotate(5deg); }
     }
 
-    .team-label {
-      font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .team-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .team-card.active .team-label { color: #1f2937; }
 
-    .turn-play {
-      display: none;
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      position: relative;
-      clip-path: polygon(10% 8%, 96% 50%, 10% 92%);
-      background: #1f2937;
-    }
+    .turn-play { display: none; width: 13px; height: 13px; flex-shrink: 0; position: relative; clip-path: polygon(10% 8%, 96% 50%, 10% 92%); background: #1f2937; }
     .turn-play::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.05) 32%,
-        rgba(255, 255, 255, 0.78) 50%,
-        rgba(255, 255, 255, 0.05) 68%,
-        transparent 100%
-      );
-      transform: translateX(-115%);
-      animation: playTipWave 1.65s ease-in-out infinite;
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 32%, rgba(255, 255, 255, 0.78) 50%, rgba(255, 255, 255, 0.05) 68%, transparent 100%);
+      transform: translateX(-115%); animation: playTipWave 1.65s ease-in-out infinite;
     }
     .team-card.active .turn-play { display: inline-block; }
 
@@ -370,17 +274,13 @@
     .sq-card {
       aspect-ratio: 1 / 1; border: none; border-radius: 16px;
       background: linear-gradient(155deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
-      color: #ffffff; font-size: 22px; font-weight: 700; cursor: pointer;
-      display: grid; place-items: center;
+      color: #ffffff; font-size: 22px; font-weight: 700; cursor: pointer; display: grid; place-items: center;
       box-shadow: 0 7px 0 #1e40af, 0 12px 20px rgba(29, 78, 216, 0.22);
       opacity: 0; transform: translateY(14px) scale(0.92);
-      animation: cardAppear 260ms var(--ease) forwards;
-      animation-delay: var(--d, 0ms);
+      animation: cardAppear 260ms var(--ease) forwards; animation-delay: var(--d, 0ms);
       transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), opacity 220ms var(--ease);
     }
-    @keyframes cardAppear {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes cardAppear { to { opacity: 1; transform: translateY(0) scale(1); } }
     .sq-card:hover:not(.used) { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 0 #1e40af, 0 16px 26px rgba(29, 78, 216, 0.28); }
     .sq-card:active:not(.used) { transform: translateY(4px) scale(0.97); box-shadow: 0 3px 0 #1e40af, 0 6px 10px rgba(29, 78, 216, 0.2); }
     .sq-card.used { background: #dbeafe; color: #93c5fd; box-shadow: inset 0 2px 6px rgba(30, 64, 175, 0.12); cursor: default; opacity: 0.72; }
@@ -388,171 +288,64 @@
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.34);
       backdrop-filter: blur(3px); z-index: 60; display: none; align-items: center; justify-content: center;
-      padding: 20px; opacity: 0; transition: opacity 240ms var(--ease);
+      padding: 16px; opacity: 0; transition: opacity 240ms var(--ease);
     }
     .modal-backdrop.open { display: flex; opacity: 1; }
 
     .modal {
-      position: relative; z-index: 2; width: 100%; max-width: 540px;
+      position: relative; z-index: 2; width: 100%; max-width: 580px; max-height: 90dvh;
+      display: flex; flex-direction: column; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 24px 24px 22px; box-shadow: var(--shadow-lg);
+      padding: 22px 24px 20px; box-shadow: var(--shadow-lg);
       transform: translateY(20px) scale(0.92); opacity: 0;
       transition: transform 340ms var(--ease), opacity 260ms var(--ease);
     }
     .modal-backdrop.open .modal { transform: translateY(0) scale(1); opacity: 1; }
 
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-shrink: 0; }
+    .modal-scroll-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
 
     .btn-back-card {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 5px 11px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      border-radius: 10px; padding: 5px 11px; font-size: 13px; font-weight: 600; cursor: pointer;
       transition: background 160ms var(--ease), transform 160ms var(--ease);
     }
     .btn-back-card:hover { background: #eef2f7; transform: translateY(-1px); }
 
-    .options-box {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-      animation: fadeStep 220ms var(--ease);
-    }
+    .options-box { display: none; flex-direction: column; gap: 8px; margin-top: 12px; animation: fadeStep 220ms var(--ease); }
     .options-box.visible { display: flex; }
 
     .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 14px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 160ms var(--ease);
+      width: 100%; text-align: left; padding: 10px 14px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: all 160ms var(--ease);
     }
-    .opt-btn:hover:not(:disabled) {
-      border-color: #93c5fd;
-      background: var(--blue-soft);
-    }
-    .opt-btn.selected {
-      border-color: var(--blue);
-      background: var(--blue);
-      color: #fff;
-    }
-    .opt-btn.opt-right {
-      border-color: var(--ok);
-      background: #dcfce7;
-      color: #14532d;
-    }
-    .opt-btn.opt-wrong {
-      border-color: var(--bad);
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
+    .opt-btn:hover:not(:disabled) { border-color: #93c5fd; background: var(--blue-soft); }
+    .opt-btn.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .opt-btn.opt-right { border-color: var(--ok); background: #dcfce7; color: #14532d; }
+    .opt-btn.opt-wrong { border-color: var(--bad); background: #fee2e2; color: #7f1d1d; }
 
-    .target-pick-row {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn-target {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
-      padding: 10px 14px;
-      font-size: 14px;
-      flex: 1 1 130px;
-    }
-    .btn-target.selected {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-    }
+    .target-pick-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-target { background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 14px; font-size: 14px; flex: 1 1 130px; }
+    .btn-target.selected { background: var(--blue); color: #ffffff; border-color: var(--blue); }
 
-    .fx-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    .fx-overlay { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
     .fx-overlay.active { display: flex; }
+    .fx-overlay.fx-bomb { background: radial-gradient(circle, rgba(254, 202, 202, 0.62) 0%, rgba(220, 38, 38, 0.28) 55%, transparent 100%); animation: fxFlash 1450ms var(--ease) forwards, fxShake 680ms ease-in-out; }
+    .fx-overlay.fx-cry, .fx-overlay.fx-cool, .fx-overlay.fx-fire { animation: fxFlash 1450ms var(--ease) forwards; }
 
-    .fx-overlay.fx-bomb {
-      background: radial-gradient(circle, rgba(254, 202, 202, 0.62) 0%, rgba(220, 38, 38, 0.28) 55%, transparent 100%);
-      animation: fxFlash 1450ms var(--ease) forwards, fxShake 680ms ease-in-out;
-    }
-    .fx-overlay.fx-cry,
-    .fx-overlay.fx-cool,
-    .fx-overlay.fx-fire {
-      animation: fxFlash 1450ms var(--ease) forwards;
-    }
-
-    .fx-emoji {
-      font-size: clamp(140px, 28vw, 240px);
-      line-height: 1;
-      filter: drop-shadow(0 22px 38px rgba(15, 23, 42, 0.32));
-    }
+    .fx-emoji { font-size: clamp(140px, 28vw, 240px); line-height: 1; filter: drop-shadow(0 22px 38px rgba(15, 23, 42, 0.32)); }
     .fx-overlay.fx-bomb .fx-emoji { animation: fxBombBoom 1450ms var(--ease) forwards; }
     .fx-overlay.fx-cry .fx-emoji  { animation: fxCryPop 1450ms var(--ease) forwards; }
     .fx-overlay.fx-cool .fx-emoji { animation: fxCoolSlide 1450ms var(--ease) forwards; }
     .fx-overlay.fx-fire .fx-emoji { animation: fxFireSurge 1450ms var(--ease) forwards; }
 
-    @keyframes fxFlash {
-      0%   { opacity: 0; }
-      14%  { opacity: 1; }
-      78%  { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    @keyframes fxShake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      20% { transform: translate3d(-12px, 7px, 0); }
-      40% { transform: translate3d(12px, -7px, 0); }
-      60% { transform: translate3d(-9px, -5px, 0); }
-      80% { transform: translate3d(9px, 5px, 0); }
-    }
-    @keyframes fxBombBoom {
-      0%   { transform: scale(0.55); opacity: 0; }
-      22%  { transform: scale(1.22); opacity: 1; }
-      68%  { transform: scale(1.42); opacity: 1; }
-      100% { transform: scale(1.85); opacity: 0; }
-    }
-    @keyframes fxCryPop {
-      0%   { transform: translateY(28px) scale(0.75) rotate(-8deg); opacity: 0; }
-      22%  { transform: translateY(-4px) scale(1.18) rotate(5deg); opacity: 1; }
-      65%  { transform: translateY(6px) scale(1.14) rotate(-4deg); opacity: 1; }
-      100% { transform: translateY(22px) scale(0.92) rotate(0deg); opacity: 0; }
-    }
-    @keyframes fxCoolSlide {
-      0%   { transform: translateX(-64px) scale(0.8) rotate(-12deg); opacity: 0; }
-      24%  { transform: translateX(0px) scale(1.22) rotate(4deg); opacity: 1; }
-      72%  { transform: translateX(6px) scale(1.18) rotate(-2deg); opacity: 1; }
-      100% { transform: translateX(48px) scale(0.95) rotate(6deg); opacity: 0; }
-    }
-    @keyframes fxFireSurge {
-      0%   { transform: translateY(36px) scale(0.75); opacity: 0; }
-      24%  { transform: translateY(-8px) scale(1.28); opacity: 1; }
-      72%  { transform: translateY(-16px) scale(1.24); opacity: 1; }
-      100% { transform: translateY(-30px) scale(1.52); opacity: 0; }
-    }
+    @keyframes fxFlash { 0% { opacity: 0; } 14% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes fxShake { 0%,100% { transform: translate3d(0,0,0); } 20% { transform: translate3d(-12px,7px,0); } 40% { transform: translate3d(12px,-7px,0); } 60% { transform: translate3d(-9px,-5px,0); } 80% { transform: translate3d(9px,5px,0); } }
+    @keyframes fxBombBoom { 0% { transform: scale(0.55); opacity: 0; } 22% { transform: scale(1.22); opacity: 1; } 68% { transform: scale(1.42); opacity: 1; } 100% { transform: scale(1.85); opacity: 0; } }
+    @keyframes fxCryPop { 0% { transform: translateY(28px) scale(0.75) rotate(-8deg); opacity: 0; } 22% { transform: translateY(-4px) scale(1.18) rotate(5deg); opacity: 1; } 65% { transform: translateY(6px) scale(1.14) rotate(-4deg); opacity: 1; } 100% { transform: translateY(22px) scale(0.92) rotate(0deg); opacity: 0; } }
+    @keyframes fxCoolSlide { 0% { transform: translateX(-64px) scale(0.8) rotate(-12deg); opacity: 0; } 24% { transform: translateX(0px) scale(1.22) rotate(4deg); opacity: 1; } 72% { transform: translateX(6px) scale(1.18) rotate(-2deg); opacity: 1; } 100% { transform: translateX(48px) scale(0.95) rotate(6deg); opacity: 0; } }
+    @keyframes fxFireSurge { 0% { transform: translateY(36px) scale(0.75); opacity: 0; } 24% { transform: translateY(-8px) scale(1.28); opacity: 1; } 72% { transform: translateY(-16px) scale(1.24); opacity: 1; } 100% { transform: translateY(-30px) scale(1.52); opacity: 0; } }
 
     .confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none; }
     .modal-backdrop.open .confetti-canvas { display: block; }
@@ -560,36 +353,22 @@
     .modal-num { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 10px; border-radius: 999px; }
 
     .card-media {
-      display: none;
-      margin-bottom: 12px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      max-height: 200px;
-      align-items: center;
-      justify-content: center;
+      display: none; margin-bottom: 12px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #f8fafc;
+      max-height: clamp(130px, 22vh, 185px); align-items: center; justify-content: center;
     }
     .card-media.visible { display: flex; animation: fadeStep 240ms var(--ease); }
-    .card-media img {
-      width: 100%;
-      max-height: 200px;
-      object-fit: cover;
-      display: block;
-    }
+    .card-media img { width: 100%; max-height: clamp(130px, 22vh, 185px); object-fit: contain; display: block; background: #f8fafc; }
 
-    .modal-box { min-height: 76px; padding: 16px 18px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
-    .answer-box { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 16px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
+    .modal-box { min-height: 68px; padding: 14px 16px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--border); font-size: clamp(15px, 1.8vw, 18px); line-height: 1.42; font-weight: 500; color: var(--text); animation: fadeStep 220ms var(--ease); }
+    .answer-box { margin-top: 10px; padding: 12px 15px; border-radius: 16px; background: var(--blue-soft); border: 1px solid #bfdbfe; font-size: 15px; font-weight: 600; color: #1e3a8a; display: none; animation: fadeStep 240ms var(--ease); }
     .answer-box.visible { display: block; }
     .answer-box.verdict-ok { background: #dcfce7; border-color: #86efac; color: #14532d; }
     .answer-box.verdict-bad { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
 
-    @keyframes fadeStep {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeStep { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .modal-actions { margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end; }
+    .modal-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; }
     .btn {
       border: none; border-radius: 14px; padding: 12px 20px; font-size: 15px; font-weight: 600;
       cursor: pointer; box-shadow: var(--shadow-sm);
@@ -608,21 +387,13 @@
     .winner-trophy { font-size: 50px; text-align: center; margin-bottom: 10px; opacity: 0; transform: scale(0.55) rotate(-14deg); }
     .modal-backdrop.open .winner-trophy { animation: trophyPop 520ms var(--ease) 80ms forwards; }
 
-    @keyframes trophyPop {
-      0%   { opacity: 0; transform: scale(0.55) rotate(-14deg); }
-      65%  { opacity: 1; transform: scale(1.14) rotate(6deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    }
+    @keyframes trophyPop { 0% { opacity: 0; transform: scale(0.55) rotate(-14deg); } 65% { opacity: 1; transform: scale(1.14) rotate(6deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
 
     .winner-title { font-size: 24px; font-weight: 800; text-align: center; margin-bottom: 16px; opacity: 0; transform: translateY(10px); }
     .modal-backdrop.open .winner-title { animation: fadeStep 340ms var(--ease) 140ms forwards; }
 
     .winner-scores { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-    .winner-row {
-      display: flex; justify-content: space-between; padding: 10px 14px;
-      border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); font-weight: 600;
-      opacity: 0; transform: translateY(10px);
-    }
+    .winner-row { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); font-weight: 600; opacity: 0; transform: translateY(10px); }
     .modal-backdrop.open .winner-row { animation: fadeStep 300ms var(--ease) var(--row-d, 180ms) forwards; }
     .winner-row.top-winner { background: linear-gradient(90deg, #fef9c3 0%, #eff6ff 100%); border-color: #eab308; box-shadow: 0 6px 16px rgba(234, 179, 8, 0.2); }
 
@@ -642,148 +413,68 @@
 <body>
   <div class="bg-props" aria-hidden="true">
     <svg class="prop-3d p-flask-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#34d399"/>
-          <stop offset="60%" stop-color="#10b981"/>
-          <stop offset="100%" stop-color="#047857"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gFlask1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#34d399"/><stop offset="60%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
       <rect x="24" y="7" width="16" height="6" rx="3" fill="#059669"/>
       <path d="M27 13v11L13 48a5 5 0 0 0 4.3 7.5h29.4A5 5 0 0 0 51 48L37 24V13H27z" fill="url(#gFlask1)" stroke="#065f46" stroke-width="2"/>
       <path d="M19 41h26" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
       <ellipse cx="25" cy="34" rx="3.5" ry="6" transform="rotate(20 25 34)" fill="#ffffff" opacity="0.45"/>
     </svg>
-
     <svg class="prop-3d p-book-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#60a5fa"/>
-          <stop offset="100%" stop-color="#2563eb"/>
-        </linearGradient>
-        <linearGradient id="gBookR" x1="32" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#818cf8"/>
-          <stop offset="100%" stop-color="#4f46e5"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gBookL" x1="8" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient><linearGradient id="gBookR" x1="32" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs>
       <path d="M32 17c-6-5-14-6-22-3v32c8-2 16-1 22 4V17z" fill="url(#gBookL)" stroke="#1d4ed8" stroke-width="2"/>
       <path d="M32 17c6-5 14-6 22-3v32c-8-2-16-1-22 4V17z" fill="url(#gBookR)" stroke="#3730a3" stroke-width="2"/>
       <path d="M32 17v33" stroke="#ffffff" stroke-width="2.2" opacity="0.7"/>
     </svg>
-
     <svg class="prop-3d p-pen-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#fb923c"/>
-          <stop offset="55%" stop-color="#f97316"/>
-          <stop offset="100%" stop-color="#ea580c"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gPen" x1="16" y1="48" x2="52" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
       <path d="M12 52l4-13L44 11a4.5 4.5 0 0 1 6.4 6.4L22.4 45.4 12 52z" fill="url(#gPen)" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
       <path d="M39 16l9 9" stroke="#ffedd5" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M12 52l7.5-2.2-5.3-5.3L12 52z" fill="#fde68a"/>
     </svg>
-
     <svg class="prop-3d p-cap-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#a855f7"/>
-          <stop offset="100%" stop-color="#6d28d9"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gCap" x1="8" y1="14" x2="56" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs>
       <path d="M20 34v11c0 4 5.4 7 12 7s12-3 12-7V34L32 40 20 34z" fill="#5b21b6" stroke="#4c1d95" stroke-width="1.8"/>
       <polygon points="32,12 56,24 32,36 8,24" fill="url(#gCap)" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round"/>
       <path d="M50 27v13" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
       <circle cx="50" cy="42" r="3.5" fill="#facc15"/>
     </svg>
-
     <svg class="prop-3d p-star-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#fde047"/>
-          <stop offset="65%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#d97706"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gStar" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde047"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
       <path d="M32 8l7.4 15 16.6 2.4-12 11.7 2.8 16.5L32 45.8 17.2 53.6 20 37.1 8 25.4 24.6 23 32 8z" fill="url(#gStar)" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
     </svg>
-
     <svg class="prop-3d p-heart-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#fb7185"/>
-          <stop offset="60%" stop-color="#f43f5e"/>
-          <stop offset="100%" stop-color="#be123c"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gHeart" x1="12" y1="12" x2="52" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fb7185"/><stop offset="60%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#be123c"/></linearGradient></defs>
       <path d="M32 53S10 39 10 23a11.5 11.5 0 0 1 22-4.8A11.5 11.5 0 0 1 54 23c0 16-22 30-22 30z" fill="url(#gHeart)" stroke="#9f1239" stroke-width="2" stroke-linejoin="round"/>
       <ellipse cx="21" cy="21" rx="3.2" ry="5" transform="rotate(-25 21 21)" fill="#ffffff" opacity="0.5"/>
     </svg>
-
     <svg class="prop-3d p-smile-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="70%" stop-color="#facc15"/>
-          <stop offset="100%" stop-color="#eab308"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gSmile" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef08a"/><stop offset="70%" stop-color="#facc15"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs>
       <circle cx="32" cy="32" r="23" fill="url(#gSmile)" stroke="#ca8a04" stroke-width="2"/>
       <circle cx="24" cy="27" r="3" fill="#422006"/>
       <circle cx="40" cy="27" r="3" fill="#422006"/>
       <path d="M21 37c2.5 5 6.5 7.5 11 7.5s8.5-2.5 11-7.5" stroke="#422006" stroke-width="3" stroke-linecap="round"/>
     </svg>
-
     <svg class="prop-3d p-bolt-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#0284c7"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gBolt" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
       <polygon points="36,7 14,36 30,36 26,57 50,28 34,28" fill="url(#gBolt)" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
     </svg>
-
     <svg class="prop-3d p-note-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#f472b6"/>
-          <stop offset="100%" stop-color="#db2777"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gNote" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
       <rect x="14" y="10" width="36" height="44" rx="7" fill="url(#gNote)" stroke="#9d174d" stroke-width="2"/>
       <path d="M22 23h20M22 32h20M22 41h13" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
     </svg>
-
     <svg class="prop-3d p-ruler-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#2dd4bf"/>
-          <stop offset="100%" stop-color="#0d9488"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gRuler" x1="10" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0d9488"/></linearGradient></defs>
       <rect x="10" y="22" width="44" height="18" rx="4" transform="rotate(-16 32 31)" fill="url(#gRuler)" stroke="#115e59" stroke-width="2"/>
       <path d="M21 24l2.5 5M28 22l2 4M35 20l2.5 5M42 18l2 4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
-
     <svg class="prop-3d p-flask-2" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#c084fc"/>
-          <stop offset="100%" stop-color="#7e22ce"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gFlask2" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#7e22ce"/></linearGradient></defs>
       <rect x="25" y="8" width="14" height="5" rx="2.5" fill="#6b21a8"/>
       <path d="M27.5 13v10.5L15 47a4.5 4.5 0 0 0 4 6.5h26a4.5 4.5 0 0 0 4-6.5L36.5 23.5V13h-9z" fill="url(#gFlask2)" stroke="#581c87" stroke-width="2"/>
     </svg>
-
     <svg class="prop-3d p-cool-1" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#fde047"/>
-          <stop offset="100%" stop-color="#f97316"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="gCool" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>
       <circle cx="32" cy="32" r="22" fill="url(#gCool)" stroke="#c2410c" stroke-width="2"/>
       <rect x="17" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
       <rect x="35" y="23" width="12" height="8" rx="2" fill="#0f172a"/>
@@ -888,13 +579,15 @@
         <div class="modal-num" id="qNum">#1</div>
         <button class="btn-back-card" id="backCardBtn" type="button">← Назад</button>
       </div>
-      <div class="card-media" id="qMedia">
-        <img id="qImg" alt="" loading="lazy" />
+      <div class="modal-scroll-body" id="qScrollBody">
+        <div class="card-media" id="qMedia">
+          <img id="qImg" alt="" loading="lazy" />
+        </div>
+        <div class="modal-box" id="qText"></div>
+        <div class="options-box" id="optionsBox"></div>
+        <div class="target-pick-row" id="targetPickRow" style="display:none;"></div>
+        <div class="answer-box" id="aText"></div>
       </div>
-      <div class="modal-box" id="qText"></div>
-      <div class="options-box" id="optionsBox"></div>
-      <div class="target-pick-row" id="targetPickRow" style="display:none;"></div>
-      <div class="answer-box" id="aText"></div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="showOptsBtn" style="display:none;">Показать варианты</button>
         <button class="btn btn-primary" id="checkOptBtn" style="display:none;" disabled>Проверить</button>
@@ -940,68 +633,47 @@
 
       const DIFFICULTY_RULES = {
         normal: [
-          "Уровень: 'normal' (обычные школьные знания).",
-          "Бери понятные базовые вещи из школьного уровня по теме — без сложной теории и без перегруза.",
-          "Избегай слишком детских вопросов-угадаек и вопросов, где ответ уже лежит в самом тексте вопроса.",
-          "Опирайся на привычные, проверенные факты и не смешивай разные сущности или миры в одном вопросе."
+          "Уровень: 'normal' (уверенный школьный уровень для указанного класса).",
+          "Бери содержательные вопросы по теме — НЕ слишком лёгкие/детские (никаких примитивных примеров вроде 6×3 и очевидных догадок).",
+          "Ответ не должен быть очевиден из формулировки вопроса.",
+          "Опирайся на проверенные факты и не смешивай разные сущности в одном вопросе."
         ].join(" "),
         hard: [
-          "Уровень: 'hard' (чуть более продвинутые школьные знания).",
-          "Бери школьную базу чуть глубже обычного — точные детали, причинно-следственные связи или конкретные факты по теме, но без запредельной вузовской сложности и без выдуманных деталей.",
-          "Если в каком-то сложном вопросе есть хоть малейшая неуверенность в точности факта, спокойнее и надёжнее задать более простой и проверенный школьный вопрос, чем рисковать и ошибиться."
+          "Уровень: 'hard' (повышенный школьный уровень внутри программы класса).",
+          "Бери более глубокие связи, детали или рассуждения по теме, но НЕ перегибай в олимпиадный/вузовский трэш и НЕ выдумывай несуществующие факты.",
+          "Если в сложном вопросе есть хоть малейшее сомнение в факте — замени на более простой, но точный школьный вопрос."
         ].join(" ")
       };
 
       const LANGUAGE_RULES = {
-        ru: "Язык ответа: РУССКИЙ. Пиши вопросы, варианты и ответы естественно на русском языке, без буквального калькирования с других языков.",
-        uz: "Javob tili: O'ZBEK TILI. Savol, variant va javoblarni ravon va tushunarli o'zbek tilida yoz. Ruscha yoki inglizcha jumlalarni so'zma-so'z tarjima qilma, bir xil alifboda yoz.",
+        ru: "Язык ответа: РУССКИЙ. Пиши вопросы, варианты и ответы естественно на русском языке, без буквального калькирования.",
+        uz: "Javob tili: O'ZBEK TILI. Savol, variant va javoblarni ravon va tushunarli o'zbek tilida yoz.",
         en: "Response language: ENGLISH. Write clear, natural questions, options, and answers in English."
       };
 
       const SYSTEM_PROMPT = [
         "Ты помогаешь составлять вопросы для школьной викторины SinfBattle AI.",
         "На вход даются тема, число карточек N, уровень сложности ('normal' или 'hard') и язык ('ru', 'uz' или 'en').",
-        "Как лучше составлять карточки:",
-        "- Используй только реальные, проверенные факты. Если по сложному факту нет полной уверенности, лучше выбрать более простой проверенный факт по теме.",
-        "- Не придумывай факты из воздуха и не склеивай разные факты/авторов/понятия в один вопрос.",
-        "- Для каждой карточки заполни понятный вопрос ('q'), точный короткий ответ ('a'), массив ровно из 4 неповторяющихся вариантов ответа ('opts') и индекс правильного варианта ('correct': 0, 1, 2 или 3).",
-        "- Один из элементов 'opts' должен соответствовать ответу 'a', а остальные три — правдоподобные дистракторы той же тематики.",
+        "Строгие правила фактологии и анти-галлюцинаций:",
+        "- Используй ТОЛЬКО реальные, проверенные школьные факты. Запрещено выдумывать даты, цитаты, термины, формулы или несуществующие детали.",
+        "- Не склеивай разные сущности, авторов или события в один вопрос.",
+        "- Запрещены спойлеры: не пиши сам ответ, ключевые подсказки, имена героев/персонажей или уникальные термины из ответа в поле 'img'.",
+        "- Поле 'img': ВСЕГДА заполняй короткий безопасный открытый запрос на английском (1–3 слова) по общей теме/обстановке/символу (например: 'world map', 'classroom desk', 'ancient castle', 'science lab', 'sports stadium'). Никаких NSFW, обнажённой натуры, шок-контента или картин с ню.",
+        "- Для каждой карточки заполни понятный вопрос ('q'), точный короткий ответ ('a'), массив ровно из 4 неповторяющихся вариантов ('opts') и индекс правильного ответа ('correct': 0, 1, 2 или 3).",
         "- Верни ровно N карточек в формате JSON без markdown-обёрток:",
-        '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"короткий запрос на английском 1-3 слова"}]}',
-        "- Поле 'img': ВСЕГДА заполняй короткий конкретный запрос на английском (1–3 слова) по объекту, месту, символу, явлению или ключевому слову вопроса/темы, который поможет подобрать иллюстрацию и не выдаёт ответ напрямую."
+        '{"cards":[{"q":"вопрос","a":"ответ","opts":["вар1","вар2","вар3","вар4"],"correct":0,"img":"open safe topic"}]}'
       ].join("\n");
 
       const I18N = {
         ru: {
-          placeholder: "Тема, класс...",
-          langTitle: "Язык",
-          saved: "Сохранённые",
-          team: "Команда",
-          next: "Далее",
-          showOpts: "Показать варианты",
-          checkOpt: "Проверить",
-          backCard: "← Назад",
-          apply: "Применить",
-          correct: "Верно",
-          wrong: "Неверно",
-          verdictRight: "Верно!",
-          verdictWrong: "Неверно!",
-          rightAnswerPrefix: "Правильный ответ:",
-          winner: "Победитель",
-          draw: "Ничья",
-          pts: "очк.",
-          emptySaved: "Пока пусто",
-          open: "Открыть",
-          diffNormal: "Нормальный",
-          diffHard: "Сложный",
-          modeMcq: "С вариантами",
-          modeOpen: "Без вариантов",
-          minesOn: "Мины: Вкл",
-          minesOff: "Мины: Выкл",
-          soundOn: "Звук: Вкл",
-          soundOff: "Звук: Выкл",
-          loadStart: "Подбираем вопросы…",
-          loadMore: "Добираем карточки и проверяем ответы…",
+          placeholder: "Тема, класс...", langTitle: "Язык", saved: "Сохранённые", team: "Команда",
+          next: "Далее", showOpts: "Показать варианты", checkOpt: "Проверить", backCard: "← Назад",
+          apply: "Применить", correct: "Верно", wrong: "Неверно", verdictRight: "Верно!",
+          verdictWrong: "Неверно!", rightAnswerPrefix: "Правильный ответ:", winner: "Победитель",
+          draw: "Ничья", pts: "очк.", emptySaved: "Пока пусто", open: "Открыть",
+          diffNormal: "Нормальный", diffHard: "Сложный", modeMcq: "С вариантами", modeOpen: "Без вариантов",
+          minesOn: "Мины: Вкл", minesOff: "Мины: Выкл", soundOn: "Звук: Вкл", soundOff: "Звук: Выкл",
+          loadStart: "Подбираем вопросы…", loadMore: "Добираем карточки и проверяем ответы…",
           errNoKeys: "Не настроены секреты API-ключей (GEMINI_API_KEY / GROQ_API_KEY) в Cloudflare Worker.",
           errOffline: "Нет подключения к интернету. Проверь сеть и попробуй снова.",
           errRateLimit: "Превышен лимит запросов к ИИ (HTTP 429). Подожди немного и попробуй снова.",
@@ -1009,48 +681,22 @@
           errWorker: "Ошибка прокси/сервера ИИ. Проверь работу Cloudflare Worker и доступность моделей.",
           errGeneric: "Не удалось сгенерировать карточки: ответ ИИ не прошёл проверку или сервер недоступен.",
           warnPartial: "Часть карточек не удалось догрузить — игра запущена с доступным набором.",
-          spBadge: "Мина / Сюрприз",
-          spTake10Title: "Забрать баллы",
+          spBadge: "Мина / Сюрприз", spTake10Title: "Забрать баллы",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} забирает ${amount} очк. у команды «${targetName}».`,
-          spGive10Title: "Отдать 10 баллов",
-          spGive10Desc: (teamName, targetName) => `${teamName} отдаёт до 10 баллов команде «${targetName}».`,
-          spSwapTitle: "Обмен баллами",
-          spSwapDesc: (teamName, targetName) => `${teamName} меняется баллами с командой «${targetName}».`,
-          spFirstTitle: "На 1-е место",
-          spFirstDesc: (teamName, nextScore) => `${teamName} выходит на 1-е место и получает ${nextScore} очк.`,
-          spLastTitle: "На последнее место",
-          spLastDesc: (teamName, nextScore) => `${teamName} падает на последнее место и получает ${nextScore} очк.`
+          spGive10Title: "Отдать 10 баллов", spGive10Desc: (teamName, targetName) => `${teamName} отдаёт до 10 баллов команде «${targetName}».`,
+          spSwapTitle: "Обмен баллами", spSwapDesc: (teamName, targetName) => `${teamName} меняется баллами с командой «${targetName}».`,
+          spFirstTitle: "На 1-е место", spFirstDesc: (teamName, nextScore) => `${teamName} выходит на 1-е место и получает ${nextScore} очк.`,
+          spLastTitle: "На последнее место", spLastDesc: (teamName, nextScore) => `${teamName} падает на последнее место и получает ${nextScore} очк.`
         },
         uz: {
-          placeholder: "Mavzu, sinf...",
-          langTitle: "Til",
-          saved: "Saqlanganlar",
-          team: "Jamoa",
-          next: "Keyingi",
-          showOpts: "Variantlarni ko'rsatish",
-          checkOpt: "Tekshirish",
-          backCard: "← Ortga",
-          apply: "Qo'llash",
-          correct: "To'g'ri",
-          wrong: "Noto'g'ri",
-          verdictRight: "To'g'ri!",
-          verdictWrong: "Noto'g'ri!",
-          rightAnswerPrefix: "To'g'ri javob:",
-          winner: "G'olib",
-          draw: "Durang",
-          pts: "ball",
-          emptySaved: "Hozircha bo'sh",
-          open: "Ochish",
-          diffNormal: "Oddiy",
-          diffHard: "Qiyin",
-          modeMcq: "Variantli",
-          modeOpen: "Variantsiz",
-          minesOn: "Minalar: Yoniq",
-          minesOff: "Minalar: O'chiq",
-          soundOn: "Ovoz: Yoniq",
-          soundOff: "Ovoz: O'chiq",
-          loadStart: "Savollar tayyorlanmoqda…",
-          loadMore: "Kartochkalar to'ldirilmoqda va tekshirilmoqda…",
+          placeholder: "Mavzu, sinf...", langTitle: "Til", saved: "Saqlanganlar", team: "Jamoa",
+          next: "Keyingi", showOpts: "Variantlarni ko'rsatish", checkOpt: "Tekshirish", backCard: "← Ortga",
+          apply: "Qo'llash", correct: "To'g'ri", wrong: "Noto'g'ri", verdictRight: "To'g'ri!",
+          verdictWrong: "Noto'g'ri!", rightAnswerPrefix: "To'g'ri javob:", winner: "G'olib",
+          draw: "Durang", pts: "ball", emptySaved: "Hozircha bo'sh", open: "Ochish",
+          diffNormal: "Oddiy", diffHard: "Qiyin", modeMcq: "Variantli", modeOpen: "Variantsiz",
+          minesOn: "Minalar: Yoniq", minesOff: "Minalar: O'chiq", soundOn: "Ovoz: Yoniq", soundOff: "Ovoz: O'chiq",
+          loadStart: "Savollar tayyorlanmoqda…", loadMore: "Kartochkalar to'ldirilmoqda va tekshirilmoqda…",
           errNoKeys: "Cloudflare Worker sozlamalarida API kalitlari kiritilmagan.",
           errOffline: "Internet aloqasi yo'q. Tarmoqni tekshirib qayta urinib ko'ring.",
           errRateLimit: "AI so'rovlar limiti tugadi (429). Biroz kutib qayta urinib ko'ring.",
@@ -1058,48 +704,22 @@
           errWorker: "AI proksi/server xatosi. Cloudflare Worker holatini tekshiring.",
           errGeneric: "Kartochkalarni yaratib bo'lmadi: AI javobi noto'g'ri yoki xizmat vaqtincha ishlamayapti.",
           warnPartial: "Ba'zi kartochkalar yuklanmadi — mavjud to'plam bilan boshlandi.",
-          spBadge: "Mina / Kutilmagan holat",
-          spTake10Title: "Ball olish",
+          spBadge: "Mina / Kutilmagan holat", spTake10Title: "Ball olish",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} «${targetName}» jamoasidan ${amount} ball oladi.`,
-          spGive10Title: "10 ball berish",
-          spGive10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasiga 10 ballgacha beradi.`,
-          spSwapTitle: "Ball almashish",
-          spSwapDesc: (teamName, targetName) => `${teamName} «${targetName}» jamoasi bilan ball almashadi.`,
-          spFirstTitle: "1-o'ringa chiqish",
-          spFirstDesc: (teamName, nextScore) => `${teamName} 1-o'ringa chiqadi (${nextScore} ball bo'ladi).`,
-          spLastTitle: "Oxirgi o'ringa tushish",
-          spLastDesc: (teamName, nextScore) => `${teamName} oxirgi o'ringa tushadi (${nextScore} ball bo'ladi).`
+          spGive10Title: "10 ball berish", spGive10Desc: (teamName, targetName) => `${teamName} «${targetName}» jamoasiga 10 ballgacha beradi.`,
+          spSwapTitle: "Ball almashish", spSwapDesc: (teamName, targetName) => `${teamName} «${targetName}» jamoasi bilan ball almashadi.`,
+          spFirstTitle: "1-o'ringa chiqish", spFirstDesc: (teamName, nextScore) => `${teamName} 1-o'ringa chiqadi (${nextScore} ball bo'ladi).`,
+          spLastTitle: "Oxirgi o'ringa tushish", spLastDesc: (teamName, nextScore) => `${teamName} oxirgi o'ringa tushadi (${nextScore} ball bo'ladi).`
         },
         en: {
-          placeholder: "Topic, grade...",
-          langTitle: "Language",
-          saved: "Saved",
-          team: "Team",
-          next: "Next",
-          showOpts: "Show options",
-          checkOpt: "Check",
-          backCard: "← Back",
-          apply: "Apply",
-          correct: "Correct",
-          wrong: "Incorrect",
-          verdictRight: "Correct!",
-          verdictWrong: "Incorrect!",
-          rightAnswerPrefix: "Correct answer:",
-          winner: "Winner",
-          draw: "Draw",
-          pts: "pts",
-          emptySaved: "Empty",
-          open: "Open",
-          diffNormal: "Normal",
-          diffHard: "Hard",
-          modeMcq: "With options",
-          modeOpen: "No options",
-          minesOn: "Mines: On",
-          minesOff: "Mines: Off",
-          soundOn: "Sound: On",
-          soundOff: "Sound: Off",
-          loadStart: "Preparing questions…",
-          loadMore: "Filling remaining cards and checking answers…",
+          placeholder: "Topic, grade...", langTitle: "Language", saved: "Saved", team: "Team",
+          next: "Next", showOpts: "Show options", checkOpt: "Check", backCard: "← Back",
+          apply: "Apply", correct: "Correct", wrong: "Incorrect", verdictRight: "Correct!",
+          verdictWrong: "Incorrect!", rightAnswerPrefix: "Correct answer:", winner: "Winner",
+          draw: "Draw", pts: "pts", emptySaved: "Empty", open: "Open",
+          diffNormal: "Normal", diffHard: "Hard", modeMcq: "With options", modeOpen: "No options",
+          minesOn: "Mines: On", minesOff: "Mines: Off", soundOn: "Sound: On", soundOff: "Sound: Off",
+          loadStart: "Preparing questions…", loadMore: "Filling remaining cards and checking answers…",
           errNoKeys: "API secrets (GEMINI_API_KEY / GROQ_API_KEY) are missing in Cloudflare Worker.",
           errOffline: "No internet connection. Check your network and try again.",
           errRateLimit: "AI rate limit reached (HTTP 429). Wait a moment and try again.",
@@ -1107,17 +727,12 @@
           errWorker: "AI proxy/server error. Check Cloudflare Worker response and models.",
           errGeneric: "Could not generate cards: AI output was invalid or service is temporarily unavailable.",
           warnPartial: "Some cards could not be fetched — started with the available set.",
-          spBadge: "Mine / Twist",
-          spTake10Title: "Steal points",
+          spBadge: "Mine / Twist", spTake10Title: "Steal points",
           spTake10Desc: (teamName, targetName, amount) => `${teamName} takes ${amount} pts from "${targetName}".`,
-          spGive10Title: "Give 10 points",
-          spGive10Desc: (teamName, targetName) => `${teamName} gives up to 10 points to "${targetName}".`,
-          spSwapTitle: "Swap points",
-          spSwapDesc: (teamName, targetName) => `${teamName} swaps points with "${targetName}".`,
-          spFirstTitle: "Go to 1st place",
-          spFirstDesc: (teamName, nextScore) => `${teamName} jumps to 1st place (${nextScore} pts).`,
-          spLastTitle: "Drop to last place",
-          spLastDesc: (teamName, nextScore) => `${teamName} drops to last place (${nextScore} pts).`
+          spGive10Title: "Give 10 points", spGive10Desc: (teamName, targetName) => `${teamName} gives up to 10 points to "${targetName}".`,
+          spSwapTitle: "Swap points", spSwapDesc: (teamName, targetName) => `${teamName} swaps points with "${targetName}".`,
+          spFirstTitle: "Go to 1st place", spFirstDesc: (teamName, nextScore) => `${teamName} jumps to 1st place (${nextScore} pts).`,
+          spLastTitle: "Drop to last place", spLastDesc: (teamName, nextScore) => `${teamName} drops to last place (${nextScore} pts).`
         }
       };
 
@@ -1126,50 +741,27 @@
       let activeImageToken = 0;
 
       let state = {
-        lang: "ru",
-        teamsCount: 2,
-        cardsCount: 24,
-        difficulty: "normal",
-        optionsMode: "mcq",
-        minesEnabled: true,
-        soundEnabled: true,
-        topic: "",
-        scores: [0, 0],
-        turn: 0,
-        used: [],
-        activeCard: null,
-        selectedTarget: null,
-        selectedOptionIdx: null,
-        specials: {},
-        cards: []
+        lang: "ru", teamsCount: 2, cardsCount: 24, difficulty: "normal",
+        optionsMode: "mcq", minesEnabled: true, soundEnabled: true,
+        topic: "", scores: [0, 0], turn: 0, used: [], activeCard: null,
+        selectedTarget: null, selectedOptionIdx: null, specials: {}, cards: []
       };
 
       let fxTimer = null;
       let audioCtx = null;
-
-      let loaderRaf = null;
-      let loaderHopTimer = null;
-      let loaderPhaseTimer = null;
-      let loaderActive = false;
-      let loaderStartTime = 0;
-      let loaderMode = "circle";
+      let loaderRaf = null, loaderHopTimer = null, loaderPhaseTimer = null;
+      let loaderActive = false, loaderStartTime = 0, loaderMode = "circle";
 
       const el = (id) => document.getElementById(id);
       function t() { return I18N[state.lang] || I18N.ru; }
       function teamName(idx) { return `${t().team} ${idx + 1}`; }
-
-      function setLoaderLabel(text) {
-        const lbl = el("loaderLabel");
-        if (lbl) lbl.textContent = text;
-      }
+      function setLoaderLabel(text) { const lbl = el("loaderLabel"); if (lbl) lbl.textContent = text; }
 
       function triggerRowTapBounce(dots) {
         dots.forEach((dot, idx) => {
           setTimeout(() => {
             if (!loaderActive || loaderMode !== "row") return;
-            dot.classList.remove("hop");
-            void dot.offsetWidth;
-            dot.classList.add("hop");
+            dot.classList.remove("hop"); void dot.offsetWidth; dot.classList.add("hop");
           }, idx * 105);
         });
       }
@@ -1178,42 +770,18 @@
         if (!loaderActive) return;
         const dots = document.querySelectorAll("#morphStage .morph-dot");
         if (!dots.length) return;
-
         const elapsed = (now - loaderStartTime) * 0.001;
         const orbitAngle = elapsed * 3.1;
         const radius = 8.5;
-
         dots.forEach((dot, idx) => {
           const baseAngle = orbitAngle + (idx * Math.PI) / 2;
-          const circleX = Math.cos(baseAngle) * radius;
-          const circleY = Math.sin(baseAngle) * radius * 0.85;
-
-          const rowX = (idx - 1.5) * 14;
-          const rowY = 0;
-
-          const barX = (idx - 1.5) * 9.5;
-          const barY = 0;
-
-          let x = circleX;
-          let y = circleY;
-
-          if (loaderMode === "row") {
-            x = rowX;
-            y = rowY;
-            dot.classList.remove("is-bar");
-          } else if (loaderMode === "bar") {
-            x = barX;
-            y = barY;
-            dot.classList.add("is-bar");
-          } else {
-            x = circleX;
-            y = circleY;
-            dot.classList.remove("is-bar");
-          }
-
+          let x = Math.cos(baseAngle) * radius;
+          let y = Math.sin(baseAngle) * radius * 0.85;
+          if (loaderMode === "row") { x = (idx - 1.5) * 14; y = 0; dot.classList.remove("is-bar"); }
+          else if (loaderMode === "bar") { x = (idx - 1.5) * 9.5; y = 0; dot.classList.add("is-bar"); }
+          else { dot.classList.remove("is-bar"); }
           dot.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
         });
-
         loaderRaf = requestAnimationFrame(runMorphFrame);
       }
 
@@ -1222,60 +790,36 @@
         const pill = el("loaderPill");
         const dots = document.querySelectorAll("#morphStage .morph-dot");
         if (!pill || !dots.length) return;
-
-        loaderActive = true;
-        loaderStartTime = performance.now();
-        loaderMode = "circle";
+        loaderActive = true; loaderStartTime = performance.now(); loaderMode = "circle";
         setLoaderLabel(initialText || t().loadStart);
         pill.classList.add("active");
-
         loaderRaf = requestAnimationFrame(runMorphFrame);
-
         let step = 0;
         const cycleModes = () => {
           if (!loaderActive) return;
           step = (step + 1) % 3;
-          if (step === 0) {
-            loaderMode = "circle";
-          } else if (step === 1) {
-            loaderMode = "row";
-            triggerRowTapBounce(dots);
-            loaderHopTimer = setInterval(() => {
-              if (!loaderActive || loaderMode !== "row") return;
-              triggerRowTapBounce(dots);
-            }, 680);
+          if (step === 0) loaderMode = "circle";
+          else if (step === 1) {
+            loaderMode = "row"; triggerRowTapBounce(dots);
+            loaderHopTimer = setInterval(() => { if (loaderActive && loaderMode === "row") triggerRowTapBounce(dots); }, 680);
           } else {
-            if (loaderHopTimer) {
-              clearInterval(loaderHopTimer);
-              loaderHopTimer = null;
-            }
+            if (loaderHopTimer) { clearInterval(loaderHopTimer); loaderHopTimer = null; }
             loaderMode = "bar";
           }
           loaderPhaseTimer = setTimeout(cycleModes, step === 1 ? 1450 : 1050);
         };
-
         loaderPhaseTimer = setTimeout(cycleModes, 1100);
       }
 
       function stopMorphLoader() {
         loaderActive = false;
-        if (loaderRaf) {
-          cancelAnimationFrame(loaderRaf);
-          loaderRaf = null;
-        }
-        if (loaderHopTimer) {
-          clearInterval(loaderHopTimer);
-          loaderHopTimer = null;
-        }
-        if (loaderPhaseTimer) {
-          clearTimeout(loaderPhaseTimer);
-          loaderPhaseTimer = null;
-        }
+        if (loaderRaf) { cancelAnimationFrame(loaderRaf); loaderRaf = null; }
+        if (loaderHopTimer) { clearInterval(loaderHopTimer); loaderHopTimer = null; }
+        if (loaderPhaseTimer) { clearTimeout(loaderPhaseTimer); loaderPhaseTimer = null; }
         const pill = el("loaderPill");
         if (pill) pill.classList.remove("active");
         document.querySelectorAll("#morphStage .morph-dot").forEach((dot) => {
-          dot.classList.remove("hop", "is-bar");
-          dot.style.transform = "translate(-50%, -50%)";
+          dot.classList.remove("hop", "is-bar"); dot.style.transform = "translate(-50%, -50%)";
         });
       }
 
@@ -1283,12 +827,8 @@
         if (!state.soundEnabled) return null;
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return null;
-        if (!audioCtx) {
-          audioCtx = new Ctx();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
         return audioCtx;
       }
 
@@ -1300,76 +840,43 @@
         const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-        if (endFreq !== null) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
-        }
+        if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(peakGain, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + duration + 0.02);
       }
 
-      function sfxOpenCard() {
-        playTone(420, 0.085, "sine", 0, 0.08, 540);
-      }
-
-      function sfxShowOptions() {
-        playTone(480, 0.075, "triangle", 0, 0.08, 600);
-      }
-
-      function sfxCorrect() {
-        playTone(523.25, 0.11, "triangle", 0, 0.11);
-        playTone(659.25, 0.16, "triangle", 0.085, 0.12);
-      }
-
-      function sfxWrong() {
-        playTone(230, 0.15, "sine", 0, 0.11, 170);
-      }
-
+      function sfxOpenCard() { playTone(420, 0.085, "sine", 0, 0.08, 540); }
+      function sfxShowOptions() { playTone(480, 0.075, "triangle", 0, 0.08, 600); }
+      function sfxCorrect() { playTone(523.25, 0.11, "triangle", 0, 0.11); playTone(659.25, 0.16, "triangle", 0.085, 0.12); }
+      function sfxWrong() { playTone(230, 0.15, "sine", 0, 0.11, 170); }
       function sfxWinner() {
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((n, idx) => {
-          const isLast = idx === notes.length - 1;
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+          const isLast = idx === 3;
           playTone(n, isLast ? 0.32 : 0.12, "triangle", idx * 0.09, isLast ? 0.13 : 0.09);
         });
       }
 
       function showStatus(message, type = "error") {
-        const banner = el("statusBanner");
-        const textEl = el("statusText");
+        const banner = el("statusBanner"), textEl = el("statusText");
         if (!banner || !textEl) return;
         textEl.textContent = message;
         banner.className = "status-banner visible" + (type === "warn" ? " warn" : "");
       }
-
-      function hideStatus() {
-        const banner = el("statusBanner");
-        if (banner) banner.classList.remove("visible");
-      }
+      function hideStatus() { const banner = el("statusBanner"); if (banner) banner.classList.remove("visible"); }
 
       function formatAiError(err) {
         const tr = t();
-        if (typeof navigator !== "undefined" && navigator.onLine === false) {
-          return tr.errOffline;
-        }
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return tr.errOffline;
         const status = Number(err?.status || 0);
         const msg = String(err?.message || "");
         if (err?.code === "NO_KEYS") return tr.errNoKeys;
-        if (status === 429 || /\b429\b|rate.?limit|quota|too many requests|resource_exhausted/i.test(msg)) {
-          return tr.errRateLimit;
-        }
-        if (status === 401 || status === 403 || /\b(401|403)\b|api.?key|unauthorized|forbidden|invalid.*key/i.test(msg)) {
-          return tr.errAuth;
-        }
-        if (status >= 500 || /worker|proxy|upstream|bad gateway|gateway timeout/i.test(msg)) {
-          return tr.errWorker;
-        }
-        if (err?.name === "TypeError" || /failed to fetch|network|load failed/i.test(msg)) {
-          return tr.errOffline;
-        }
+        if (status === 429 || /\b429\b|rate.?limit|quota|too many requests|resource_exhausted/i.test(msg)) return tr.errRateLimit;
+        if (status === 401 || status === 403 || /\b(401|403)\b|api.?key|unauthorized|forbidden|invalid.*key/i.test(msg)) return tr.errAuth;
+        if (status >= 500 || /worker|proxy|upstream|bad gateway|gateway timeout/i.test(msg)) return tr.errWorker;
+        if (err?.name === "TypeError" || /failed to fetch|network|load failed/i.test(msg)) return tr.errOffline;
         return tr.errGeneric;
       }
 
@@ -1394,31 +901,19 @@
         el("minesOffBtn").textContent = tr.minesOff;
         el("soundOnBtn").textContent = tr.soundOn;
         el("soundOffBtn").textContent = tr.soundOff;
-
-        if (loaderActive) {
-          setLoaderLabel(tr.loadStart);
-        }
-
-        document.querySelectorAll(".lang-opt").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.lang === state.lang);
-        });
+        if (loaderActive) setLoaderLabel(tr.loadStart);
+        document.querySelectorAll(".lang-opt").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === state.lang));
         renderTeams();
         updateSavedBadge();
       }
 
       function buildSpecialsMap(cardsCount, teamsCount, minesEnabled = true) {
-        if (!minesEnabled) return {};
-        const totalSpecials = cardsCount === 16 ? 4 : 6;
-        const lightCount = totalSpecials / 2;
-        const heavyCount = totalSpecials / 2;
-
-        const lightPool = teamsCount >= 2
-          ? ["take10", "give10", "take10", "give10"]
-          : ["take10", "give10"];
-        const heavyPool = teamsCount >= 2
-          ? ["first", "last", "swap", "first", "last", "swap"]
-          : ["first", "last", "first", "last"];
-
+        if (!minesEnabled || cardsCount < 4) return {};
+        const totalSpecials = Math.min(cardsCount === 16 ? 4 : 6, Math.floor(cardsCount / 2));
+        const lightCount = Math.ceil(totalSpecials / 2);
+        const heavyCount = Math.max(0, totalSpecials - lightCount);
+        const lightPool = teamsCount >= 2 ? ["take10", "give10", "take10", "give10"] : ["take10", "give10"];
+        const heavyPool = teamsCount >= 2 ? ["first", "last", "swap", "first", "last", "swap"] : ["first", "last", "first", "last"];
         const shuffle = (arr) => {
           const copy = [...arr];
           for (let i = copy.length - 1; i > 0; i--) {
@@ -1427,69 +922,36 @@
           }
           return copy;
         };
-
-        const chosen = [
-          ...shuffle(lightPool).slice(0, lightCount),
-          ...shuffle(heavyPool).slice(0, heavyCount)
-        ];
-        const shuffledEffects = shuffle(chosen);
-
-        const numbers = Array.from({ length: cardsCount }, (_, idx) => idx + 1);
-        const pickedNumbers = shuffle(numbers).slice(0, totalSpecials);
-
+        const chosen = shuffle([...shuffle(lightPool).slice(0, lightCount), ...shuffle(heavyPool).slice(0, heavyCount)]);
+        const pickedNumbers = shuffle(Array.from({ length: cardsCount }, (_, idx) => idx + 1)).slice(0, totalSpecials);
         const map = {};
-        pickedNumbers.forEach((cellNum, i) => {
-          map[cellNum] = shuffledEffects[i];
-        });
+        pickedNumbers.forEach((cellNum, i) => { map[cellNum] = chosen[i]; });
         return map;
       }
 
       function getOtherTeamIndices(activeIdx) {
         const others = [];
-        for (let i = 0; i < state.teamsCount; i++) {
-          if (i !== activeIdx) others.push(i);
-        }
+        for (let i = 0; i < state.teamsCount; i++) if (i !== activeIdx) others.push(i);
         return others;
       }
 
       function previewSpecialScore(effect, activeIdx, targetIdx) {
-        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+        const scores = Array.from({ length: state.teamsCount }, (_, i) => Number(state.scores[i]) || 0);
         const cur = scores[activeIdx] ?? 0;
         const others = getOtherTeamIndices(activeIdx);
         const opp = targetIdx != null ? (scores[targetIdx] ?? 0) : (others.length ? (scores[others[0]] ?? 0) : cur);
-
-        if (effect === "first") {
-          const maxScore = Math.max(...scores);
-          const baseTop = maxScore > cur ? maxScore : cur;
-          return baseTop + 10;
-        }
-        if (effect === "last") {
-          const minScore = Math.min(...scores);
-          const baseLow = minScore < cur ? minScore : cur;
-          return Math.max(0, baseLow - 10);
-        }
-        if (effect === "take10") {
-          return targetIdx != null ? cur + Math.min(10, opp) : cur + 10;
-        }
-        if (effect === "give10") {
-          return Math.max(0, cur - 10);
-        }
-        if (effect === "swap") {
-          return opp;
-        }
+        if (effect === "first") return Math.max(...scores, cur) + 10;
+        if (effect === "last") return Math.max(0, Math.min(...scores, cur) - 10);
+        if (effect === "take10") return targetIdx != null ? cur + Math.min(10, opp) : cur + 10;
+        if (effect === "give10") return Math.max(0, cur - 10);
+        if (effect === "swap") return opp;
         return cur;
       }
 
       function triggerFullScreenFx(kind) {
-        const overlay = el("fxOverlay");
-        const emojiEl = el("fxEmoji");
+        const overlay = el("fxOverlay"), emojiEl = el("fxEmoji");
         if (!overlay || !emojiEl) return;
-
-        if (fxTimer) {
-          clearTimeout(fxTimer);
-          fxTimer = null;
-        }
-
+        if (fxTimer) { clearTimeout(fxTimer); fxTimer = null; }
         const map = {
           bomb: { cls: "fx-bomb", emoji: "💣" },
           cry:  { cls: "fx-cry",  emoji: "😭" },
@@ -1498,15 +960,11 @@
         };
         const cfg = map[kind];
         if (!cfg) return;
-
         overlay.className = `fx-overlay ${cfg.cls}`;
         emojiEl.textContent = cfg.emoji;
         void overlay.offsetWidth;
         overlay.classList.add("active");
-
-        fxTimer = setTimeout(() => {
-          overlay.classList.remove("active");
-        }, 1460);
+        fxTimer = setTimeout(() => overlay.classList.remove("active"), 1460);
       }
 
       function fxKindForSpecial(effect) {
@@ -1516,15 +974,12 @@
         return "fire";
       }
 
+      const BLOCKED_MEDIA_TERMS = /\b(nude|naked|nsfw|porn|erotic|topless|lingerie|bikini|fetish|gore|blood|skull|corpus|painting|artwork|sculpture|museum|portrait|wikimedia)\b/i;
+
       function sanitizeImageQuery(rawImg) {
         if (rawImg === null || rawImg === undefined) return null;
-        const words = String(rawImg)
-          .replace(/[^a-zA-Z0-9\s-]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean)
-          .slice(0, 3);
+        const cleaned = String(rawImg).replace(BLOCKED_MEDIA_TERMS, " ");
+        const words = cleaned.replace(/[^a-zA-Z0-9\s-]/g, " ").replace(/\s+/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 3);
         const str = words.join(" ").trim();
         if (!str || /^(null|none|n\/a|undefined|-|image|photo|picture)$/i.test(str)) return null;
         if (str.length < 2 || str.length > 50) return null;
@@ -1535,32 +990,14 @@
         const list = [];
         const aiImg = sanitizeImageQuery(card?.img);
         if (aiImg) list.push(aiImg);
-
-        const qWords = String(card?.q || "")
-          .replace(/[^a-zA-Z0-9\s-]/g, " ")
-          .split(/\s+/)
-          .filter(w => w.length >= 3)
-          .slice(0, 2)
-          .join(" ")
-          .trim();
-        if (qWords.length >= 2) list.push(qWords);
-
         const topicClean = sanitizeImageQuery(topic);
         if (topicClean) list.push(topicClean);
-
         const topicLower = String(topic || "").toLowerCase();
-        if (/истор|history|tarix/i.test(topicLower)) {
-          list.push("ancient monument", "history");
-        } else if (/географ|geography|geografiya/i.test(topicLower)) {
-          list.push("world map", "landscape");
-        } else if (/биол|biology|biologiya/i.test(topicLower)) {
-          list.push("nature cell", "science");
-        } else if (/физ|physics|fizika|хим|chemistry|kimyo/i.test(topicLower)) {
-          list.push("laboratory science", "physics");
-        } else {
-          list.push("knowledge book", "classroom");
-        }
-
+        if (/истор|history|tarix/i.test(topicLower)) list.push("ancient architecture", "world map");
+        else if (/географ|geography|geografiya/i.test(topicLower)) list.push("world map", "mountain landscape");
+        else if (/биол|biology|biologiya/i.test(topicLower)) list.push("botanical garden", "nature forest");
+        else if (/физ|physics|fizika|хим|chemistry|kimyo/i.test(topicLower)) list.push("science laboratory", "solar system");
+        else list.push("classroom desk", "library books");
         return [...new Set(list)].slice(0, 3);
       }
 
@@ -1571,11 +1008,8 @@
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) return null;
           return await res.json();
-        } catch {
-          return null;
-        } finally {
-          clearTimeout(timer);
-        }
+        } catch { return null; }
+        finally { clearTimeout(timer); }
       }
 
       async function searchWikipediaThumb(query) {
@@ -1583,7 +1017,8 @@
         const data = await fetchWithQuickTimeout(url, 2200);
         const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
         for (const p of pages) {
-          if (p?.thumbnail?.source) return p.thumbnail.source;
+          const src = p?.thumbnail?.source;
+          if (src && !BLOCKED_MEDIA_TERMS.test(src)) return src;
         }
         return null;
       }
@@ -1595,7 +1030,7 @@
         for (const p of pages) {
           const info = p?.imageinfo?.[0];
           const src = info?.thumburl || info?.url || null;
-          if (src && !/\.svg(\?|$)/i.test(src)) return src;
+          if (src && !/\.svg(\?|$)/i.test(src) && !BLOCKED_MEDIA_TERMS.test(src)) return src;
         }
         return null;
       }
@@ -1604,61 +1039,31 @@
         const candidates = buildFastImageQueries(card, topic);
         const cacheKey = candidates.join("|").toLowerCase();
         if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
-
         for (const candidate of candidates) {
-          let src = await searchWikipediaThumb(candidate);
-          if (!src) {
-            src = await searchCommonsThumb(candidate);
-          }
-          if (src) {
-            imageCache.set(cacheKey, src);
-            return src;
-          }
+          const src = (await searchWikipediaThumb(candidate)) || (await searchCommonsThumb(candidate));
+          if (src) { imageCache.set(cacheKey, src); return src; }
         }
-
         imageCache.set(cacheKey, null);
         return null;
       }
 
       function hideCardMedia() {
-        const media = el("qMedia");
-        const img = el("qImg");
+        const media = el("qMedia"), img = el("qImg");
         if (!media || !img) return;
-        media.classList.remove("visible");
-        img.removeAttribute("src");
-        img.alt = "";
+        media.classList.remove("visible"); img.removeAttribute("src"); img.alt = "";
       }
 
       async function loadCardMedia(card) {
         const token = ++activeImageToken;
         hideCardMedia();
         if (!card) return;
-
         const src = await resolveCardImageFast(card, state.topic);
         if (token !== activeImageToken || !src) return;
-
-        const media = el("qMedia");
-        const img = el("qImg");
+        const media = el("qMedia"), img = el("qImg");
         if (!media || !img) return;
-
-        const revealTimer = setTimeout(() => {
-          if (token === activeImageToken && img.src) {
-            media.classList.add("visible");
-          }
-        }, 900);
-
-        img.onload = () => {
-          clearTimeout(revealTimer);
-          if (token === activeImageToken) {
-            media.classList.add("visible");
-          }
-        };
-        img.onerror = () => {
-          clearTimeout(revealTimer);
-          if (token === activeImageToken) {
-            hideCardMedia();
-          }
-        };
+        const revealTimer = setTimeout(() => { if (token === activeImageToken && img.src) media.classList.add("visible"); }, 900);
+        img.onload = () => { clearTimeout(revealTimer); if (token === activeImageToken) media.classList.add("visible"); };
+        img.onerror = () => { clearTimeout(revealTimer); if (token === activeImageToken) hideCardMedia(); };
         img.alt = sanitizeImageQuery(card.img) || state.topic || "illustration";
         img.src = src;
       }
@@ -1670,110 +1075,69 @@
         if (cleanQ.length < 6 || cleanA.length < 1) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanQ)) return false;
         if (/^(вопрос|ответ|заглушка|placeholder|tbd|todo|test|savol|javob|\?+|\.+)$/i.test(cleanA)) return false;
-        if (cleanQ.toLowerCase() === cleanA.toLowerCase()) return false;
-        return true;
+        return cleanQ.toLowerCase() !== cleanA.toLowerCase();
       }
 
-      function buildFallbackOptions(answer, topic) {
+      function buildFallbackOptions(answer) {
         const cleanAns = String(answer || "").trim();
-        const baseTopic = String(topic || "вариант").trim();
-        const distractors = [
-          `${baseTopic} — альтернатива А`,
-          `${baseTopic} — альтернатива Б`,
-          `${baseTopic} — альтернатива В`
-        ].filter(d => d.toLowerCase() !== cleanAns.toLowerCase());
-        const opts = [cleanAns, ...distractors.slice(0, 3)];
-        while (opts.length < 4) {
-          opts.push(`Вариант ${opts.length + 1}`);
-        }
+        const labels = {
+          ru: ["Вариант 1", "Вариант 2", "Вариант 3", "Вариант 4"],
+          uz: ["Variant 1", "Variant 2", "Variant 3", "Variant 4"],
+          en: ["Option 1", "Option 2", "Option 3", "Option 4"]
+        };
+        const pool = (labels[state.lang] || labels.ru).filter(d => d.toLowerCase() !== cleanAns.toLowerCase());
+        const opts = [cleanAns, ...pool.slice(0, 3)];
+        while (opts.length < 4) opts.push(`Option ${opts.length + 1}`);
         return { opts, correct: 0 };
       }
 
-      function normalizeOptions(rawOpts, rawCorrect, answer, topic) {
+      function normalizeOptions(rawOpts, rawCorrect, answer) {
         const cleanAns = String(answer || "").trim();
-        let list = Array.isArray(rawOpts)
-          ? rawOpts.map(x => String(x ?? "").replace(/\s+/g, " ").trim()).filter(Boolean)
-          : [];
-
-        const unique = [];
-        const seen = new Set();
+        let list = Array.isArray(rawOpts) ? rawOpts.map(x => String(x ?? "").replace(/\s+/g, " ").trim()).filter(Boolean) : [];
+        const unique = [], seen = new Set();
         for (const item of list) {
           const key = item.toLowerCase();
-          if (!seen.has(key)) {
-            seen.add(key);
-            unique.push(item);
-          }
+          if (!seen.has(key)) { seen.add(key); unique.push(item); }
         }
-
-        let correctIdx = Number.isInteger(rawCorrect) && rawCorrect >= 0 && rawCorrect < unique.length
-          ? rawCorrect
-          : -1;
-
+        let correctIdx = Number.isInteger(rawCorrect) && rawCorrect >= 0 && rawCorrect < unique.length ? rawCorrect : -1;
         if (correctIdx === -1 && cleanAns) {
           const foundIdx = unique.findIndex(x => x.toLowerCase() === cleanAns.toLowerCase());
-          if (foundIdx !== -1) {
-            correctIdx = foundIdx;
-          } else {
-            unique.unshift(cleanAns);
-            correctIdx = 0;
-          }
+          if (foundIdx !== -1) correctIdx = foundIdx;
+          else { unique.unshift(cleanAns); correctIdx = 0; }
         }
-
         if (unique.length < 4) {
-          const fb = buildFallbackOptions(cleanAns, topic);
+          const fb = buildFallbackOptions(cleanAns);
           for (const candidate of fb.opts) {
             const key = candidate.toLowerCase();
-            if (!seen.has(key) && unique.length < 4) {
-              seen.add(key);
-              unique.push(candidate);
-            }
+            if (!seen.has(key) && unique.length < 4) { seen.add(key); unique.push(candidate); }
           }
           if (correctIdx === -1) correctIdx = 0;
         }
-
         if (unique.length > 4) {
           const rightVal = unique[correctIdx] ?? cleanAns;
           const sliced = unique.slice(0, 4);
-          if (!sliced.includes(rightVal)) {
-            sliced[0] = rightVal;
-            correctIdx = 0;
-          } else {
-            correctIdx = sliced.indexOf(rightVal);
-          }
+          if (!sliced.includes(rightVal)) { sliced[0] = rightVal; correctIdx = 0; }
+          else correctIdx = sliced.indexOf(rightVal);
           return { opts: sliced, correct: Math.max(0, correctIdx) };
         }
-
         return { opts: unique, correct: Math.max(0, Math.min(3, correctIdx)) };
       }
 
-      function normalizeCardItem(item, topic = "") {
+      function normalizeCardItem(item) {
         const q = String(item?.q ?? item?.question ?? item?.savol ?? "").replace(/\s+/g, " ").trim();
         const a = String(item?.a ?? item?.answer ?? item?.javob ?? "").replace(/\s+/g, " ").trim();
         const img = sanitizeImageQuery(item?.img ?? item?.image ?? null);
         if (!isValidCardPair(q, a)) return null;
-        const { opts, correct } = normalizeOptions(
-          item?.opts ?? item?.options ?? null,
-          item?.correct ?? item?.correctIndex ?? null,
-          a,
-          topic
-        );
+        const { opts, correct } = normalizeOptions(item?.opts ?? item?.options ?? null, item?.correct ?? item?.correctIndex ?? null, a);
         return { q, a, opts, correct, img };
       }
 
       function decodeJsonStringFragment(rawFrag) {
-        try {
-          return JSON.parse(`"${rawFrag}"`).trim();
-        } catch {
-          return String(rawFrag || "")
-            .replace(/\\"/g, '"')
-            .replace(/\\n/g, " ")
-            .replace(/\\r/g, " ")
-            .replace(/\\t/g, " ")
-            .trim();
-        }
+        try { return JSON.parse(`"${rawFrag}"`).trim(); }
+        catch { return String(rawFrag || "").replace(/\\"/g, '"').replace(/\\n/g, " ").replace(/\\r/g, " ").replace(/\\t/g, " ").trim(); }
       }
 
-      function extractPartialCards(rawText, topic = "") {
+      function extractPartialCards(rawText) {
         const text = String(rawText || "").replace(/```json|```/gi, "");
         const found = [];
         const objRegex = /\{[^{}]*"(?:q|question|savol)"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"(?:a|answer|javob)"\s*:\s*"((?:\\.|[^"\\])*)"(?:[^{}]*"(?:img|image)"\s*:\s*(?:"((?:\\.|[^"\\])*)"|null))?[^{}]*\}/gs;
@@ -1783,109 +1147,64 @@
           const a = decodeJsonStringFragment(m[2]);
           const img = m[3] ? sanitizeImageQuery(decodeJsonStringFragment(m[3])) : null;
           if (isValidCardPair(q, a)) {
-            const { opts, correct } = normalizeOptions(null, null, a, topic);
+            const { opts, correct } = normalizeOptions(null, null, a);
             found.push({ q, a, opts, correct, img });
           }
         }
         return found;
       }
 
-      function parseAiCards(rawText, expectedCount, topic = "") {
-        let cleaned = String(rawText || "")
-          .replace(/```json|```/gi, "")
-          .trim();
-        const firstBrace = cleaned.indexOf("{");
-        const lastBrace = cleaned.lastIndexOf("}");
-        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
-        }
-
+      function parseAiCards(rawText, expectedCount) {
+        let cleaned = String(rawText || "").replace(/```json|```/gi, "").trim();
+        const firstBrace = cleaned.indexOf("{"), lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
         let cards = [];
         try {
           const parsed = JSON.parse(cleaned);
-          const rawList = Array.isArray(parsed?.cards)
-            ? parsed.cards
-            : (Array.isArray(parsed) ? parsed : []);
-          cards = rawList.map(item => normalizeCardItem(item, topic)).filter(Boolean);
-        } catch {
-          cards = extractPartialCards(rawText, topic);
-        }
-
-        if (!cards.length) {
-          cards = extractPartialCards(rawText, topic);
-        }
-        if (!cards.length) {
-          throw new Error("Пустой или некорректный JSON-ответ от модели");
-        }
+          const rawList = Array.isArray(parsed?.cards) ? parsed.cards : (Array.isArray(parsed) ? parsed : []);
+          cards = rawList.map(item => normalizeCardItem(item)).filter(Boolean);
+        } catch { cards = extractPartialCards(rawText); }
+        if (!cards.length) cards = extractPartialCards(rawText);
+        if (!cards.length) throw new Error("Пустой или некорректный JSON-ответ от модели");
         return expectedCount ? cards.slice(0, expectedCount) : cards;
       }
 
       function buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
         const safeDiff = difficulty === "hard" ? "hard" : "normal";
-        const diffRule = DIFFICULTY_RULES[safeDiff];
-        const langRule = LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru;
         const lines = [
           `Тема: "${topic || "общие школьные знания"}"`,
           `Нужно карточек: ${cardsCount}`,
           `Уровень сложности: ${safeDiff}`,
           `Язык: ${lang}`,
-          diffRule,
-          langRule
+          DIFFICULTY_RULES[safeDiff],
+          LANGUAGE_RULES[lang] || LANGUAGE_RULES.ru
         ];
-        if (avoidQuestions.length) {
-          lines.push(`Уже есть такие вопросы, сделай другие по той же теме: ${avoidQuestions.slice(-28).join(" | ")}`);
-        }
+        if (avoidQuestions.length) lines.push(`Уже есть такие вопросы, сделай другие по той же теме: ${avoidQuestions.slice(-28).join(" | ")}`);
         return lines.join("\n");
       }
 
       async function requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        if (!AI_CONFIG.proxyUrl) {
-          const err = new Error("Missing proxyUrl");
-          err.code = "NO_KEYS";
-          throw err;
-        }
-        const maxTokens = Math.max(3600, cardsCount * 280);
+        if (!AI_CONFIG.proxyUrl) { const err = new Error("Missing proxyUrl"); err.code = "NO_KEYS"; throw err; }
         const res = await fetch(AI_CONFIG.proxyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            provider: "gemini",
-            model: AI_CONFIG.geminiModel,
-            systemInstruction: SYSTEM_PROMPT,
+            provider: "gemini", model: AI_CONFIG.geminiModel, systemInstruction: SYSTEM_PROMPT,
             prompt: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions),
-            generationConfig: {
-              responseMimeType: "application/json",
-              temperature: 0.45,
-              maxOutputTokens: maxTokens
-            }
+            generationConfig: { responseMimeType: "application/json", temperature: 0.35, maxOutputTokens: Math.max(3600, cardsCount * 280) }
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const err = new Error(data?.error || `Gemini HTTP ${res.status}`);
-          err.status = res.status;
-          throw err;
-        }
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        return parseAiCards(text, cardsCount, topic);
+        if (!res.ok) { const err = new Error(data?.error || `Gemini HTTP ${res.status}`); err.status = res.status; throw err; }
+        return parseAiCards(data?.candidates?.[0]?.content?.parts?.[0]?.text || "", cardsCount);
       }
 
       async function requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
-        if (!AI_CONFIG.proxyUrl) {
-          const err = new Error("Missing proxyUrl");
-          err.code = "NO_KEYS";
-          throw err;
-        }
-        const maxTokens = Math.max(3600, cardsCount * 280);
+        if (!AI_CONFIG.proxyUrl) { const err = new Error("Missing proxyUrl"); err.code = "NO_KEYS"; throw err; }
         const res = await fetch(AI_CONFIG.proxyUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            provider: "groq",
-            model: AI_CONFIG.groqModel,
-            temperature: 0.45,
-            max_tokens: maxTokens,
-            response_format: { type: "json_object" },
+            provider: "groq", model: AI_CONFIG.groqModel, temperature: 0.35,
+            max_tokens: Math.max(3600, cardsCount * 280), response_format: { type: "json_object" },
             messages: [
               { role: "system", content: SYSTEM_PROMPT },
               { role: "user", content: buildUserMessage(topic, cardsCount, lang, difficulty, avoidQuestions) }
@@ -1893,145 +1212,82 @@
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const err = new Error(data?.error || `Groq HTTP ${res.status}`);
-          err.status = res.status;
-          throw err;
-        }
-        const text = data?.choices?.[0]?.message?.content || "";
-        return parseAiCards(text, cardsCount, topic);
+        if (!res.ok) { const err = new Error(data?.error || `Groq HTTP ${res.status}`); err.status = res.status; throw err; }
+        return parseAiCards(data?.choices?.[0]?.message?.content || "", cardsCount);
       }
 
       async function fetchBatchWithFallback(topic, cardsCount, lang, difficulty, avoidQuestions = []) {
         let geminiErr = null;
-        try {
-          return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-        } catch (err) {
-          geminiErr = err;
-          console.warn("Gemini через Worker не ответил, пробуем Groq:", err);
-        }
-
-        try {
-          return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions);
-        } catch (groqErr) {
-          if (groqErr?.status === 429 || geminiErr?.status === 429) {
-            const rateErr = new Error("HTTP 429");
-            rateErr.status = 429;
-            throw rateErr;
-          }
-          if (groqErr?.status === 401 || groqErr?.status === 403 || geminiErr?.status === 401 || geminiErr?.status === 403) {
-            const authErr = new Error("HTTP 403");
-            authErr.status = 403;
-            throw authErr;
-          }
+        try { return await requestGeminiCards(topic, cardsCount, lang, difficulty, avoidQuestions); }
+        catch (err) { geminiErr = err; }
+        try { return await requestGroqCards(topic, cardsCount, lang, difficulty, avoidQuestions); }
+        catch (groqErr) {
+          if (groqErr?.status === 429 || geminiErr?.status === 429) { const e = new Error("HTTP 429"); e.status = 429; throw e; }
+          if (groqErr?.status === 401 || groqErr?.status === 403 || geminiErr?.status === 401 || geminiErr?.status === 403) { const e = new Error("HTTP 403"); e.status = 403; throw e; }
           throw groqErr || geminiErr;
         }
       }
 
       async function fetchCardsWithFallback(topic, cardsCount, lang, difficulty) {
-        const collected = [];
-        const seenQ = new Set();
+        const collected = [], seenQ = new Set();
         const addUnique = (batch) => {
           for (const item of batch || []) {
             const key = item.q.toLowerCase();
-            if (!seenQ.has(key) && collected.length < cardsCount) {
-              seenQ.add(key);
-              collected.push(item);
-            }
+            if (!seenQ.has(key) && collected.length < cardsCount) { seenQ.add(key); collected.push(item); }
           }
         };
-
         const initialAsk = cardsCount >= 24 ? 12 : Math.min(cardsCount, 12);
-        try {
-          const firstBatch = await fetchBatchWithFallback(topic, initialAsk, lang, difficulty, []);
-          addUnique(firstBatch);
-        } catch (firstErr) {
+        try { addUnique(await fetchBatchWithFallback(topic, initialAsk, lang, difficulty, [])); }
+        catch (firstErr) {
           if (cardsCount >= 24) {
-            try {
-              const smallBatch = await fetchBatchWithFallback(topic, 8, lang, difficulty, []);
-              addUnique(smallBatch);
-            } catch {
-              throw firstErr;
-            }
-          } else {
-            throw firstErr;
-          }
+            try { addUnique(await fetchBatchWithFallback(topic, 8, lang, difficulty, [])); }
+            catch { throw firstErr; }
+          } else throw firstErr;
         }
-
-        let attempts = 0;
-        let partialWarning = false;
+        let attempts = 0, partialWarning = false;
         while (collected.length < cardsCount && attempts < 10) {
           attempts += 1;
           if (loaderActive) setLoaderLabel(t().loadMore);
-          const missing = cardsCount - collected.length;
-          const askCount = Math.min(12, missing + 4);
-          try {
-            const extraBatch = await fetchBatchWithFallback(
-              topic,
-              askCount,
-              lang,
-              difficulty,
-              collected.map((c) => c.q)
-            );
-            addUnique(extraBatch);
-          } catch (fillErr) {
-            console.warn("Добор карточек столкнулся с ошибкой:", fillErr);
+          try { addUnique(await fetchBatchWithFallback(topic, Math.min(12, cardsCount - collected.length + 4), lang, difficulty, collected.map(c => c.q))); }
+          catch (fillErr) {
             if (!collected.length) throw fillErr;
-            if (attempts >= 5) {
-              partialWarning = true;
-              break;
-            }
+            if (attempts >= 5) { partialWarning = true; break; }
           }
         }
-
-        if (!collected.length) {
-          throw new Error("Не удалось получить ни одной карточки");
-        }
-        if (collected.length < cardsCount) {
-          partialWarning = true;
-        }
-
+        if (!collected.length) throw new Error("Не удалось получить ни одной карточки");
+        if (collected.length < cardsCount) partialWarning = true;
         return { cards: collected, partialWarning };
       }
 
       function getSaved() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        } catch {
-          return [];
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+        catch { return []; }
       }
 
       function setSaved(list) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+        catch {}
         updateSavedBadge();
       }
 
-      function updateSavedBadge() {
-        el("savedCount").textContent = getSaved().length;
-      }
+      function updateSavedBadge() { el("savedCount").textContent = getSaved().length; }
 
       function saveSnapshot() {
-        if (!state.used.length && state.scores.every(s => s === 0)) return;
-        const list = getSaved();
-        const entry = {
-          id: Date.now(),
-          topic: state.topic || "—",
-          teamsCount: state.teamsCount,
-          cardsCount: state.cardsCount,
-          difficulty: state.difficulty === "hard" ? "hard" : "normal",
-          optionsMode: state.optionsMode === "open" ? "open" : "mcq",
-          minesEnabled: Boolean(state.minesEnabled),
-          soundEnabled: Boolean(state.soundEnabled),
-          scores: [...state.scores],
-          turn: state.turn,
-          used: [...state.used],
-          specials: { ...state.specials },
-          cards: [...state.cards]
-        };
-        const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
-        filtered.unshift(entry);
-        setSaved(filtered.slice(0, 12));
+        try {
+          if (!state.used.length && state.scores.every(s => s === 0)) return;
+          const list = getSaved();
+          const entry = {
+            id: Date.now(), topic: state.topic || "—", teamsCount: state.teamsCount, cardsCount: state.cardsCount,
+            difficulty: state.difficulty === "hard" ? "hard" : "normal",
+            optionsMode: state.optionsMode === "open" ? "open" : "mcq",
+            minesEnabled: Boolean(state.minesEnabled), soundEnabled: Boolean(state.soundEnabled),
+            scores: [...state.scores], turn: state.turn, used: [...state.used],
+            specials: { ...state.specials }, cards: [...state.cards]
+          };
+          const filtered = list.filter(x => !(x.topic === entry.topic && x.cardsCount === entry.cardsCount && x.teamsCount === entry.teamsCount));
+          filtered.unshift(entry);
+          setSaved(filtered.slice(0, 12));
+        } catch {}
       }
 
       function showScreen(id) {
@@ -2041,33 +1297,21 @@
       }
 
       function getLeaderAndLastIndices(scores) {
-        if (!scores.length || scores.every(s => s === 0)) {
-          return { leaders: new Set(), lasts: new Set() };
-        }
-        const maxScore = Math.max(...scores);
-        const minScore = Math.min(...scores);
-        const leaders = new Set();
-        const lasts = new Set();
-        scores.forEach((s, idx) => {
-          if (s === maxScore) leaders.add(idx);
-        });
+        if (!scores.length || scores.every(s => s === 0)) return { leaders: new Set(), lasts: new Set() };
+        const maxScore = Math.max(...scores), minScore = Math.min(...scores);
+        const leaders = new Set(), lasts = new Set();
+        scores.forEach((s, idx) => { if (s === maxScore) leaders.add(idx); });
         if (scores.length >= 2 && minScore < maxScore) {
-          scores.forEach((s, idx) => {
-            if (s === minScore && !leaders.has(idx)) {
-              lasts.add(idx);
-            }
-          });
+          scores.forEach((s, idx) => { if (s === minScore && !leaders.has(idx)) lasts.add(idx); });
         }
         return { leaders, lasts };
       }
 
       function renderTeams(bumpIndex = null) {
-        const tr = t();
-        const bar = el("teamsBar");
+        const tr = t(), bar = el("teamsBar");
         bar.innerHTML = "";
-        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
+        const scores = Array.from({ length: state.teamsCount }, (_, i) => Number(state.scores[i]) || 0);
         const { leaders, lasts } = getLeaderAndLastIndices(scores);
-
         for (let i = 0; i < state.teamsCount; i++) {
           const card = document.createElement("div");
           const classes = ["team-card"];
@@ -2078,15 +1322,11 @@
           card.innerHTML = `
             <span class="leader-crown" aria-hidden="true">👑</span>
             <span class="last-flame" aria-hidden="true">🔥</span>
-            <div class="team-label">
-              <span class="turn-play" aria-hidden="true"></span>
-              <span>${tr.team} ${i + 1}</span>
-            </div>
+            <div class="team-label"><span class="turn-play" aria-hidden="true"></span><span>${tr.team} ${i + 1}</span></div>
             <div class="team-score${bumpIndex === i ? " bump" : ""}">${scores[i]}</div>
           `;
           bar.appendChild(card);
         }
-
         if (bumpIndex !== null) {
           setTimeout(() => {
             const sc = bar.children[bumpIndex]?.querySelector(".team-score");
@@ -2115,8 +1355,7 @@
         const cleanCards = (cards || []).filter(c => isValidCardPair(c?.q, c?.a));
         const total = Math.min(desiredCount, cleanCards.length);
         const usableCards = cleanCards.slice(0, total);
-        const specials = buildSpecialsMap(total, teamsCount, minesEnabled);
-        return { total, cards: usableCards, specials };
+        return { total, cards: usableCards, specials: buildSpecialsMap(total, teamsCount, minesEnabled) };
       }
 
       async function startGame() {
@@ -2124,52 +1363,26 @@
         hideStatus();
         state.topic = el("topicInput").value.trim();
         state.scores = Array(state.teamsCount).fill(0);
-        state.turn = 0;
-        state.used = [];
-        state.activeCard = null;
-        state.selectedTarget = null;
-        state.selectedOptionIdx = null;
-        state.specials = {};
-        state.cards = [];
-
+        state.turn = 0; state.used = []; state.activeCard = null;
+        state.selectedTarget = null; state.selectedOptionIdx = null;
+        state.specials = {}; state.cards = [];
         startBtn.disabled = true;
         startMorphLoader(t().loadStart);
         try {
-          const { cards, partialWarning } = await fetchCardsWithFallback(
-            state.topic,
-            state.cardsCount,
-            state.lang,
-            state.difficulty
-          );
+          const { cards, partialWarning } = await fetchCardsWithFallback(state.topic, state.cardsCount, state.lang, state.difficulty);
           const board = assignPlayableBoard(cards, state.cardsCount, state.teamsCount, state.minesEnabled);
-          if (!board.total) {
-            throw new Error("Не удалось получить ни одной валидной карточки");
-          }
-          state.cardsCount = board.total;
-          state.cards = board.cards;
-          state.specials = board.specials;
-
+          if (!board.total) throw new Error("Не удалось получить ни одной валидной карточки");
+          state.cardsCount = board.total; state.cards = board.cards; state.specials = board.specials;
           stopMorphLoader();
-          if (partialWarning) {
-            showStatus(t().warnPartial, "warn");
-          }
-
-          showScreen("gameScreen");
-          renderTeams();
-          renderGrid();
+          if (partialWarning) showStatus(t().warnPartial, "warn");
+          showScreen("gameScreen"); renderTeams(); renderGrid();
         } catch (err) {
           stopMorphLoader();
-          console.error("Ошибка запуска игры:", err);
           showStatus(formatAiError(err), "error");
-        } finally {
-          startBtn.disabled = false;
-        }
+        } finally { startBtn.disabled = false; }
       }
 
-      el("homeBtn").addEventListener("click", () => {
-        saveSnapshot();
-        showScreen("homeScreen");
-      });
+      el("homeBtn").addEventListener("click", () => { saveSnapshot(); showScreen("homeScreen"); });
 
       let confettiRaf = null;
       function startWinnerCelebration() {
@@ -2177,97 +1390,51 @@
         const canvas = el("winConfettiCanvas");
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
-        const resize = () => {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        };
+        const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
         resize();
-
         const colors = ["#2563eb", "#f59e0b", "#ef4444", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8"];
         const particles = [];
-
         const spawnBurst = (cx, cy, count = 42) => {
           for (let i = 0; i < count; i++) {
             const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
             const speed = 2.4 + Math.random() * 5.6;
             particles.push({
-              x: cx,
-              y: cy,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 2.2,
-              size: 5 + Math.random() * 6,
-              color: colors[Math.floor(Math.random() * colors.length)],
-              rot: Math.random() * Math.PI * 2,
-              vRot: (Math.random() - 0.5) * 0.22,
-              life: 1,
-              decay: 0.011 + Math.random() * 0.008,
-              isRect: Math.random() > 0.35
+              x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.2,
+              size: 5 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.22,
+              life: 1, decay: 0.011 + Math.random() * 0.008, isRect: Math.random() > 0.35
             });
           }
         };
-
-        const w = canvas.width;
-        const h = canvas.height;
-        spawnBurst(w * 0.25, h * 0.32, 46);
-        spawnBurst(w * 0.75, h * 0.32, 46);
-        setTimeout(() => spawnBurst(w * 0.5, h * 0.24, 54), 320);
-
+        spawnBurst(canvas.width * 0.25, canvas.height * 0.32, 46);
+        spawnBurst(canvas.width * 0.75, canvas.height * 0.32, 46);
+        setTimeout(() => spawnBurst(canvas.width * 0.5, canvas.height * 0.24, 54), 320);
         let tick = 0;
         const step = () => {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           tick += 1;
-          if (tick % 48 === 0 && particles.length < 180) {
-            spawnBurst(
-              canvas.width * (0.18 + Math.random() * 0.64),
-              canvas.height * (0.18 + Math.random() * 0.28),
-              28
-            );
-          }
+          if (tick % 48 === 0 && particles.length < 180) spawnBurst(canvas.width * (0.18 + Math.random() * 0.64), canvas.height * (0.18 + Math.random() * 0.28), 28);
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.11;
-            p.vx *= 0.99;
-            p.rot += p.vRot;
-            p.life -= p.decay;
-            if (p.life <= 0) {
-              particles.splice(i, 1);
-              continue;
-            }
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            if (p.isRect) {
-              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-            } else {
-              ctx.beginPath();
-              ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
-              ctx.fill();
-            }
+            p.x += p.vx; p.y += p.vy; p.vy += 0.11; p.vx *= 0.99; p.rot += p.vRot; p.life -= p.decay;
+            if (p.life <= 0) { particles.splice(i, 1); continue; }
+            ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+            if (p.isRect) ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            else { ctx.beginPath(); ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2); ctx.fill(); }
             ctx.restore();
           }
           confettiRaf = requestAnimationFrame(step);
         };
-
         window.addEventListener("resize", resize);
         canvas._cleanupResize = () => window.removeEventListener("resize", resize);
         confettiRaf = requestAnimationFrame(step);
       }
 
       function stopWinnerCelebration() {
-        if (confettiRaf) {
-          cancelAnimationFrame(confettiRaf);
-          confettiRaf = null;
-        }
+        if (confettiRaf) { cancelAnimationFrame(confettiRaf); confettiRaf = null; }
         const canvas = el("winConfettiCanvas");
         if (canvas) {
-          if (canvas._cleanupResize) {
-            canvas._cleanupResize();
-            canvas._cleanupResize = null;
-          }
+          if (canvas._cleanupResize) { canvas._cleanupResize(); canvas._cleanupResize = null; }
           const ctx = canvas.getContext("2d");
           ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
@@ -2275,72 +1442,44 @@
 
       function openModal(backdropId) {
         const b = el(backdropId);
+        if (!b) return;
         b.classList.add("open");
-        if (backdropId === "winModalBackdrop") {
-          sfxWinner();
-          startWinnerCelebration();
-        }
+        if (backdropId === "winModalBackdrop") { sfxWinner(); startWinnerCelebration(); }
       }
 
       function closeModal(backdropId) {
         const b = el(backdropId);
+        if (!b) return;
         b.classList.remove("open");
-        if (backdropId === "qModalBackdrop") {
-          activeImageToken += 1;
-          hideCardMedia();
-        }
-        if (backdropId === "winModalBackdrop") {
-          stopWinnerCelebration();
-        }
+        if (backdropId === "qModalBackdrop") { activeImageToken += 1; hideCardMedia(); }
+        if (backdropId === "winModalBackdrop") stopWinnerCelebration();
       }
 
       function resetQuestionModalControls() {
         state.selectedOptionIdx = null;
-        const ans = el("aText");
-        ans.className = "answer-box";
-        ans.textContent = "";
-
-        const optBox = el("optionsBox");
-        optBox.className = "options-box";
-        optBox.innerHTML = "";
-
+        const ans = el("aText"); ans.className = "answer-box"; ans.textContent = "";
+        const optBox = el("optionsBox"); optBox.className = "options-box"; optBox.innerHTML = "";
         el("showOptsBtn").style.display = "none";
-        el("checkOptBtn").style.display = "none";
-        el("checkOptBtn").disabled = true;
-        el("nextBtn").style.display = "none";
-        el("applySpecialBtn").style.display = "none";
-        el("judgeRow").classList.remove("visible");
-        el("backCardBtn").style.display = "inline-block";
+        el("checkOptBtn").style.display = "none"; el("checkOptBtn").disabled = true;
+        el("nextBtn").style.display = "none"; el("applySpecialBtn").style.display = "none";
+        el("judgeRow").classList.remove("visible"); el("backCardBtn").style.display = "inline-block";
+        const sc = el("qScrollBody"); if (sc) sc.scrollTop = 0;
       }
 
       function updateSpecialModalText(effect) {
-        const tr = t();
-        const activeIdx = state.turn;
-        const curName = teamName(activeIdx);
+        const tr = t(), activeIdx = state.turn, curName = teamName(activeIdx);
         const others = getOtherTeamIndices(activeIdx);
         const chosenTarget = state.selectedTarget != null ? state.selectedTarget : (others[0] ?? null);
         const oppName = chosenTarget != null ? teamName(chosenTarget) : curName;
-        const oppScore = chosenTarget != null ? (state.scores[chosenTarget] ?? 0) : 10;
-        const stealAmount = Math.min(10, oppScore);
-
-        let title = "";
-        let desc = "";
-        if (effect === "take10") {
-          title = tr.spTake10Title;
-          desc = tr.spTake10Desc(curName, oppName, stealAmount);
-        } else if (effect === "give10") {
-          title = tr.spGive10Title;
-          desc = tr.spGive10Desc(curName, oppName);
-        } else if (effect === "swap") {
-          title = tr.spSwapTitle;
-          desc = tr.spSwapDesc(curName, oppName);
-        } else if (effect === "first") {
-          title = tr.spFirstTitle;
-          desc = tr.spFirstDesc(curName, previewSpecialScore("first", activeIdx, chosenTarget));
-        } else if (effect === "last") {
-          title = tr.spLastTitle;
-          desc = tr.spLastDesc(curName, previewSpecialScore("last", activeIdx, chosenTarget));
-        }
+        const stealAmount = Math.min(10, chosenTarget != null ? (state.scores[chosenTarget] ?? 0) : 10);
+        const map = {
+          take10: [tr.spTake10Title, tr.spTake10Desc(curName, oppName, stealAmount)],
+          give10: [tr.spGive10Title, tr.spGive10Desc(curName, oppName)],
+          swap:   [tr.spSwapTitle,   tr.spSwapDesc(curName, oppName)],
+          first:  [tr.spFirstTitle,  tr.spFirstDesc(curName, previewSpecialScore("first", activeIdx, chosenTarget))],
+          last:   [tr.spLastTitle,   tr.spLastDesc(curName, previewSpecialScore("last", activeIdx, chosenTarget))]
+        };
+        const [title, desc] = map[effect] || ["", ""];
         el("qText").innerHTML = `<div style="font-weight:800;margin-bottom:6px;">${title}</div><div>${desc}</div>`;
       }
 
@@ -2348,20 +1487,9 @@
         const row = el("targetPickRow");
         const needsTarget = (effect === "take10" || effect === "give10" || effect === "swap") && state.teamsCount >= 2;
         const others = getOtherTeamIndices(state.turn);
-
-        if (!needsTarget || !others.length) {
-          state.selectedTarget = null;
-          row.style.display = "none";
-          row.innerHTML = "";
-          return;
-        }
-
-        if (state.selectedTarget == null || !others.includes(state.selectedTarget)) {
-          state.selectedTarget = others[0];
-        }
-
-        row.style.display = "flex";
-        row.innerHTML = "";
+        if (!needsTarget || !others.length) { state.selectedTarget = null; row.style.display = "none"; row.innerHTML = ""; return; }
+        if (state.selectedTarget == null || !others.includes(state.selectedTarget)) state.selectedTarget = others[0];
+        row.style.display = "flex"; row.innerHTML = "";
         others.forEach((idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -2369,9 +1497,7 @@
           btn.textContent = `${teamName(idx)} (${state.scores[idx] ?? 0} ${t().pts})`;
           btn.addEventListener("click", () => {
             state.selectedTarget = idx;
-            row.querySelectorAll(".btn-target").forEach((b, bIdx) => {
-              b.classList.toggle("selected", others[bIdx] === idx);
-            });
+            row.querySelectorAll(".btn-target").forEach((b, bIdx) => b.classList.toggle("selected", others[bIdx] === idx));
             updateSpecialModalText(effect);
           });
           row.appendChild(btn);
@@ -2401,36 +1527,22 @@
         const cardData = state.cards[num - 1];
         if (!isValidCardPair(cardData?.q, cardData?.a)) {
           const fallbackCard = state.cards.find(c => isValidCardPair(c?.q, c?.a));
-          if (!fallbackCard) {
-            state.used.push(num);
-            renderGrid();
-            return;
-          }
+          if (!fallbackCard) { state.used.push(num); renderGrid(); return; }
           state.cards[num - 1] = { ...fallbackCard };
         }
         const safeCard = state.cards[num - 1];
-        const normOpts = normalizeOptions(safeCard.opts, safeCard.correct, safeCard.a, state.topic);
-        safeCard.opts = normOpts.opts;
-        safeCard.correct = normOpts.correct;
-
-        el("targetPickRow").style.display = "none";
-        el("targetPickRow").innerHTML = "";
+        const normOpts = normalizeOptions(safeCard.opts, safeCard.correct, safeCard.a);
+        safeCard.opts = normOpts.opts; safeCard.correct = normOpts.correct;
+        el("targetPickRow").style.display = "none"; el("targetPickRow").innerHTML = "";
         el("qText").textContent = safeCard.q;
-
-        if (state.optionsMode === "mcq") {
-          el("showOptsBtn").style.display = "inline-block";
-        } else {
-          el("nextBtn").style.display = "inline-block";
-        }
-
+        if (state.optionsMode === "mcq") el("showOptsBtn").style.display = "inline-block";
+        else el("nextBtn").style.display = "inline-block";
         openModal("qModalBackdrop");
         loadCardMedia(safeCard);
       }
 
       el("backCardBtn").addEventListener("click", () => {
-        state.activeCard = null;
-        state.selectedTarget = null;
-        state.selectedOptionIdx = null;
+        state.activeCard = null; state.selectedTarget = null; state.selectedOptionIdx = null;
         closeModal("qModalBackdrop");
       });
 
@@ -2438,28 +1550,20 @@
         const card = state.cards[(state.activeCard ?? 1) - 1];
         if (!card) return;
         sfxShowOptions();
-        const letters = ["A", "B", "C", "D"];
-        const box = el("optionsBox");
-        box.innerHTML = "";
-        state.selectedOptionIdx = null;
-        el("checkOptBtn").disabled = true;
-
+        const letters = ["A", "B", "C", "D"], box = el("optionsBox");
+        box.innerHTML = ""; state.selectedOptionIdx = null; el("checkOptBtn").disabled = true;
         card.opts.slice(0, 4).forEach((optText, idx) => {
           const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
+          btn.type = "button"; btn.className = "opt-btn";
           btn.textContent = `${letters[idx] || idx + 1}. ${optText}`;
           btn.addEventListener("click", () => {
             if (btn.disabled) return;
             state.selectedOptionIdx = idx;
-            box.querySelectorAll(".opt-btn").forEach((b, bIdx) => {
-              b.classList.toggle("selected", bIdx === idx);
-            });
+            box.querySelectorAll(".opt-btn").forEach((b, bIdx) => b.classList.toggle("selected", bIdx === idx));
             el("checkOptBtn").disabled = false;
           });
           box.appendChild(btn);
         });
-
         box.classList.add("visible");
         el("showOptsBtn").style.display = "none";
         el("checkOptBtn").style.display = "inline-block";
@@ -2468,32 +1572,21 @@
       el("checkOptBtn").addEventListener("click", () => {
         const card = state.cards[(state.activeCard ?? 1) - 1];
         if (!card || state.selectedOptionIdx == null) return;
-        const tr = t();
-        const isRight = state.selectedOptionIdx === card.correct;
-        const box = el("optionsBox");
-        const btns = box.querySelectorAll(".opt-btn");
-
-        btns.forEach((btn, idx) => {
-          btn.disabled = true;
-          btn.classList.remove("selected");
-          if (idx === card.correct) {
-            btn.classList.add("opt-right");
-          } else if (idx === state.selectedOptionIdx && !isRight) {
-            btn.classList.add("opt-wrong");
-          }
+        const tr = t(), isRight = state.selectedOptionIdx === card.correct;
+        el("optionsBox").querySelectorAll(".opt-btn").forEach((btn, idx) => {
+          btn.disabled = true; btn.classList.remove("selected");
+          if (idx === card.correct) btn.classList.add("opt-right");
+          else if (idx === state.selectedOptionIdx && !isRight) btn.classList.add("opt-wrong");
         });
-
         const ansEl = el("aText");
         ansEl.className = "answer-box visible " + (isRight ? "verdict-ok" : "verdict-bad");
         ansEl.textContent = `${isRight ? tr.verdictRight : tr.verdictWrong} ${tr.rightAnswerPrefix} ${card.a}`;
-
         el("checkOptBtn").style.display = "none";
         el("judgeRow").classList.add("visible");
       });
 
       el("nextBtn").addEventListener("click", () => {
-        const card = state.cards[(state.activeCard ?? 1) - 1];
-        const tr = t();
+        const card = state.cards[(state.activeCard ?? 1) - 1], tr = t();
         el("nextBtn").style.display = "none";
         const ansEl = el("aText");
         ansEl.className = "answer-box visible";
@@ -2502,122 +1595,79 @@
       });
 
       function applySpecialCard() {
-        const num = state.activeCard;
-        if (num == null) return;
-        const effect = state.specials[num];
-        const activeIdx = state.turn;
-        const others = getOtherTeamIndices(activeIdx);
-        const targetIdx = state.selectedTarget != null && others.includes(state.selectedTarget)
-          ? state.selectedTarget
-          : (others[0] ?? null);
-
-        const scores = Array.from({ length: state.teamsCount }, (_, i) => state.scores[i] ?? 0);
-        const cur = scores[activeIdx] ?? 0;
-
-        if (effect === "first") {
-          scores[activeIdx] = previewSpecialScore("first", activeIdx, targetIdx);
-        } else if (effect === "last") {
-          scores[activeIdx] = previewSpecialScore("last", activeIdx, targetIdx);
-        } else if (effect === "give10") {
-          const loss = Math.min(10, cur);
-          scores[activeIdx] = Math.max(0, cur - 10);
-          if (targetIdx != null) {
-            scores[targetIdx] = (scores[targetIdx] ?? 0) + loss;
+        try {
+          const num = state.activeCard;
+          if (num == null) return;
+          const effect = state.specials[num], activeIdx = state.turn % Math.max(1, state.teamsCount);
+          const others = getOtherTeamIndices(activeIdx);
+          const targetIdx = state.selectedTarget != null && others.includes(state.selectedTarget) ? state.selectedTarget : (others[0] ?? null);
+          const scores = Array.from({ length: state.teamsCount }, (_, i) => Number(state.scores[i]) || 0);
+          const cur = scores[activeIdx] ?? 0;
+          if (effect === "first") scores[activeIdx] = previewSpecialScore("first", activeIdx, targetIdx);
+          else if (effect === "last") scores[activeIdx] = previewSpecialScore("last", activeIdx, targetIdx);
+          else if (effect === "give10") {
+            const loss = Math.min(10, cur);
+            scores[activeIdx] = Math.max(0, cur - 10);
+            if (targetIdx != null) scores[targetIdx] = (scores[targetIdx] ?? 0) + loss;
+          } else if (effect === "take10") {
+            if (targetIdx != null) {
+              const oppCur = scores[targetIdx] ?? 0, stolen = Math.min(10, oppCur);
+              scores[targetIdx] = Math.max(0, oppCur - 10); scores[activeIdx] = cur + stolen;
+            } else scores[activeIdx] = cur + 10;
+          } else if (effect === "swap" && targetIdx != null) {
+            const tmp = scores[activeIdx]; scores[activeIdx] = scores[targetIdx]; scores[targetIdx] = tmp;
           }
-        } else if (effect === "take10") {
-          if (targetIdx != null) {
-            const oppCur = scores[targetIdx] ?? 0;
-            const stolen = Math.min(10, oppCur);
-            scores[targetIdx] = Math.max(0, oppCur - 10);
-            scores[activeIdx] = cur + stolen;
-          } else {
-            scores[activeIdx] = cur + 10;
-          }
-        } else if (effect === "swap") {
-          if (targetIdx != null) {
-            const tmp = scores[activeIdx];
-            scores[activeIdx] = scores[targetIdx];
-            scores[targetIdx] = tmp;
-          }
-        }
-
-        state.scores = scores;
-        if (!state.used.includes(num)) {
-          state.used.push(num);
-        }
-        state.turn = (state.turn + 1) % state.teamsCount;
-        state.activeCard = null;
-        state.selectedTarget = null;
-
-        closeModal("qModalBackdrop");
-        renderTeams(activeIdx);
-        renderGrid();
-        saveSnapshot();
-
-        if (state.used.length >= state.cardsCount) {
-          setTimeout(showWinner, 280);
-        }
+          state.scores = scores;
+          if (!state.used.includes(num)) state.used.push(num);
+          state.turn = (activeIdx + 1) % Math.max(1, state.teamsCount);
+          state.activeCard = null; state.selectedTarget = null;
+          closeModal("qModalBackdrop"); renderTeams(activeIdx); renderGrid(); saveSnapshot();
+          if (state.used.length >= state.cardsCount) setTimeout(showWinner, 280);
+        } catch (err) { console.error("applySpecialCard error:", err); closeModal("qModalBackdrop"); }
       }
 
       el("applySpecialBtn").addEventListener("click", applySpecialCard);
 
       function finishCard(isCorrect) {
-        const num = state.activeCard;
-        if (num == null) return;
-        const bumpedTeam = isCorrect ? state.turn : null;
-
-        if (isCorrect) {
-          state.scores[state.turn] = (state.scores[state.turn] || 0) + 10;
-          sfxCorrect();
-        } else {
-          sfxWrong();
-        }
-
-        if (!state.used.includes(num)) {
-          state.used.push(num);
-        }
-        state.turn = (state.turn + 1) % state.teamsCount;
-        state.activeCard = null;
-        state.selectedOptionIdx = null;
-        closeModal("qModalBackdrop");
-        renderTeams(bumpedTeam);
-        renderGrid();
-        saveSnapshot();
-        if (state.used.length >= state.cardsCount) {
-          setTimeout(showWinner, 280);
-        }
+        try {
+          const num = state.activeCard;
+          if (num == null) return;
+          const activeIdx = state.turn % Math.max(1, state.teamsCount);
+          const bumpedTeam = isCorrect ? activeIdx : null;
+          if (isCorrect) { state.scores[activeIdx] = (Number(state.scores[activeIdx]) || 0) + 10; sfxCorrect(); }
+          else sfxWrong();
+          if (!state.used.includes(num)) state.used.push(num);
+          state.turn = (activeIdx + 1) % Math.max(1, state.teamsCount);
+          state.activeCard = null; state.selectedOptionIdx = null;
+          closeModal("qModalBackdrop"); renderTeams(bumpedTeam); renderGrid(); saveSnapshot();
+          if (state.used.length >= state.cardsCount) setTimeout(showWinner, 280);
+        } catch (err) { console.error("finishCard error:", err); closeModal("qModalBackdrop"); }
       }
 
       el("correctBtn").addEventListener("click", () => finishCard(true));
       el("wrongBtn").addEventListener("click", () => finishCard(false));
 
       function showWinner() {
-        const tr = t();
-        const maxScore = Math.max(...state.scores);
-        const winners = state.scores
-          .map((s, idx) => ({ s, idx }))
-          .filter(x => x.s === maxScore);
-        el("winnerTitle").textContent = winners.length > 1
-          ? tr.draw
-          : `${tr.winner}: ${tr.team} ${winners[0].idx + 1}`;
-
-        const box = el("winnerScores");
-        box.innerHTML = "";
-        state.scores.forEach((s, idx) => {
-          const row = document.createElement("div");
-          const isTop = maxScore > 0 && s === maxScore;
-          row.className = "winner-row" + (isTop ? " top-winner" : "");
-          row.style.setProperty("--row-d", `${180 + idx * 75}ms`);
-          row.innerHTML = `<span>${isTop ? "👑 " : ""}${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
-          box.appendChild(row);
-        });
-        openModal("winModalBackdrop");
+        try {
+          const tr = t();
+          const scores = Array.from({ length: state.teamsCount }, (_, i) => Number(state.scores[i]) || 0);
+          const maxScore = scores.length ? Math.max(...scores) : 0;
+          const winners = scores.map((s, idx) => ({ s, idx })).filter(x => x.s === maxScore);
+          el("winnerTitle").textContent = winners.length > 1 ? tr.draw : `${tr.winner}: ${tr.team} ${(winners[0]?.idx ?? 0) + 1}`;
+          const box = el("winnerScores"); box.innerHTML = "";
+          scores.forEach((s, idx) => {
+            const row = document.createElement("div");
+            const isTop = maxScore > 0 && s === maxScore;
+            row.className = "winner-row" + (isTop ? " top-winner" : "");
+            row.style.setProperty("--row-d", `${180 + idx * 75}ms`);
+            row.innerHTML = `<span>${isTop ? "👑 " : ""}${tr.team} ${idx + 1}</span><span>${s} ${tr.pts}</span>`;
+            box.appendChild(row);
+          });
+          openModal("winModalBackdrop");
+        } catch (err) { console.error("showWinner error:", err); }
       }
 
-      el("toHomeBtn").addEventListener("click", () => {
-        closeModal("winModalBackdrop");
-        showScreen("homeScreen");
-      });
+      el("toHomeBtn").addEventListener("click", () => { closeModal("winModalBackdrop"); showScreen("homeScreen"); });
 
       function toggleDrawer(force) {
         const open = typeof force === "boolean" ? force : !el("drawer").classList.contains("open");
@@ -2629,68 +1679,41 @@
       el("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
 
       document.querySelectorAll(".lang-opt").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.lang = btn.dataset.lang;
-          applyTexts();
-        });
+        btn.addEventListener("click", () => { state.lang = btn.dataset.lang; applyTexts(); });
       });
 
       function syncHomeButtonsToState() {
-        el("diffGroup").querySelectorAll(".seg-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.diff === state.difficulty);
-        });
-        el("optionsModeGroup").querySelectorAll(".seg-btn").forEach(b => {
-          b.classList.toggle("active", b.dataset.optmode === state.optionsMode);
-        });
-        el("minesGroup").querySelectorAll(".seg-btn").forEach(b => {
-          b.classList.toggle("active", (b.dataset.mines === "on") === state.minesEnabled);
-        });
-        el("soundGroup").querySelectorAll(".seg-btn").forEach(b => {
-          b.classList.toggle("active", (b.dataset.sound === "on") === state.soundEnabled);
-        });
+        el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.diff === state.difficulty));
+        el("optionsModeGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.optmode === state.optionsMode));
+        el("minesGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", (b.dataset.mines === "on") === state.minesEnabled));
+        el("soundGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", (b.dataset.sound === "on") === state.soundEnabled));
       }
 
       el("savedBtn").addEventListener("click", () => {
         toggleDrawer(false);
-        const tr = t();
-        const list = getSaved();
-        const container = el("savedList");
+        const tr = t(), list = getSaved(), container = el("savedList");
         container.innerHTML = "";
-        if (!list.length) {
-          container.innerHTML = `<div class="saved-empty">${tr.emptySaved}</div>`;
-        } else {
+        if (!list.length) container.innerHTML = `<div class="saved-empty">${tr.emptySaved}</div>`;
+        else {
           list.forEach(item => {
             const div = document.createElement("div");
             div.className = "saved-item";
-            div.innerHTML = `
-              <div class="saved-meta">${item.topic} · ${item.teamsCount}T · ${item.cardsCount}</div>
-              <button class="btn btn-primary btn-mini">${tr.open}</button>
-            `;
+            div.innerHTML = `<div class="saved-meta">${item.topic} · ${item.teamsCount}T · ${item.cardsCount}</div><button class="btn btn-primary btn-mini">${tr.open}</button>`;
             div.querySelector("button").addEventListener("click", () => {
-              state.teamsCount = item.teamsCount;
-              state.cardsCount = item.cardsCount;
+              state.teamsCount = Number(item.teamsCount) || 2;
+              state.cardsCount = Number(item.cardsCount) || 24;
               state.difficulty = item.difficulty === "hard" || item.difficulty === "extreme" ? "hard" : "normal";
               state.optionsMode = item.optionsMode === "open" ? "open" : "mcq";
               state.minesEnabled = item.minesEnabled !== false;
               state.soundEnabled = item.soundEnabled !== false;
               state.topic = item.topic === "—" ? "" : item.topic;
-              state.scores = [...item.scores];
-              state.turn = item.turn || 0;
-              state.used = [...item.used];
-              state.specials = state.minesEnabled
-                ? (item.specials && typeof item.specials === "object"
-                    ? { ...item.specials }
-                    : buildSpecialsMap(state.cardsCount, state.teamsCount, true))
-                : {};
+              state.scores = Array.isArray(item.scores) ? [...item.scores] : Array(state.teamsCount).fill(0);
+              state.turn = Number(item.turn) || 0;
+              state.used = Array.isArray(item.used) ? [...item.used] : [];
+              state.specials = state.minesEnabled ? (item.specials && typeof item.specials === "object" ? { ...item.specials } : buildSpecialsMap(state.cardsCount, state.teamsCount, true)) : {};
               state.cards = Array.isArray(item.cards) ? [...item.cards] : [];
-              state.activeCard = null;
-              state.selectedTarget = null;
-              state.selectedOptionIdx = null;
-              syncHomeButtonsToState();
-              closeModal("savedModalBackdrop");
-              showScreen("gameScreen");
-              renderTeams();
-              renderGrid();
+              state.activeCard = null; state.selectedTarget = null; state.selectedOptionIdx = null;
+              syncHomeButtonsToState(); closeModal("savedModalBackdrop"); showScreen("gameScreen"); renderTeams(); renderGrid();
             });
             container.appendChild(div);
           });
@@ -2702,54 +1725,39 @@
       el("statusCloseBtn").addEventListener("click", hideStatus);
 
       el("teamsGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.teamsCount = Number(btn.dataset.teams);
         el("teamsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
-
       el("cardsGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.cardsCount = Number(btn.dataset.cards);
         el("cardsGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
-
       el("diffGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.difficulty = btn.dataset.diff === "hard" ? "hard" : "normal";
         el("diffGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
-
       el("optionsModeGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.optionsMode = btn.dataset.optmode === "open" ? "open" : "mcq";
         el("optionsModeGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
-
       el("minesGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.minesEnabled = btn.dataset.mines === "on";
         el("minesGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
       });
-
       el("soundGroup").addEventListener("click", (e) => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
+        const btn = e.target.closest(".seg-btn"); if (!btn) return;
         state.soundEnabled = btn.dataset.sound === "on";
         el("soundGroup").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
-        if (state.soundEnabled) {
-          sfxOpenCard();
-        }
+        if (state.soundEnabled) sfxOpenCard();
       });
 
       el("startBtn").addEventListener("click", startGame);
-      el("topicInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") startGame();
-      });
+      el("topicInput").addEventListener("keydown", (e) => { if (e.key === "Enter") startGame(); });
 
       applyTexts();
       syncHomeButtonsToState();
